@@ -1,7 +1,0 @@
-facility,centroid_longitude,centroid_latitude,geometry_date,confidence,roi_grid_pixels,annular_background_grid_pixels,source_url,historical_status
-bf1,4.889813618902969,43.43321270860215,2018-01-04,medium,40,231,https://www.openstreetmap.org/way/104514180,geometry predates 2023
-bf2,4.888585657885103,43.435266688527186,2018-01-04,medium,43,231,https://www.openstreetmap.org/way/104513374,geometry predates 2023
-steelshop,4.897278048738344,43.44672851803826,2022-06-03,medium,74,391,https://www.openstreetmap.org/way/104513411,geometry predates 2023
-sinter,4.883788377238801,43.42953203604745,2018-01-04,medium,15,290,https://www.openstreetmap.org/way/104512928,geometry predates 2023
-control_west,4.8673,43.4383,2023-07-08,low-to-medium,20,282,supplied:data/20230708T102601/B04.tif+B03.tif+B02.tif,interpreted from contemporaneous raster
-control_east,4.901000000000001,43.436099999999996,2023-07-08,low-to-medium,20,287,supplied:data/20230708T102601/B04.tif+B03.tif+B02.tif,interpreted from contemporaneous raster
