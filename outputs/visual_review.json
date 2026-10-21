@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "report_pages": 2,
+  "report_sha256": "4cfc40352a3be7a3e54f201b251b190d5c7d3ef7f6391ae61ffc79520ed77de8",
+  "render_matches_visually_inspected_pages": [
+    true,
+    true
+  ],
+  "out_of_page_text_blocks": 0,
+  "figures_reviewed": [
+    "site_map",
+    "report_map",
+    "report_activity",
+    "model_comparison",
+    "hotspot_persistence",
+    "optical_state_probabilities",
+    "qa_sensitivity",
+    "qa_quicklooks"
+  ],
+  "finding": "Report legible, citations visible, no overlap or clipping; figure axes and cloud-mask legends reviewed"
+}

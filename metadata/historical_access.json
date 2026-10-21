@@ -1,0 +1,82 @@
+{
+  "accessed_utc": "2026-10-21T13:15:14.806815+00:00",
+  "catalogue_query": "https://catalogue.dataspace.copernicus.eu/odata/v1/Products?%24filter=Collection%2FName+eq+%27SENTINEL-2%27+and+contains%28Name%2C%27MSIL2A%27%29+and+ContentDate%2FStart+gt+2023-01-01T00%3A00%3A00.000Z+and+ContentDate%2FStart+lt+2023-07-01T00%3A00%3A00.000Z+and+OData.CSC.Intersects%28area%3Dgeography%27SRID%3D4326%3BPOINT%284.889+43.434%29%27%29&%24top=1&%24count=true",
+  "requested_period": "2023-01-01/2023-06-30",
+  "downloaded_satellite_pixels": false,
+  "catalogue_status": "retrieved",
+  "product_count": 72,
+  "sample_products": [
+    {
+      "@odata.mediaContentType": "application/octet-stream",
+      "Id": "08468afb-5266-456e-842f-acb7480dbaaa",
+      "Name": "S2A_MSIL2A_20230330T102621_N0510_R108_T31TFJ_20240824T225606.SAFE",
+      "ContentType": "application/octet-stream",
+      "ContentLength": 1137395656,
+      "OriginDate": "2025-03-28T20:25:25.204000Z",
+      "PublicationDate": "2025-04-13T14:03:39.001018Z",
+      "ModificationDate": "2026-03-31T09:13:54.027513Z",
+      "Online": true,
+      "EvictionDate": "9999-12-31T23:59:59.999999Z",
+      "S3Path": "/eodata/Sentinel-2/MSI/L2A_N0500/2023/03/30/S2A_MSIL2A_20230330T102621_N0510_R108_T31TFJ_20240824T225606.SAFE",
+      "Checksum": [
+        {
+          "Value": "d327183088343ae666e828d059dd3d41",
+          "Algorithm": "MD5",
+          "ChecksumDate": "2026-03-31T09:13:50.937714Z"
+        },
+        {
+          "Value": "a2f5a5b77d003b6241115dc660e28b55983592d68479fe36cd44c4518e070e6d",
+          "Algorithm": "BLAKE3",
+          "ChecksumDate": "2026-03-31T09:13:53.167968Z"
+        }
+      ],
+      "ContentDate": {
+        "Start": "2023-03-30T10:26:21.024000Z",
+        "End": "2023-03-30T10:26:21.024000Z"
+      },
+      "Footprint": "geography'SRID=4326;POLYGON ((4.247270439578822 43.99469620990302, 4.232032700041831 43.25815531909012, 5.583808279580875 43.235600960154144, 5.62664597371116 44.22320974043625, 4.330171475200756 44.24523130350561, 4.298778159073503 44.14964546792486, 4.250016199741518 44.003059809068965, 4.247270439578822 43.99469620990302))'",
+      "GeoFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.247270439578822,
+              43.99469620990302
+            ],
+            [
+              4.232032700041831,
+              43.25815531909012
+            ],
+            [
+              5.583808279580875,
+              43.235600960154144
+            ],
+            [
+              5.62664597371116,
+              44.22320974043625
+            ],
+            [
+              4.330171475200756,
+              44.24523130350561
+            ],
+            [
+              4.298778159073503,
+              44.14964546792486
+            ],
+            [
+              4.250016199741518,
+              44.003059809068965
+            ],
+            [
+              4.247270439578822,
+              43.99469620990302
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "download_url": "https://download.dataspace.copernicus.eu/odata/v1/Products(08468afb-5266-456e-842f-acb7480dbaaa)/$value",
+  "download_error": "HTTP Error 401: Unauthorized",
+  "impact": "No aligned H1/multi-year pixels available locally; no full-year satellite reconstruction or historical M2 fit is claimed."
+}

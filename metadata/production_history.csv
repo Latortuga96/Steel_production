@@ -1,0 +1,6 @@
+year,crude_steel_tonnes,source_id,document_page,verification_status,entity_boundary,site_attribution,used_in_fitting
+2019,3800000,R24,53,primary_indexed_extract_only,"Mediterranee reporting unit, Fos-sur-Mer/Saint-Chely",Fos is integrated steelmaking; Saint-Chely finishing; attribution plausible but not an independent site-metered label,False
+2020,3000000,R23,Europe property table; page unverified,primary_indexed_extract_only,"Mediterranee reporting unit, Fos-sur-Mer/Saint-Chely",Fos is integrated steelmaking; Saint-Chely finishing; attribution plausible but not an independent site-metered label,False
+2021,3400000,R05;R18,GEM table 8,GEM value; primary file unavailable; unverified,"Mediterranee reporting unit, Fos-sur-Mer/Saint-Chely",Fos is integrated steelmaking; Saint-Chely finishing; attribution plausible but not an independent site-metered label,False
+2022,3100000,R17,Europe property table; page unverified,primary_indexed_extract_only,"Mediterranee reporting unit, Fos-sur-Mer/Saint-Chely",Fos is integrated steelmaking; Saint-Chely finishing; attribution plausible but not an independent site-metered label,False
+2023,2400000,S01,97;99,primary_company_pdf_verified,"Mediterranee reporting unit, Fos-sur-Mer/Saint-Chely",Fos is integrated steelmaking; Saint-Chely finishing; attribution plausible but not an independent site-metered label,False

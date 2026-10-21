@@ -1,0 +1,7 @@
+asset,value,unit,source_id,valid_year,status
+site,4000000.0,tonnes crude steel/year,R03,2025 reference; provisional 2023 scenario,later_nominal_reference
+BF2,2000000.0,tonnes/year; hot metal vs steel equivalent ambiguous,S03,2023,unverified_unit_basis
+BF1,,tonnes hot metal/year,ASSUMED,2023,no_verified_rating; scenarios 1.6/2.0/2.4 Mt
+BOF1+BOF2,5100000.0,tonnes crude steel/year unit sum,R05,2026 current page,excluded_from_2023_effective_capacity
+future_EAF,2000000.0,tonnes crude steel/year,R05,announced future project,excluded_not_operating_2023
+site_whitepaper_assumption,5500000.0,tonnes steel/year assumed capacity,R07,2021 study,not_regulatory_limit; not_used

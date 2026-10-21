@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+tmp/
+*.pyc
+data/
+references/cache/
+references/*.pdf
+output/
+outputs/submission.zip
+.private/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/

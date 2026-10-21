@@ -1,0 +1,13 @@
+# Ground truth and identifiability
+
+The target is monthly tonnes of crude steel at Fos-sur-Mer, July-December 2023. No monthly site output measurements were supplied or found in the inspected public records. Group/Europe quarterly totals are not site labels. No tonnage MAE, RMSE, MAPE, R-squared or calibrated interval coverage is reported.
+
+The company-authored 2023 report pp.97/99 gives 2.4 Mt for ArcelorMittal Mediterranee, listing Fos-sur-Mer and Saint-Chely. Fos is integrated steelmaking; Saint-Chely is finishing. Attribution of crude steel to Fos is physically plausible, but the published label is a rounded annual reporting-unit total, not independently metered monthly output. It never fits, allocates or truncates monthly scenarios. The implied H1 residual in annual_plausibility.csv is context, not an H1 reconstruction. The high H2 stress leaves little H1 output and may be jointly implausible; no probability is assigned.
+
+BF1 idling is documented within September 2023; BF2 restarted within April 2023 following December 2022 idling. Exact days are unavailable. The 2024 company indexed extract corroborates continued BF1 idling; the full original was inaccessible. A later dossier describes sustained one-BF operation from November 2023, a distinct continuation statement. No documentary dates enter features, optical scores or change fitting. Operating history was known to the analyst: agreement is corroboration, not blind performance evaluation.
+
+The official 2025 dossier p.6 gives 4 Mt steel/year with two BFs, a later nominal reference only provisionally applied to 2023. Exact historical BF1/BOF ratings are unverified. The contemporary 2 Mt/year BF2 report has ambiguous hot-metal/steel-equivalent basis. Current GEM unit sums/statuses and announced EAF capacity are excluded. TransitionZero's 5.5 Mt/year assumption is not a verified regulatory limit.
+
+production_history.csv preserves historical values and individual verification status. Some original company factbooks were inaccessible; publisher-indexed extracts or the secondary GEM table were available. Four annual values without aligned historical imagery cannot identify a monthly multi-asset regression. M2 is not fitted. An actual public Copernicus catalogue query found H1 imagery, but a one-byte pixel-download probe returned HTTP 401. No H1 pixel data or full-year satellite validation are claimed.
+
+Annual emissions, shipping, demand and coarse thermal alerts are contextual proxies, not monthly steel measurements. They have not been substituted for output labels. The analysis separates measured reflectance, inferred optical regimes, assumed operating-state mapping/load, hot metal, metallic charge and crude steel.

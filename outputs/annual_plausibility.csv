@@ -1,0 +1,4 @@
+scenario,h2_scenario_tonnes,annual_reported_tonnes,h1_output_implied_by_annual_context,note
+base,1157631.5874294923,2400000,1242368.4125705077,Context only; high H2 stress can leave implausibly little H1 output. Not used to fit or truncate scenarios.
+high_no_bf1_reduction,2318904.109589041,2400000,81095.89041095879,Context only; high H2 stress can leave implausibly little H1 output. Not used to fit or truncate scenarios.
+low,600328.7671232877,2400000,1799671.2328767125,Context only; high H2 stress can leave implausibly little H1 output. Not used to fit or truncate scenarios.

@@ -1,0 +1,7 @@
+{
+  "prior_knowledge_disclosed": true,
+  "independence_limit": "Operating history was known to the analyst. The fit has no event-date inputs, but this is not blind out-of-sample validation.",
+  "month_agreement": true,
+  "industrial_event_day": "unavailable; do not equate best split day to actual shutdown day",
+  "reporting_lag": "September idling is reported/extended in October; corporate filing is retrospective."
+}

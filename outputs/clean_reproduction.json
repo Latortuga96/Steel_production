@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "environment": "same recorded dependency environment; isolated source directory",
+  "source_import_verified": true,
+  "source_directory": "C:\\Users\\flo28\\Downloads\\technical_test_DS_2\\tmp\\submission_repro_ibe_qy9_",
+  "command": [
+    "C:\\Users\\flo28\\Downloads\\technical_test_DS_2\\.venv\\Scripts\\python.exe",
+    "-m",
+    "qairbon_steel.cli",
+    "all",
+    "--config",
+    "C:\\Users\\flo28\\Downloads\\technical_test_DS_2\\tmp\\submission_repro_ibe_qy9_\\config.example.yaml",
+    "--data",
+    "C:\\Users\\flo28\\Downloads\\technical_test_DS_2\\data"
+  ],
+  "compared_tables": [
+    "data_inventory.csv",
+    "observations.csv",
+    "monthly_activity.csv",
+    "monthly_production.csv",
+    "coverage.csv",
+    "monthly_production_estimates.csv",
+    "inferred_states.csv",
+    "model_comparison.csv",
+    "spatial_separability.csv",
+    "feature_ablation.csv",
+    "uncertainty_propagation.csv"
+  ],
+  "numeric_relative_tolerance": 1e-12,
+  "tests_passed": 40,
+  "report_pages": 2,
+  "note": "Uses only extracted submission plus separately supplied rasters. Temporary rerun retained for inspection."
+}

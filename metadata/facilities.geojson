@@ -1,0 +1,483 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.889353,
+              43.433044
+            ],
+            [
+              4.889506,
+              43.433021
+            ],
+            [
+              4.890039,
+              43.432941
+            ],
+            [
+              4.890167,
+              43.432921
+            ],
+            [
+              4.890303,
+              43.433378
+            ],
+            [
+              4.889459,
+              43.433503
+            ],
+            [
+              4.889324,
+              43.433048
+            ],
+            [
+              4.889353,
+              43.433044
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "facility": "bf1",
+        "label": "Blast furnace 1",
+        "role": "industrial",
+        "attribution": "mapped building; adjacent thermal process uncertain",
+        "source_url": "https://www.openstreetmap.org/way/104514180",
+        "geometry_date": "2018-01-04",
+        "historical_status": "geometry predates 2023",
+        "confidence": "medium",
+        "licence": "OpenStreetMap contributors, ODbL",
+        "buffer_m": 40,
+        "centroid_lon": 4.889813618902969,
+        "centroid_lat": 43.43321270860215
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.888786,
+              43.435002
+            ],
+            [
+              4.888949,
+              43.434977
+            ],
+            [
+              4.889074,
+              43.435427
+            ],
+            [
+              4.888227,
+              43.435557
+            ],
+            [
+              4.888094,
+              43.435107
+            ],
+            [
+              4.888283,
+              43.435078
+            ],
+            [
+              4.888786,
+              43.435002
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "facility": "bf2",
+        "label": "Blast furnace 2",
+        "role": "industrial",
+        "attribution": "mapped building; adjacent thermal process uncertain",
+        "source_url": "https://www.openstreetmap.org/way/104513374",
+        "geometry_date": "2018-01-04",
+        "historical_status": "geometry predates 2023",
+        "confidence": "medium",
+        "licence": "OpenStreetMap contributors, ODbL",
+        "buffer_m": 40,
+        "centroid_lon": 4.888585657885103,
+        "centroid_lat": 43.435266688527186
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.895716,
+              43.445685
+            ],
+            [
+              4.898213,
+              43.446478
+            ],
+            [
+              4.898085,
+              43.446688
+            ],
+            [
+              4.899234,
+              43.447058
+            ],
+            [
+              4.899005,
+              43.44744
+            ],
+            [
+              4.899296,
+              43.447532
+            ],
+            [
+              4.899137,
+              43.447794
+            ],
+            [
+              4.898847,
+              43.447705
+            ],
+            [
+              4.8981261,
+              43.4474725
+            ],
+            [
+              4.897653,
+              43.44732
+            ],
+            [
+              4.897617,
+              43.44738
+            ],
+            [
+              4.897185,
+              43.447246
+            ],
+            [
+              4.897217,
+              43.447184
+            ],
+            [
+              4.895751,
+              43.446717
+            ],
+            [
+              4.895461,
+              43.446625
+            ],
+            [
+              4.895621,
+              43.446353
+            ],
+            [
+              4.895909,
+              43.446444
+            ],
+            [
+              4.895953,
+              43.446367
+            ],
+            [
+              4.89541,
+              43.446191
+            ],
+            [
+              4.895716,
+              43.445685
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "facility": "steelshop",
+        "label": "Steelshop (BOF area)",
+        "role": "industrial",
+        "attribution": "mapped building; adjacent thermal process uncertain",
+        "source_url": "https://www.openstreetmap.org/way/104513411",
+        "geometry_date": "2022-06-03",
+        "historical_status": "geometry predates 2023",
+        "confidence": "medium",
+        "licence": "OpenStreetMap contributors, ODbL",
+        "buffer_m": 0,
+        "centroid_lon": 4.897278048738344,
+        "centroid_lat": 43.44672851803826
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.884621,
+              43.429301
+            ],
+            [
+              4.884571,
+              43.429384
+            ],
+            [
+              4.884493,
+              43.429518
+            ],
+            [
+              4.884289,
+              43.429861
+            ],
+            [
+              4.88415,
+              43.429818
+            ],
+            [
+              4.884134,
+              43.429845
+            ],
+            [
+              4.884103,
+              43.429899
+            ],
+            [
+              4.884025,
+              43.429875
+            ],
+            [
+              4.883959,
+              43.429992
+            ],
+            [
+              4.884162,
+              43.430057
+            ],
+            [
+              4.884143,
+              43.430089
+            ],
+            [
+              4.884123,
+              43.430124
+            ],
+            [
+              4.883908,
+              43.43006
+            ],
+            [
+              4.883932,
+              43.430018
+            ],
+            [
+              4.883779,
+              43.429972
+            ],
+            [
+              4.883864,
+              43.429821
+            ],
+            [
+              4.883126,
+              43.429587
+            ],
+            [
+              4.883133,
+              43.429574
+            ],
+            [
+              4.882949,
+              43.429517
+            ],
+            [
+              4.883231,
+              43.429059
+            ],
+            [
+              4.883405,
+              43.429115
+            ],
+            [
+              4.883287,
+              43.429314
+            ],
+            [
+              4.883409,
+              43.429351
+            ],
+            [
+              4.883451,
+              43.429274
+            ],
+            [
+              4.883632,
+              43.429333
+            ],
+            [
+              4.883663,
+              43.429277
+            ],
+            [
+              4.884109,
+              43.429417
+            ],
+            [
+              4.884035,
+              43.429549
+            ],
+            [
+              4.884306,
+              43.429635
+            ],
+            [
+              4.884427,
+              43.429417
+            ],
+            [
+              4.88439,
+              43.429405
+            ],
+            [
+              4.884407,
+              43.429375
+            ],
+            [
+              4.884237,
+              43.429325
+            ],
+            [
+              4.884324,
+              43.42917
+            ],
+            [
+              4.884383,
+              43.429188
+            ],
+            [
+              4.884409,
+              43.429142
+            ],
+            [
+              4.884652,
+              43.429221
+            ],
+            [
+              4.88463,
+              43.429258
+            ],
+            [
+              4.884621,
+              43.429301
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "facility": "sinter",
+        "label": "Sinter building",
+        "role": "industrial",
+        "attribution": "mapped building; adjacent thermal process uncertain",
+        "source_url": "https://www.openstreetmap.org/way/104512928",
+        "geometry_date": "2018-01-04",
+        "historical_status": "geometry predates 2023",
+        "confidence": "medium",
+        "licence": "OpenStreetMap contributors, ODbL",
+        "buffer_m": 0,
+        "centroid_lon": 4.883788377238801,
+        "centroid_lat": 43.42953203604745
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8678,
+              43.4378
+            ],
+            [
+              4.8678,
+              43.4388
+            ],
+            [
+              4.8668,
+              43.4388
+            ],
+            [
+              4.8668,
+              43.4378
+            ],
+            [
+              4.8678,
+              43.4378
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "facility": "control_west",
+        "label": "Control West",
+        "role": "vegetated_reference",
+        "source_url": "supplied:data/20230708T102601/B04.tif+B03.tif+B02.tif",
+        "geometry_date": "2023-07-08",
+        "historical_status": "interpreted from contemporaneous raster",
+        "confidence": "low-to-medium",
+        "attribution": "unbuilt/vegetated reference inside industrial AOI, not surveyed negative",
+        "buffer_m": 0,
+        "centroid_lon": 4.8673,
+        "centroid_lat": 43.4383
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9015,
+              43.4356
+            ],
+            [
+              4.9015,
+              43.4366
+            ],
+            [
+              4.9005,
+              43.4366
+            ],
+            [
+              4.9005,
+              43.4356
+            ],
+            [
+              4.9015,
+              43.4356
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "facility": "control_east",
+        "label": "Control East",
+        "role": "vegetated_reference",
+        "source_url": "supplied:data/20230708T102601/B04.tif+B03.tif+B02.tif",
+        "geometry_date": "2023-07-08",
+        "historical_status": "interpreted from contemporaneous raster",
+        "confidence": "low-to-medium",
+        "attribution": "unbuilt/vegetated reference inside industrial AOI, not surveyed negative",
+        "buffer_m": 0,
+        "centroid_lon": 4.901000000000001,
+        "centroid_lat": 43.436099999999996
+      }
+    }
+  ]
+}

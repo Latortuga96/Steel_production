@@ -1,0 +1,11 @@
+{
+  "satellite_inputs": "available: 73 dates, 949 rasters; two empty spectral acquisitions rejected",
+  "monthly_production_ground_truth": "unavailable: absolute monthly tonnage accuracy, MAE/MAPE and validation R-squared cannot be estimated",
+  "verified_2023_unit_capacities": "incomplete: BF2 order-2 Mt rating has ambiguous output basis; BF1 rating and exact BOF ceiling are not verified",
+  "utilization_and_metal_balance": "unavailable: utilization, scrap share and yield are conditional assumptions, not satellite retrievals",
+  "coke_and_slag_subasset_geometry": "unresolved: excluded from facility-specific claims",
+  "raw_SAFE_quality_and_sun_angle": "not supplied: saturation and thin-cloud/shadow effects cannot be fully diagnosed",
+  "multisensor_inputs": "not retrieved or analyzed; VIIRS/Landsat/SAR are proposed followups only",
+  "historical_calibration_inputs": "Official catalogue found H1 2023 products; pixel-download probe returned HTTP 401. No H1/multi-year pixel features or matched monthly output labels; M2 not fitted.",
+  "online_detection_latency": "not evaluated: retrospective two-sided split uses future observations; acquisition gaps are not decision latency"
+}

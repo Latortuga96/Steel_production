@@ -1,0 +1,154 @@
+{
+  "scene_count": 73,
+  "raster_count": 949,
+  "facilities": [
+    "bf1",
+    "bf2",
+    "steelshop",
+    "sinter",
+    "control_west",
+    "control_east"
+  ],
+  "bf1_change": {
+    "feature": "topk_background_excess",
+    "n": 57,
+    "status": "candidate",
+    "change_date": "2023-09-05",
+    "bracket_start": "2023-09-04T10:36:29",
+    "bracket_end": "2023-09-06T10:26:01",
+    "support_start": "2023-08-12",
+    "support_end": "2023-09-14",
+    "median_before": 0.05471666529774666,
+    "median_after": 0.012699993948141733,
+    "direction": "decrease",
+    "bic_improvement": 9.23280198144437,
+    "block_permutation_p": 0.056,
+    "note": "Exploratory rank-mean split, unadjusted across facilities/features; no event-date input."
+  },
+  "bf2_change": {
+    "feature": "topk_background_excess",
+    "n": 58,
+    "status": "no_change_preferred_by_bic",
+    "change_date": "2023-09-01",
+    "bracket_start": "2023-08-30T10:36:31",
+    "bracket_end": "2023-09-04T10:36:29",
+    "support_start": "2023-07-18",
+    "support_end": "2023-12-03",
+    "median_before": 0.3434999883174896,
+    "median_after": 0.20303333550691605,
+    "direction": "decrease",
+    "bic_improvement": -7.041339440822089,
+    "block_permutation_p": 0.88,
+    "note": "Exploratory rank-mean split, unadjusted across facilities/features; no event-date input."
+  },
+  "production": {
+    "method": "conditional engineering scenario",
+    "base_h2_tonnes": 1157631.587429492,
+    "low_h2_tonnes": 600328.7671232875,
+    "high_h2_tonnes": 2318904.109589041,
+    "base_split": "2023-09-05",
+    "low_split": "2023-08-12",
+    "high_split": "no reduction",
+    "annual_output_not_fitted_tonnes": 2400000,
+    "annual_context_only": "Annual total is not a monthly target or validation label; no H1 production estimate was fitted.",
+    "absolute_tonnage_accuracy": "unidentifiable without independent production/utilization labels",
+    "base_parameters": {
+      "bf1_hot_metal_capacity_tpy": 2000000.0,
+      "bf2_hot_metal_capacity_tpy": 2000000.0,
+      "bf1_utilization_before": 0.75,
+      "bf1_utilization_after": 0.03,
+      "bf2_utilization": 0.75,
+      "metallic_to_crude_yield": 0.94,
+      "scrap_fraction_of_metallic_charge": 0.15,
+      "steelshop_crude_capacity_tpy": 4000000.0,
+      "steelshop_availability": 0.9
+    }
+  },
+  "coverage": [
+    {
+      "facility": "all_acquisitions",
+      "count": 73,
+      "median_gap_days": 2.5000115740740743,
+      "p90_gap_days": 3.0072916666666667,
+      "max_gap_days": 5.000949074074074,
+      "usable_percentage": 100.0
+    },
+    {
+      "facility": "bf1",
+      "count": 57,
+      "median_gap_days": 3.007175925925926,
+      "p90_gap_days": 5.000370370370371,
+      "max_gap_days": 10.000810185185186,
+      "usable_percentage": 78.08219178082192
+    },
+    {
+      "facility": "bf2",
+      "count": 58,
+      "median_gap_days": 3.007175925925926,
+      "p90_gap_days": 5.000300925925926,
+      "max_gap_days": 8.006574074074074,
+      "usable_percentage": 79.45205479452055
+    },
+    {
+      "facility": "control_east",
+      "count": 55,
+      "median_gap_days": 3.007175925925926,
+      "p90_gap_days": 5.000648148148148,
+      "max_gap_days": 10.000694444444445,
+      "usable_percentage": 75.34246575342466
+    },
+    {
+      "facility": "control_west",
+      "count": 53,
+      "median_gap_days": 3.007175925925926,
+      "p90_gap_days": 5.000925925925926,
+      "max_gap_days": 10.000810185185186,
+      "usable_percentage": 72.6027397260274
+    },
+    {
+      "facility": "sinter",
+      "count": 56,
+      "median_gap_days": 3.007175925925926,
+      "p90_gap_days": 5.000439814814815,
+      "max_gap_days": 10.000810185185186,
+      "usable_percentage": 76.71232876712328
+    },
+    {
+      "facility": "steelshop",
+      "count": 55,
+      "median_gap_days": 3.007175925925926,
+      "p90_gap_days": 5.00087962962963,
+      "max_gap_days": 10.000694444444445,
+      "usable_percentage": 75.34246575342466
+    },
+    {
+      "facility": "both_bfs",
+      "count": 57,
+      "median_gap_days": 3.007175925925926,
+      "p90_gap_days": 5.000370370370371,
+      "max_gap_days": 10.000810185185186,
+      "usable_percentage": 78.08219178082192
+    }
+  ],
+  "sensitivity_fits": 85,
+  "blockers": {
+    "satellite_inputs": "available: 73 dates, 949 rasters; two empty spectral acquisitions rejected",
+    "monthly_production_ground_truth": "unavailable: absolute monthly tonnage accuracy, MAE/MAPE and validation R-squared cannot be estimated",
+    "verified_2023_unit_capacities": "incomplete: BF2 order-2 Mt rating has ambiguous output basis; BF1 rating and exact BOF ceiling are not verified",
+    "utilization_and_metal_balance": "unavailable: utilization, scrap share and yield are conditional assumptions, not satellite retrievals",
+    "coke_and_slag_subasset_geometry": "unresolved: excluded from facility-specific claims",
+    "raw_SAFE_quality_and_sun_angle": "not supplied: saturation and thin-cloud/shadow effects cannot be fully diagnosed",
+    "multisensor_inputs": "not retrieved or analyzed; VIIRS/Landsat/SAR are proposed followups only",
+    "historical_calibration_inputs": "Official catalogue found H1 2023 products; pixel-download probe returned HTTP 401. No H1/multi-year pixel features or matched monthly output labels; M2 not fitted.",
+    "online_detection_latency": "not evaluated: retrospective two-sided split uses future observations; acquisition gaps are not decision latency"
+  },
+  "documentary_comparison": {
+    "prior_knowledge_disclosed": true,
+    "independence_limit": "Operating history was known to the analyst. The fit has no event-date inputs, but this is not blind out-of-sample validation.",
+    "month_agreement": true,
+    "industrial_event_day": "unavailable; do not equate best split day to actual shutdown day",
+    "reporting_lag": "September idling is reported/extended in October; corporate filing is retrospective."
+  },
+  "primary_regime_h2_tonnes": 1157631.587429492,
+  "feature_ablation_fits": 61
+}

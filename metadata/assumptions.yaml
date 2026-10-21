@@ -1,0 +1,85 @@
+scope: 'Conditional engineering scenarios, NOT calibrated predictions or measured production'
+annual_output_used_for_calibration: false
+parameters:
+  bf1_hot_metal_capacity_tpy:
+    id: A01
+    low: 1600000
+    base: 2000000
+    high: 2400000
+    source_ids: [S03, S04]
+    status: analyst_approximation
+    note: 'Exact 2023 BF1 hot-metal rating not verified. Order-2 Mt assumption, NOT derived by dividing site capacity.'
+  bf2_hot_metal_capacity_tpy:
+    id: A02
+    low: 1800000
+    base: 2000000
+    high: 2200000
+    source_ids: [S03, S04]
+    status: conditional_unit_interpretation
+    note: '2023 reporting describes a 2 Mt/year BF, but hot-metal versus crude-steel-equivalent basis is not explicit; treating it as hot metal is an assumption.'
+  bf1_utilization_before:
+    id: A03
+    low: 0.55
+    base: 0.75
+    high: 0.90
+    source_ids: [ASSUMED]
+    status: analyst_scenario
+    note: 'Optical proxy does not identify absolute utilization; these are conditional utilization inputs.'
+  bf1_utilization_after:
+    id: A04
+    low: 0.0
+    base: 0.03
+    high: 0.15
+    source_ids: [ASSUMED]
+    status: analyst_scenario
+    note: 'Low-regime scenario permits residual production; no automatic zero-production or 50% site-output claim.'
+  bf2_utilization:
+    id: A05
+    low: 0.55
+    base: 0.75
+    high: 0.90
+    source_ids: [ASSUMED]
+    status: analyst_scenario
+    note: 'Continuing intermittent hotspots support activity, not a measured utilization rate; unobserved downtime remains possible.'
+  metallic_to_crude_yield:
+    id: A06
+    low: 0.90
+    base: 0.94
+    high: 0.97
+    source_ids: [ASSUMED]
+    status: analyst_scenario
+    note: 'Mass of crude steel / total metallic charge; site-specific BOF yield unavailable.'
+  scrap_fraction_of_metallic_charge:
+    id: A07
+    low: 0.10
+    base: 0.15
+    high: 0.25
+    source_ids: [S12, ASSUMED]
+    status: analyst_scenario
+    note: 'Mass fraction in total metallic charge; values are scenario choices, not measured Fos scrap input.'
+  steelshop_crude_capacity_tpy:
+    id: A08
+    low: 3800000
+    base: 4000000
+    high: 4600000
+    source_ids: [S05, ASSUMED]
+    status: conditional_site_ceiling
+    note: 'Historic corporate description says more than 4 Mt/year; the verified 2025 dossier R03 gives 4 Mt/year. Neither proves an exact 2023 BOF rating. The upper 4.6 Mt/year is an explicitly different capacity scenario, not temporary operation beyond its own nameplate; modern GEM unit sums are excluded.'
+  steelshop_availability:
+    id: A09
+    low: 0.75
+    base: 0.90
+    high: 1.0
+    source_ids: [ASSUMED]
+    status: analyst_scenario
+    note: 'Effective availability ceiling, not inferred from steelshop reflectance.'
+state_mapping:
+  id: A10
+  base: 'Map the imagery-only BF1 candidate split to a higher/lower utilization scenario; do not classify individual non-detections as off.'
+  low: 'Earliest supported or sensitivity split, with low engineering parameters.'
+  high: 'No BF1 reduction throughout H2, with high parameters: lack of blind or definitive state validation is included.'
+  note: 'The primary block diagnostic is exploratory and may be marginal; no-change stress case is mandatory.'
+annual_plausibility:
+  source_id: S01
+  crude_steel_2023_tonnes: 2400000
+  use: 'Independent plausibility context only: no monthly labels, fitting, scaling or envelope truncation.'

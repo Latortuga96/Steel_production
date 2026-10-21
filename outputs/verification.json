@@ -1,0 +1,13 @@
+{
+  "report_pages": 2,
+  "tests_passed": 40,
+  "failures": 0,
+  "acquisitions": 73,
+  "inventory_rows": 949,
+  "facility_observations": 438,
+  "monthly_production_rows": 6,
+  "consistency_checks": "passed",
+  "report_sha256": "4cfc40352a3be7a3e54f201b251b190d5c7d3ef7f6391ae61ffc79520ed77de8",
+  "sensitivity_fits": 85,
+  "scientific_limit": "No independent monthly tonnage accuracy or blind event validation is claimed."
+}

@@ -1,0 +1,7 @@
+month,draws,scenario_q10_tonnes,scenario_q50_tonnes,scenario_q90_tonnes,status,unknown_support_days
+2023-07,1000,224927.14619874454,260746.50405987544,296540.3419718976,"diagnostic optical-to-operation assumed-prior propagation, not primary-model credible interval; monthly-mean approximation",0
+2023-08,1000,226659.83688520873,259536.92161811912,295630.4849174962,"diagnostic optical-to-operation assumed-prior propagation, not primary-model credible interval; monthly-mean approximation",0
+2023-09,1000,215712.4469125183,249550.89926280465,283394.7797371843,"diagnostic optical-to-operation assumed-prior propagation, not primary-model credible interval; monthly-mean approximation",0
+2023-10,1000,220498.96671974144,257706.37757180433,292230.4151142114,"diagnostic optical-to-operation assumed-prior propagation, not primary-model credible interval; monthly-mean approximation",0
+2023-11,1000,215272.31152808483,250936.38237630716,284103.14282638853,"diagnostic optical-to-operation assumed-prior propagation, not primary-model credible interval; monthly-mean approximation",0
+2023-12,1000,214046.6843312167,254331.85277556902,290097.44124488725,"diagnostic optical-to-operation assumed-prior propagation, not primary-model credible interval; monthly-mean approximation",0

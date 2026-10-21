@@ -1,0 +1,4 @@
+buffer_m,centroid_distance_m,building_edge_distance_m,bf1_pixels,bf2_pixels,shared_pixels,one_pixel_halo_shared,interpretation
+20,248.88893758536736,168.8697107256845,23,24,0,0,Independent extraction supports are testable; no proof of optical point-spread isolation or correct process attribution.
+40,248.88893758536736,168.8697107256845,40,43,0,0,Independent extraction supports are testable; no proof of optical point-spread isolation or correct process attribution.
+60,248.88893758536736,168.8697107256845,70,71,0,0,Independent extraction supports are testable; no proof of optical point-spread isolation or correct process attribution.

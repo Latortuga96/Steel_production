@@ -1,0 +1,17 @@
+{
+  "M0": "capacity-only prior; no satellite data and no fitted production data",
+  "M1": "diagnostic conditional optical-to-operation mapping; persistent heat conflicts with documented BF1 idling, so rejected as primary tonnage scenario",
+  "primary_model": "M1_split: conditional lower load after satellite-only BF1 proxy change; month corroboration, not blind validation",
+  "M2": "not fitted: no matched full-year satellite features and compatible training production labels",
+  "annual_2023_used_in_fitting": false,
+  "monthly_accuracy_metrics": null,
+  "uncertainty_components": {
+    "radiometry": "feature/mask/registration ablations",
+    "sampling": "valid fractions/gaps and nearest-view support; unknown state stress",
+    "classification": "fixed emissions/dwell and state-probability stress, not calibrated",
+    "conditional_load": "analyst 0.55-0.90 active loads",
+    "capacity": "unverified historical equipment and chain ratings",
+    "conversion": "scrap/yield and BOF ceiling scenarios",
+    "boundary": "annual corporate unit includes downstream Saint-Chely; no monthly site labels"
+  }
+}

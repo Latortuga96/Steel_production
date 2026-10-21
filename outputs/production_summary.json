@@ -1,0 +1,23 @@
+{
+  "method": "conditional engineering scenario",
+  "base_h2_tonnes": 1157631.587429492,
+  "low_h2_tonnes": 600328.7671232875,
+  "high_h2_tonnes": 2318904.109589041,
+  "base_split": "2023-09-05",
+  "low_split": "2023-08-12",
+  "high_split": "no reduction",
+  "annual_output_not_fitted_tonnes": 2400000,
+  "annual_context_only": "Annual total is not a monthly target or validation label; no H1 production estimate was fitted.",
+  "absolute_tonnage_accuracy": "unidentifiable without independent production/utilization labels",
+  "base_parameters": {
+    "bf1_hot_metal_capacity_tpy": 2000000.0,
+    "bf2_hot_metal_capacity_tpy": 2000000.0,
+    "bf1_utilization_before": 0.75,
+    "bf1_utilization_after": 0.03,
+    "bf2_utilization": 0.75,
+    "metallic_to_crude_yield": 0.94,
+    "scrap_fraction_of_metallic_charge": 0.15,
+    "steelshop_crude_capacity_tpy": 4000000.0,
+    "steelshop_availability": 0.9
+  }
+}

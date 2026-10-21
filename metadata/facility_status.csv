@@ -1,0 +1,9 @@
+facility,status,source,confidence,claim_limit
+bf1,mapped_building_plus_uncertain_casting_margin,OSM way 104514180 last edited 2018-01-04,medium,hotspot attribution is not direct furnace-throughput measurement
+bf2,mapped_building_plus_uncertain_casting_margin,OSM way 104513374 last edited 2018-01-04,medium,intermittent hotspots do not establish continuous production
+steelshop,mapped_building,OSM way 104513411 last edited 2022-06-03,medium,building covers mixed steelmaking sources
+sinter,mapped_building,OSM way 104512928 last edited 2018-01-04,medium,building signature may not capture the whole sintering process
+coke,unresolved_excluded,no verified subasset geometry established,unresolved,no coke-specific activity or production claim
+slag,unresolved_excluded,no verified subasset geometry established,unresolved,no slag-specific activity or production claim
+control_west,interpreted_vegetated_reference,2023-07-08 supplied RGB and NDVI,low-to-medium,inside industrial AOI not certified negative ground truth
+control_east,interpreted_vegetated_reference,2023-07-08 supplied RGB and NDVI,low-to-medium,seasonal land-cover confounding remains

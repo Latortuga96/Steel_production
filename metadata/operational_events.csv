@@ -1,0 +1,4 @@
+asset,event,event_start,event_end,date_precision,source_id,publication_period,validation_role
+bf1,temporary idling,2023-09-01,2023-09-30,month,S01;R20,2024-03;2025 retrospective,post-fit month corroboration; no exact day
+bf2,restart,2023-04-01,2023-04-30,month,S01,2024-03 retrospective,context outside supplied observation window
+bf2,temporary idling,2022-12-01,2022-12-31,month,S01,2024-03 retrospective,context outside supplied observation window
