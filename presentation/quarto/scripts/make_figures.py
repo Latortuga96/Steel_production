@@ -8,12 +8,14 @@ Outputs: presentation/quarto/figures/*.svg
 from __future__ import annotations
 
 import csv
+import numpy as np
 import json
 import math
 from collections import defaultdict
 from pathlib import Path
 
 import matplotlib
+import matplotlib.dates
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -237,3 +239,209 @@ ax.axis("off")
 save(fig, "fig_site.svg")
 
 print("figures written to", OUT)
+
+
+# 6. Annual crude steel, Méditerranée reporting unit ------------------------------------
+history = read_csv(REPO / "metadata" / "production_history.csv")
+fig, ax = plt.subplots(figsize=(7.5, 4.8))
+years = [int(r["year"]) for r in history]
+values = [float(r["crude_steel_tonnes"]) / 1e6 for r in history]
+ax.set_ylim(0, 4.9)
+style_axis(ax)
+for year, value, row in zip(years, values, history):
+    verified = row["verification_status"] == "primary_company_pdf_verified"
+    ax.bar(year, value, width=0.5, color=HEAT if year == 2023 else NEUTRAL, linewidth=0)
+    ax.text(year, value + 0.06 if value < 3.7 else value - 0.42, f"{value:.1f}", ha="center", va="bottom", fontsize=19, color=INK, fontweight="bold")
+ax.axhline(4.0, color=INK, linewidth=1.2, linestyle=(0, (4, 4)))
+ax.text(2023.3, 4.12, "4.0 Mt/yr nominal capacity (2025 ref.)", fontsize=15, color=INK, va="bottom", ha="right")
+ax.set_xticks(years, [str(y) for y in years])
+ax.set_ylabel("Crude steel (Mt per year)")
+save(fig, "fig_annual.svg")
+
+
+# 7. Operating history timeline ------------------------------------------------------------
+fig, ax = plt.subplots(figsize=(15, 3.6))
+months = [(2022, m) for m in range(10, 13)] + [(2023, m) for m in range(1, 13)] + [(2024, 1)]
+x_of = {ym: i for i, ym in enumerate(months)}
+ax.set_xlim(-0.2, len(months) - 0.8)
+ax.set_ylim(-1.6, 2.2)
+ax.axis("off")
+ax.add_patch(plt.Rectangle((x_of[(2023, 7)], -0.55), 6, 1.1, facecolor="#E3ECF6", linewidth=0))
+ax.text(x_of[(2023, 7)] + 3, 0.0, "Study window: 73 Sentinel-2 dates", ha="center", va="center", fontsize=17,
+        color="#1D4F86", fontweight="bold")
+ax.plot([0, len(months) - 1], [-0.75, -0.75], color=NEUTRAL, linewidth=1.5)
+for (y, m), i in x_of.items():
+    ax.plot([i, i], [-0.82, -0.68], color=NEUTRAL, linewidth=1.2)
+    label = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]
+    ax.text(i + 0.5, -1.05, label, ha="center", fontsize=15, color=MUTED)
+    if m == 1 or i == 0:
+        ax.text(i + 0.05, -1.5, str(y), ha="left", fontsize=15, color=INK, fontweight="bold")
+events = [
+    ((2022, 12), "BF2 idled", COOL, 1.25),
+    ((2023, 4), "BF2 restarts", COOL, 1.25),
+    ((2023, 9), "BF1 idled", HEAT, 1.25),
+]
+for ym, text, color, yy in events:
+    xc = x_of[ym] + 0.5
+    ax.plot([xc, xc], [0.62, yy - 0.15], color=color, linewidth=2)
+    ax.scatter([xc], [yy - 0.15], s=110, color=color, edgecolor=PAPER, linewidth=2, zorder=3)
+    ax.text(xc, yy + 0.05, text, ha="center", va="bottom", fontsize=18, color=INK, fontweight="bold")
+ax.text(x_of[(2023, 9)] + 0.5, 1.95, "month known, day not published", ha="center", fontsize=14, color=MUTED)
+save(fig, "fig_timeline.svg")
+
+
+# 8. Why B12: blackbody radiance at furnace temperatures ------------------------------
+h, c, k = 6.626e-34, 2.998e8, 1.381e-23
+wl = np.linspace(0.4, 2.6, 400) * 1e-6
+
+
+def planck(lam, t):
+    return 2 * h * c**2 / lam**5 / (np.exp(h * c / (lam * k * t)) - 1)
+
+
+fig, ax = plt.subplots(figsize=(9, 5.2))
+ax.axvspan(1.565, 1.655, color="#E3ECF6", linewidth=0)
+ax.axvspan(2.100, 2.280, color=HEAT_WASH, linewidth=0)
+ax.text(1.61, 3e5, "B11", ha="center", fontsize=17, color="#1D4F86", fontweight="bold")
+ax.text(2.19, 3e5, "B12", ha="center", fontsize=17, color="#9A3412", fontweight="bold")
+wl_um = np.linspace(1.0, 2.6, 300)
+for t_c, color in [(1400, HEAT), (1100, "#D9622B"), (800, "#E8A07C"), (500, NEUTRAL)]:
+    rad = planck(wl_um * 1e-6, t_c + 273.15) * 1e-6  # W m-2 sr-1 um-1
+    ax.plot(wl_um, rad, color=color, linewidth=3)
+    ratio = planck(2.19e-6, t_c + 273.15) / planck(1.61e-6, t_c + 273.15)
+    ax.text(2.62, rad[-1], f" {t_c} °C   B12/B11 = {ratio:.1f}", va="center", fontsize=15, color=INK)
+ax.set_yscale("log")
+ax.set_xlim(1.0, 2.6)
+ax.set_ylim(1e1, 1e6)
+style_axis(ax)
+ax.set_xlabel("Wavelength (µm)")
+ax.set_ylabel("Blackbody radiance\n(W m⁻² sr⁻¹ µm⁻¹, log scale)")
+save(fig, "fig_planck.svg")
+
+
+# 9. Monthly central output by model ----------------------------------------------------
+series = defaultdict(dict)
+for row in models:
+    if row["scenario"] == "central":
+        series[row["model"]][row["month"]] = float(row["crude_steel_tonnes"]) / 1e3
+fig, ax = plt.subplots(figsize=(9.5, 5.4))
+ax.set_ylim(0, 320)
+ax.set_xlim(-0.3, 5.9)
+style_axis(ax)
+ax.axvline(1.5, color=INK, linewidth=1.2, linestyle=(0, (4, 4)))
+ax.text(1.56, 312, "BF1 split ≈ 5 Sep", fontsize=16, color=INK, va="top")
+for key, color, label in [("M1", COOL, "M1 · heat = operation"), ("M0", NEUTRAL, "M0 · no satellite"),
+                          ("M1_split", HEAT, "M1_split · primary")]:
+    ys = [series[key][m] for m in sorted(series[key])]
+    ax.plot(range(6), ys, color=color, linewidth=3.5 if key == "M1_split" else 2.5, marker="o", markersize=9,
+            markeredgecolor=PAPER, markeredgewidth=2)
+    ax.text(5.12, ys[-1] + (8 if key == "M1" else -8 if key == "M0" else 0), label, va="center",
+            fontsize=16, color=INK, fontweight="bold" if key == "M1_split" else "normal")
+ax.set_xticks(range(6), MONTHS)
+ax.set_ylabel("Crude steel, central (kt per month)")
+save(fig, "fig_models_monthly.svg")
+
+
+# 10. Acquisition calendar (public archive metadata) -----------------------------------
+acq = read_csv(Path(__file__).resolve().parents[1] / "data" / "acquisitions.csv")
+import datetime as _dt  # noqa: E402
+
+fig, ax = plt.subplots(figsize=(15, 2.9))
+start = _dt.date(2023, 7, 1)
+for r in acq:
+    d = _dt.date.fromisoformat(r["date"])
+    cloud = float(r["scene_cloud_cover_pct"])
+    x = (d - start).days
+    color = COOL if cloud < 10 else ("#9DB8D9" if cloud < 50 else "#D3CEC4")
+    ax.bar(x, 1, width=1.6, color=color, linewidth=0)
+for i, name in enumerate(["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]):
+    x0 = (_dt.date(2023, 7 + i, 1) - start).days
+    ax.axvline(x0 - 0.9, color="#C9C2B5", linewidth=1)
+    ax.text(x0 + 14, -0.32, name, ha="center", fontsize=17, color=MUTED)
+ax.set_xlim(-2, 185)
+ax.set_ylim(-0.5, 1.05)
+ax.axis("off")
+save(fig, "fig_acquisitions.svg")
+
+
+# 11. Scene-by-scene activity from the rerun on public Sentinel-2 data ------------------
+import pandas as pd  # noqa: E402
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+obs = pd.read_csv(DATA / "public_rerun_observations.csv", parse_dates=["date"])
+summary = json.loads((DATA / "public_rerun_summary.json").read_text(encoding="utf-8"))
+split = pd.Timestamp(summary["changes"]["bf1"]["change_date"])
+
+fig, axes = plt.subplots(4, 1, figsize=(17, 7.8), sharex=True,
+                         gridspec_kw={"height_ratios": [1.25, 1.25, 0.8, 0.75], "hspace": 0.32})
+panels = [
+    ("bf1", "Blast furnace 1", HEAT),
+    ("bf2", "Blast furnace 2", COOL),
+]
+for ax, (key, title, color) in zip(axes[:2], panels):
+    d = obs[(obs.facility == key) & obs.usable]
+    style_axis(ax)
+    ax.axvspan(pd.Timestamp("2023-09-01"), pd.Timestamp("2023-10-01"), color=HEAT_WASH, alpha=0.55, linewidth=0)
+    ax.scatter(d.date, d.topk_background_excess, s=46, color=color, edgecolor=PAPER, linewidth=1.2, zorder=3)
+    ax.set_ylim(-0.08, 0.75)
+    ax.set_title(title, loc="left", fontsize=19, color=INK, fontweight="bold", pad=6)
+    if key == "bf1":
+        c = summary["changes"]["bf1"]
+        ax.plot([pd.Timestamp("2023-07-01"), split], [c["median_before"]] * 2, color=INK, linewidth=2)
+        ax.plot([split, pd.Timestamp("2023-12-31")], [c["median_after"]] * 2, color=INK, linewidth=2)
+        ax.text(pd.Timestamp("2023-07-03"), c["median_before"] + 0.05, f"median {c['median_before']:.3f}",
+                fontsize=15, color=INK)
+        ax.text(pd.Timestamp("2023-10-10"), c["median_after"] + 0.05, f"median {c['median_after']:.3f}",
+                fontsize=15, color=INK)
+        ax.text(pd.Timestamp("2023-10-03"), 0.70, "◀ documented idling (month only)", fontsize=14,
+                color="#9A3412", va="top")
+for ax in axes[:3]:
+    ax.axvline(split, color=INK, linewidth=1.2, linestyle=(0, (4, 4)))
+axes[0].text(split - pd.Timedelta(days=1), 0.70, "imagery-only split, 5 Sep ", fontsize=14, color=INK, va="top", ha="right")
+
+ax = axes[2]
+style_axis(ax)
+for key, marker in [("control_west", "o"), ("control_east", "s")]:
+    d = obs[(obs.facility == key) & obs.usable]
+    ax.scatter(d.date, d.topk_background_excess, s=34, color=NEUTRAL, marker=marker, edgecolor=PAPER, linewidth=1)
+ax.set_ylim(-0.08, 0.12)
+ax.set_title("Vegetated controls (W ●, E ■)", loc="left", fontsize=17, color=INK, fontweight="bold", pad=6)
+
+ax = axes[3]
+style_axis(ax)
+d = obs[(obs.facility == "bf1") & obs.high_anomaly_probability.notna()]
+ax.plot(d.date, d.high_anomaly_probability, color=HEAT, linewidth=2)
+ax.fill_between(d.date, 0, d.high_anomaly_probability, color=HEAT_WASH, alpha=0.6, linewidth=0)
+ax.set_ylim(0, 1.05)
+ax.set_yticks([0, 0.5, 1])
+ax.axvline(split, color=INK, linewidth=1.2, linestyle=(0, (4, 4)))
+ax.set_title("BF1 optical model: probability of a ‘hot’ state", loc="left", fontsize=17, color=INK,
+             fontweight="bold", pad=6)
+axes[-1].xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%b"))
+axes[-1].set_xlim(pd.Timestamp("2023-06-28"), pd.Timestamp("2024-01-02"))
+fig.text(0.085, 0.62, "SWIR activity proxy (B12 − B11 excess)", rotation=90, fontsize=16, color=MUTED, va="center")
+save(fig, "fig_timeseries.svg")
+
+
+# 12. Plausibility: implied first half vs scenario second half --------------------------
+fig, ax = plt.subplots(figsize=(14, 2.9))
+h2_low, h2_c, h2_high = 0.5594, 1.1576, 2.3189
+ax.barh([0], [2.4 - h2_c], left=[0], height=0.5, color="#D3CEC4", linewidth=0)
+ax.barh([0], [h2_c], left=[2.4 - h2_c], height=0.5, color=HEAT, linewidth=0)
+ax.text((2.4 - h2_c) / 2, 0, "Jan–Jun implied ≈ 1.24 Mt", ha="center", va="center", fontsize=18, color=INK)
+ax.text(2.4 - h2_c / 2, 0, "Jul–Dec central 1.16 Mt", ha="center", va="center", fontsize=18, color="white",
+        fontweight="bold")
+ax.plot([2.4 - h2_high, 2.4 - h2_low], [-0.45, -0.45], color=INK, linewidth=2.5)
+for x in [2.4 - h2_high, 2.4 - h2_low]:
+    ax.plot([x, x], [-0.52, -0.38], color=INK, linewidth=2.5)
+ax.text(2.4 - h2_high, -0.62, "where the H1 / H2 boundary would fall under the low and high scenarios", va="top",
+        fontsize=15, color=MUTED)
+ax.axvline(2.4, color=INK, linewidth=1.5)
+ax.text(2.4, 0.42, "2.4 Mt reported, 2023", ha="right", va="bottom", fontsize=16, color=INK, fontweight="bold")
+ax.set_xlim(0, 2.75)
+ax.set_ylim(-0.95, 0.75)
+ax.set_yticks([])
+ax.tick_params(length=0)
+ax.spines["bottom"].set_color(NEUTRAL)
+ax.set_xlabel("Crude steel, 2023 (Mt)")
+save(fig, "fig_plausibility.svg")

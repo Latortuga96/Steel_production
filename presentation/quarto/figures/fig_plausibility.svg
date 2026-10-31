@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="801.894375pt" height="219.034594pt" viewBox="0 0 801.894375 219.034594" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-31T16:21:52.909375</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 219.034594 
+L 801.894375 219.034594 
+L 801.894375 0 
+L 0 0 
+L 0 219.034594 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 17.094375 164.376 
+L 798.294375 164.376 
+L 798.294375 3.6 
+L 17.094375 3.6 
+L 17.094375 164.376 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 17.094375 98.174118 
+L 370.026331 98.174118 
+L 370.026331 50.887059 
+L 17.094375 50.887059 
+z
+" clip-path="url(#pf43cd1d85e)" style="fill: #d3cec4"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 370.026331 98.174118 
+L 698.86892 98.174118 
+L 698.86892 50.887059 
+L 370.026331 50.887059 
+z
+" clip-path="url(#pf43cd1d85e)" style="fill: #c2410c"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 18px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5b6372" x="17.094375" y="185.3135" transform="rotate(-0 17.094375 185.3135)">0.0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 18px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5b6372" x="159.130739" y="185.3135" transform="rotate(-0 159.130739 185.3135)">0.5</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 18px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5b6372" x="301.167102" y="185.3135" transform="rotate(-0 301.167102 185.3135)">1.0</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 18px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5b6372" x="443.203466" y="185.3135" transform="rotate(-0 443.203466 185.3135)">1.5</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 18px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5b6372" x="585.23983" y="185.3135" transform="rotate(-0 585.23983 185.3135)">2.0</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 18px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5b6372" x="727.276193" y="185.3135" transform="rotate(-0 727.276193 185.3135)">2.5</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 18px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #5b6372" x="407.694375" y="211.092797" transform="rotate(-0 407.694375 211.092797)">Crude steel, 2023 (Mt)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_7">
+    <path d="M 40.132673 117.088941 
+L 539.958637 117.088941 
+" clip-path="url(#pf43cd1d85e)" style="fill: none; stroke: #141b2d; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 40.132673 123.709129 
+L 40.132673 110.468753 
+" clip-path="url(#pf43cd1d85e)" style="fill: none; stroke: #141b2d; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 539.958637 123.709129 
+L 539.958637 110.468753 
+" clip-path="url(#pf43cd1d85e)" style="fill: none; stroke: #141b2d; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 698.86892 164.376 
+L 698.86892 3.6 
+" clip-path="url(#pf43cd1d85e)" style="fill: none; stroke: #141b2d; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 17.094375 164.376 
+L 798.294375 164.376 
+" style="fill: none; stroke: #b9b2a5; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 18px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #141b2d" x="193.560353" y="81.07844" transform="rotate(-0 193.560353 81.07844)">Jan–Jun implied ≈ 1.24 Mt</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="534.447626" y="81.07844" transform="rotate(-0 534.447626 81.07844)">Jul–Dec central 1.16 Mt</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 15px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #5b6372" x="40.132673" y="147.697791" transform="rotate(-0 40.132673 147.697791)">where the H1 / H2 boundary would fall under the low and high scenarios</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: end; fill: #141b2d" x="698.86892" y="30.950084" transform="rotate(-0 698.86892 30.950084)">2.4 Mt reported, 2023</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf43cd1d85e">
+   <rect x="17.094375" y="3.6" width="781.2" height="160.776"/>
+  </clipPath>
+ </defs>
+</svg>

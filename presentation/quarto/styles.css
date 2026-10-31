@@ -671,3 +671,50 @@ body {
   right: -80px;
   top: -60px;
 }
+
+/* ---------- study-area layout ---------- */
+.reveal .grid-map {
+  display: grid;
+  grid-template-columns: 0.72fr 1.45fr 0.75fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.reveal .map-facts {
+  display: grid;
+  gap: 30px;
+}
+
+.reveal .map-facts .kpi .num { font-size: 48px; }
+.reveal .map-facts .kpi .label { font-size: 21px; }
+
+.reveal .legend-row p {
+  font-size: 21px;
+  color: var(--muted);
+  margin: 6px 0 26px 0;
+}
+
+.reveal .swatch {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  vertical-align: -2px;
+  margin: 0 8px 0 18px;
+}
+
+.reveal .swatch.s1 { background: #2563a6; margin-left: 0; }
+.reveal .swatch.s2 { background: #9db8d9; }
+.reveal .swatch.s3 { background: #d3cec4; }
+
+.reveal .lead .tag { margin-left: 6px; }
+
+.reveal .grid-map { grid-template-columns: 1.6fr 1fr; gap: 44px; align-items: start; }
+.reveal .map-facts { gap: 18px; }
+.reveal .map-facts .kpi .num { font-size: 40px; }
+.reveal .kpi-stack { gap: 14px; }
+.reveal .kpi-stack .card { padding: 20px 30px; }
+.reveal .kpi-stack .kpi .num { font-size: 60px; margin-bottom: 4px; }
+.reveal .map-facts .kpi .num { font-size: 34px; }
+.reveal .map-facts .kpi .label { font-size: 19px; }
+.reveal .map-facts { gap: 12px; }
