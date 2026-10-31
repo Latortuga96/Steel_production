@@ -136,7 +136,7 @@ ax.text(1.56, 412, "BF1 split ≈ 5 Sep", fontsize=17, color=INK, va="top")
 ax.set_xticks(range(6), MONTHS)
 ax.set_ylabel("Crude steel (kt per month)")
 ax.plot([], [], color=HEAT, linewidth=5, label="Central scenario (M1_split)")
-ax.add_patch(plt.Rectangle((0, 0), 0, 0, facecolor=HEAT_WASH, label="Conditional low–high envelope"))
+ax.add_patch(plt.Rectangle((0, 0), 0, 0, facecolor=HEAT_WASH, label="Scenario extremes (low–high)"))
 ax.legend(loc="lower left", frameon=False, fontsize=17, ncols=1, bbox_to_anchor=(0, -0.36))
 save(fig, "fig_monthly.svg")
 
@@ -301,7 +301,7 @@ def planck(lam, t):
     return 2 * h * c**2 / lam**5 / (np.exp(h * c / (lam * k * t)) - 1)
 
 
-fig, ax = plt.subplots(figsize=(9, 5.2))
+fig, ax = plt.subplots(figsize=(7.6, 5.0))
 ax.axvspan(1.565, 1.655, color="#E3ECF6", linewidth=0)
 ax.axvspan(2.100, 2.280, color=HEAT_WASH, linewidth=0)
 ax.text(1.61, 3e5, "B11", ha="center", fontsize=17, color="#1D4F86", fontweight="bold")
@@ -313,12 +313,13 @@ for t_c, color in [(1500, "#8F2A06"), (1200, HEAT), (900, "#E08A5A"), (600, NEUT
     ratio = planck(2.19e-6, t_c + 273.15) / planck(1.61e-6, t_c + 273.15)
     # Sentinel-2A band solar irradiance: B11 245.6, B12 85.3 W m-2 um-1 (ESA). In reflectance units
     # the emitted signal is divided by it, so the reflectance ratio is the radiance ratio x 2.88.
-    ax.text(2.62, rad[-1], f" {t_c} °C   {ratio:.1f}  |  {ratio * 245.6 / 85.3:.1f}", va="center", fontsize=15,
-            color=INK)
+    offset = {1500: 1.8, 1200: 1.15, 900: 0.7}.get(t_c, 1.0)
+    ax.text(2.62, rad[-1] * offset, f" {t_c} °C   {ratio:.1f} | {ratio * 245.6 / 85.3:.1f}", va="center",
+            fontsize=17, color=INK)
 ax.set_yscale("log")
 ax.set_xlim(1.0, 2.6)
 ax.set_ylim(1e1, 1e6)
-ax.text(2.62, 6e5, " B12/B11:  radiance  |  reflectance", fontsize=14, color=MUTED)
+ax.text(2.62, 6e5, " B12/B11: radiance | reflectance (S2A)", fontsize=15, color=MUTED)
 style_axis(ax)
 ax.set_xlabel("Wavelength (µm)")
 ax.set_ylabel("Blackbody radiance\n(W m⁻² sr⁻¹ µm⁻¹, log scale)")
@@ -336,7 +337,7 @@ ax.set_xlim(-0.3, 5.9)
 style_axis(ax)
 ax.axvline(1.5, color=INK, linewidth=1.2, linestyle=(0, (4, 4)))
 ax.text(1.56, 312, "BF1 split ≈ 5 Sep", fontsize=16, color=INK, va="top")
-for key, color, label in [("M1", MUTED, "M1 · heat read as operation"), ("M0", NEUTRAL, "M0 · no satellite"),
+for key, color, label in [("M1", MUTED, "M1 · optical state read as operation"), ("M0", NEUTRAL, "M0 · no satellite"),
                           ("M1_split", HEAT, "M1_split · primary")]:
     ys = [series[key][m] for m in sorted(series[key])]
     ax.plot(range(6), ys, color=color, linewidth=3.5 if key == "M1_split" else 2.5, marker="o", markersize=9,
@@ -401,13 +402,13 @@ for ax, (key, title, color) in zip(axes[:2], panels):
         c = summary["changes"]["bf1"]
         ax.plot([pd.Timestamp("2023-07-01"), split], [c["median_before"]] * 2, color=INK, linewidth=2)
         ax.plot([split, pd.Timestamp("2023-12-31")], [c["median_after"]] * 2, color=INK, linewidth=2)
-        ax.text(pd.Timestamp("2023-07-03"), c["median_before"] + 0.05, f"median {c['median_before']:.3f}",
+        ax.text(pd.Timestamp("2023-08-12"), 0.24, f"median {c['median_before']:.3f}",
                 fontsize=15, color=INK)
-        ax.text(pd.Timestamp("2023-10-10"), c["median_after"] + 0.05, f"median {c['median_after']:.3f}",
+        ax.text(pd.Timestamp("2023-12-02"), 0.22, f"median {c['median_after']:.3f}",
                 fontsize=15, color=INK)
         ax.text(pd.Timestamp("2023-10-03"), 0.50, "◀ documented idling (month only)", fontsize=14,
                 color="#9A3412", va="top")
-        ax.annotate("14 Oct: 6 hot pixels", xy=(pd.Timestamp("2023-10-14"), 1.044),
+        ax.annotate("14 Oct: 6 hot pixels\n(56 % cloudy scene, possible saturation)", xy=(pd.Timestamp("2023-10-14"), 1.044),
                     xytext=(pd.Timestamp("2023-11-20"), 0.80), fontsize=14, color=INK,
                     arrowprops={"arrowstyle": "-", "color": INK, "lw": 1})
 for ax in axes[:3]:
@@ -425,8 +426,8 @@ ax.set_title("Vegetated controls (W ●, E ■), same scale", loc="left", fontsi
 ax = axes[3]
 style_axis(ax)
 d = obs[(obs.facility == "bf1") & obs.high_anomaly_probability.notna()]
-ax.plot(d.date, d.high_anomaly_probability, color=HEAT, linewidth=2)
-ax.fill_between(d.date, 0, d.high_anomaly_probability, color=HEAT_WASH, alpha=0.6, linewidth=0)
+ax.plot(d.date, d.high_anomaly_probability, color="#5B3A85", linewidth=2)
+ax.fill_between(d.date, 0, d.high_anomaly_probability, color="#ECE6F3", alpha=0.9, linewidth=0)
 ax.set_ylim(0, 1.05)
 ax.set_yticks([0, 0.5, 1])
 ax.axvline(split, color=INK, linewidth=1.2, linestyle=(0, (4, 4)))

@@ -81,3 +81,18 @@ All critical and major findings, and every minor one except m15 (kept as a known
 - **M12** The zone map now shows the pipeline's actual masks (rings exclude both buildings + 60 m).
 - **M13–M16** "Monthly median"; "three- to four-fold"; plausibility slide rewritten with the Jan–Jun arithmetic and tagged; capacity comparison caveated; models and derived values use neutral colours.
 - Minor fixes: ceiling chip, unverified rating, "both show heat", reproducibility wording, p90 gaps, run labels, site caption, label positions, month-range terminology, non-breaking text, formula wrapping, divider subtitles, slide-number contrast, glow position, citation markers.
+
+## Second pass (same panel)
+
+The panel confirmed the first-round fixes; the numbers recompute. New or remaining items, all re-verified and applied:
+
+- **14 Oct event** (RS): 56 % cloudy scene, both controls clouded, 3 possibly saturated pixels in the BF1 zone → caveated on the chips slide, time-series annotation and notes.
+- **Buffer dependence** (RS ✔): in the rerun, 5 Sep appears only with the default 40 m buffer (20 m → 16 Aug, 60 m → 13 Aug) → reprocessing table, slides 25 and 31, title "same best split with the default mask".
+- **HMM cause** (RS): attributed to the 0.005 noise floor in the score plus fixed emissions.
+- **Hot-pixel contrast** (ST ✔): BF2 comparator added (14/22 → 16/28; sinter and controls 0/≈50); the cut-off is chosen from the same data, stated.
+- **Wording** (ST, ED): "same acquisitions", not "same dates"; "absolute shift"; "significance not established" everywhere; monthly fold-change 2.5–5×, medians over 7–13 dates; run named on every number on slide 25.
+- **Central lesson** (ED): now "Heat can roughly date a furnace change. The tonnes came from assumed loads; the imagery only set the date." M1 "did not work here" rather than "cannot". The hook is answered on slide 26 (≈ 0.5 Mt less than with both furnaces running, under the same loads).
+- **Jan–Jun check** (PE): 1.10–1.24 Mt depending on BF2 ramp-up, consistent within rounding.
+- **Layout and consistency** (ED): bottom clearance ≥ 70 px on every slide; citations [2], [4], [6], [7], [8] placed; eyebrow "Reprocessing check"; "month by month" on slides 13 and 15; ceiling chip restored; "scenario extremes" in the chart legend; tags on slides 19 and 23; HMM panel in violet; median labels moved; larger physics and zone figures; shorter titles with balanced wrapping; darker M0 colour; slide 5 notes corrected.
+
+Still open: title-slide placeholders; whether the project-run "27 Aug – 7 Sep" range comes from exactly 27 adjusted fits (only the report text exists); `outputs/clean_reproduction.json` is not in the repository.

@@ -280,7 +280,7 @@ def zones(data: Path) -> None:
     cfg = {"buffer_m": 40, "background_inner_m": 80, "background_outer_m": 180}
     masks, backgrounds = masks_for_grid(ref, facs, cfg)
     tr = Transformer.from_crs(4326, crs, always_xy=True)
-    fig, axes = plt.subplots(1, 2, figsize=(13, 6.4))
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 5.4))
     for ax, key in zip(axes, ["bf1", "bf2"]):
         ax.imshow(img, extent=ext, interpolation="nearest")
         overlay = np.zeros(swir.shape[1:] + (4,))
@@ -293,9 +293,9 @@ def zones(data: Path) -> None:
         ax.set_xlim(cx - 330, cx + 330)
         ax.set_ylim(cy - 330, cy + 330)
         ax.set_title(f"{key.upper()}: zone {int(masks[key].sum())} px, ring {int(backgrounds[key].sum())} px",
-                     loc="left", fontsize=18, color=INK, fontweight="bold", pad=8)
+                     loc="left", fontsize=20, color=INK, fontweight="bold", pad=8)
         ax.plot([cx - 300, cx - 100], [cy - 300, cy - 300], color="white", linewidth=4, path_effects=HALO)
-        ax.text(cx - 200, cy - 285, "200 m", color="white", fontsize=15, ha="center", path_effects=HALO)
+        ax.text(cx - 200, cy - 280, "200 m", color="white", fontsize=19, ha="center", path_effects=HALO)
         ax.set_xticks([])
         ax.set_yticks([])
     fig.subplots_adjust(wspace=0.05)
