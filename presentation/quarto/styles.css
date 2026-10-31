@@ -718,3 +718,14 @@ body {
 .reveal .map-facts .kpi .num { font-size: 34px; }
 .reveal .map-facts .kpi .label { font-size: 19px; }
 .reveal .map-facts { gap: 12px; }
+
+/* ---------- review fixes ---------- */
+.reveal .nowrap { white-space: nowrap; }
+.reveal .flow .box.final .h3 { color: var(--paper); }
+.reveal .kpi .num.muted { color: #8c8579; }
+.reveal .after-kpi { margin-top: 36px; }
+.reveal .formula p { white-space: nowrap; }
+.reveal.has-dark-background .slide-number,
+.reveal.has-dark-background .footer { color: #c9d2e3; }
+.reveal .glow.glow-sm { top: -200px; right: -160px; width: 440px; height: 440px; }
+.reveal .chips p:last-child { flex-basis: 100%; background: transparent; padding-left: 0; }

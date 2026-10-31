@@ -139,7 +139,7 @@ def region(cache: Path) -> None:
             path_effects=HALO, ha="left", va="bottom")
     for text, lon, lat in [
         ("Gulf of Fos", 4.905, 43.385),
-        ("Étang de Berre", 5.07, 43.52),
+        ("Étang de Berre", 5.045, 43.53),
         ("Grand Rhône", 4.745, 43.50),
         ("Mediterranean Sea", 4.95, 43.345),
     ]:
@@ -212,7 +212,7 @@ def site_views(data: Path) -> None:
         (axes[1], stretch(swir, 1, 99.7), "Shortwave infrared (B12, B11, B8A)"),
     ]:
         ax.imshow(img, extent=ext)
-        draw_facilities(ax, crs, fontsize=15)
+        draw_facilities(ax, crs, fontsize=19)
         ax.set_title(title, loc="left", fontsize=19, color=INK, fontweight="bold", pad=10)
         ax.axis("off")
     bx = ext[0] + 200
@@ -226,7 +226,7 @@ def site_views(data: Path) -> None:
 
 CHIP_DATES = [
     "20230708T103859", "20230723T103900", "20230820T104856", "20230909T104855",
-    "20230926T103856", "20231006T103854", "20231115T103852", "20231218T104846",
+    "20230926T103856", "20231014T104852", "20231115T103852", "20231218T104846",
 ]
 
 
@@ -264,44 +264,43 @@ def chips(data: Path) -> None:
 
 
 def zones(data: Path) -> None:
-    """Furnace extraction buffers (40 m) and local background rings (80-180 m) over SWIR."""
-    from shapely.geometry import shape
-    from shapely.ops import transform as shp_transform
+    """Actual pipeline masks: 40 m extraction zone and 80-180 m background ring for each furnace."""
+    import sys
+    from types import SimpleNamespace
+
+    sys.path.insert(0, str(REPO))
+    from qairbon_steel.preprocess import load_facilities, masks_for_grid
 
     folder = data / "20230708T103859"
     swir, transform, crs = read_scene(folder, ["B12", "B11", "B8A"])
     img = np.nan_to_num(np.moveaxis(np.clip(swir / np.array([0.55, 0.45, 0.40])[:, None, None], 0, 1), 0, -1))
     ext = extent_of(transform, swir.shape[1:])
+    ref = SimpleNamespace(crs=crs, shape=swir.shape[1:], transform=transform)
+    facs = load_facilities(REPO / "metadata" / "facilities.geojson")
+    cfg = {"buffer_m": 40, "background_inner_m": 80, "background_outer_m": 180}
+    masks, backgrounds = masks_for_grid(ref, facs, cfg)
     tr = Transformer.from_crs(4326, crs, always_xy=True)
-    fig, ax = plt.subplots(figsize=(8.5, 7))
-    ax.imshow(img, extent=ext, interpolation="nearest")
-    centres = []
-    for feat in facilities():
-        key = feat["properties"]["facility"]
-        if not key.startswith("bf"):
-            continue
-        geom = shp_transform(lambda x, y, z=None: tr.transform(x, y), shape(feat["geometry"]))
-        ring = geom.buffer(180).difference(geom.buffer(80))
-        for poly in getattr(ring, "geoms", [ring]):
-            ax.add_patch(Polygon(np.array(poly.exterior.coords), closed=True, facecolor="#7FB2E5", alpha=0.18,
-                                 edgecolor="#9CC6F0", linewidth=1.2, linestyle=(0, (3, 2))))
-        buf = geom.buffer(40)
-        ax.add_patch(Polygon(np.array(buf.exterior.coords), closed=True, facecolor="none", edgecolor="#FFB27A",
-                             linewidth=2.6))
-        ax.add_patch(Polygon(np.array(geom.exterior.coords), closed=True, facecolor="none", edgecolor="white",
-                             linewidth=1.2))
-        c = geom.centroid
-        centres.append((c.x, c.y))
-        ax.text(c.x + 200, c.y + 20, key.upper(), color="white", fontsize=20, fontweight="bold",
-                path_effects=HALO)
-    mx = sum(c[0] for c in centres) / 2
-    my = sum(c[1] for c in centres) / 2
-    ax.set_xlim(mx - 520, mx + 520)
-    ax.set_ylim(my - 430, my + 430)
-    ax.plot([mx - 480, mx - 280], [my - 390, my - 390], color="white", linewidth=4, path_effects=HALO)
-    ax.text(mx - 380, my - 370, "200 m", color="white", fontsize=15, ha="center", path_effects=HALO)
-    ax.axis("off")
-    fig.savefig(OUT / "map_zones.jpg", dpi=120, bbox_inches="tight", pad_inches=0.02, pil_kwargs={"quality": 90}, facecolor=PAPER)
+    fig, axes = plt.subplots(1, 2, figsize=(13, 6.4))
+    for ax, key in zip(axes, ["bf1", "bf2"]):
+        ax.imshow(img, extent=ext, interpolation="nearest")
+        overlay = np.zeros(swir.shape[1:] + (4,))
+        overlay[backgrounds[key]] = [0.50, 0.75, 0.98, 0.55]
+        overlay[masks[key]] = [1.0, 0.62, 0.35, 0.80]
+        ax.imshow(overlay, extent=ext, interpolation="nearest")
+        draw_facilities(ax, crs, keys=["bf1", "bf2"], label=False)
+        feat = facs[key]
+        cx, cy = tr.transform(feat["properties"]["centroid_lon"], feat["properties"]["centroid_lat"])
+        ax.set_xlim(cx - 330, cx + 330)
+        ax.set_ylim(cy - 330, cy + 330)
+        ax.set_title(f"{key.upper()}: zone {int(masks[key].sum())} px, ring {int(backgrounds[key].sum())} px",
+                     loc="left", fontsize=18, color=INK, fontweight="bold", pad=8)
+        ax.plot([cx - 300, cx - 100], [cy - 300, cy - 300], color="white", linewidth=4, path_effects=HALO)
+        ax.text(cx - 200, cy - 285, "200 m", color="white", fontsize=15, ha="center", path_effects=HALO)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    fig.subplots_adjust(wspace=0.05)
+    fig.savefig(OUT / "map_zones.jpg", dpi=120, bbox_inches="tight", pad_inches=0.02, pil_kwargs={"quality": 90},
+                facecolor=PAPER)
     plt.close(fig)
 
 

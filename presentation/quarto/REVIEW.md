@@ -67,3 +67,17 @@ annual history 3.8 / 3.0 / 3.4 / 3.1 / 2.4 Mt; event months (BF2 Dec 2022 / Apr 
 3.0 / 5.0 / 10 d, monthly counts 13 / 10 / 10 / 9 / 7 / 8; tile 31TFJ, 10:39–10:49 UTC overpass, 73 acquisitions (S2A 37, S2B 36);
 hot-pixel rule; HMM settings; 499 permutations in blocks of 4; 40 test functions; furnace spacing ≈ 245–249 m;
 SCL classes {3, 8, 9, 10} and DN / 10000 scaling for processing baselines 05.09–05.11; the roadmap matches the dividers; alt text present on every figure.
+
+## Resolution (applied)
+
+All critical and major findings, and every minor one except m15 (kept as a known limitation of the reprocessing check) and m16 (placeholders the presenter must fill), were addressed:
+
+- **C1** Time series now shows the full range on a shared scale; filled/hollow markers show dates with/without hot pixels; 14 Oct is annotated and added to the chips. The chips slide now states the measured contrast: hot pixels in the BF1 zone on 11 of 22 dates before 5 Sep and on 2 of 29 after.
+- **C2** The HMM panel and notes now describe the persistent P(hot) as a calibration failure, not residual heat. Slides 27, 30, 31, 32 and 36 were reworded to match.
+- **C3** The heading in the final flow box is visible.
+- **M1–M5** Change-detection slide retitled ("formal significance not established"); p range, multiple-testing caveat and feature-dependent dates added; controls' larger ΔBIC reported with effect sizes; replication slide renamed to a reprocessing check with medians, 8-block p, date ranges and the reason the tonnage matches; every number labelled with its run.
+- **M6–M7** Physics slide corrected (radiance crossover ≈ 1270 °C; reflectance units explain why B12 dominates at tapping temperatures; seasonal sun-angle effect; formula now matches the code).
+- **M8–M11** Production model described as capacity × assumed load around the imagery split; residual load flagged as a stress allowance; ceiling stated as 3.6 Mt/yr, not binding; the halving and the +41 % framed as consequences of assumptions; envelope ends explained.
+- **M12** The zone map now shows the pipeline's actual masks (rings exclude both buildings + 60 m).
+- **M13–M16** "Monthly median"; "three- to four-fold"; plausibility slide rewritten with the Jan–Jun arithmetic and tagged; capacity comparison caveated; models and derived values use neutral colours.
+- Minor fixes: ceiling chip, unverified rating, "both show heat", reproducibility wording, p90 gaps, run labels, site caption, label positions, month-range terminology, non-breaking text, formula wrapping, divider subtitles, slide-number contrast, glow position, citation markers.

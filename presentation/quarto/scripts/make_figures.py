@@ -246,14 +246,16 @@ history = read_csv(REPO / "metadata" / "production_history.csv")
 fig, ax = plt.subplots(figsize=(7.5, 4.8))
 years = [int(r["year"]) for r in history]
 values = [float(r["crude_steel_tonnes"]) / 1e6 for r in history]
-ax.set_ylim(0, 4.9)
+ax.set_ylim(0, 5.2)
 style_axis(ax)
 for year, value, row in zip(years, values, history):
     verified = row["verification_status"] == "primary_company_pdf_verified"
     ax.bar(year, value, width=0.5, color=HEAT if year == 2023 else NEUTRAL, linewidth=0)
-    ax.text(year, value + 0.06 if value < 3.7 else value - 0.42, f"{value:.1f}", ha="center", va="bottom", fontsize=19, color=INK, fontweight="bold")
+    inside = value > 3.6
+    ax.text(year, value - 0.08 if inside else value + 0.06, f"{value:.1f}", ha="center",
+            va="top" if inside else "bottom", fontsize=19, color=PAPER if inside else INK, fontweight="bold")
 ax.axhline(4.0, color=INK, linewidth=1.2, linestyle=(0, (4, 4)))
-ax.text(2023.3, 4.12, "4.0 Mt/yr nominal capacity (2025 ref.)", fontsize=15, color=INK, va="bottom", ha="right")
+ax.text(2023.3, 4.55, "4.0 Mt/yr reference capacity (2025)", fontsize=15, color=INK, va="bottom", ha="right")
 ax.set_xticks(years, [str(y) for y in years])
 ax.set_ylabel("Crude steel (Mt per year)")
 save(fig, "fig_annual.svg")
@@ -266,9 +268,9 @@ x_of = {ym: i for i, ym in enumerate(months)}
 ax.set_xlim(-0.2, len(months) - 0.8)
 ax.set_ylim(-1.6, 2.2)
 ax.axis("off")
-ax.add_patch(plt.Rectangle((x_of[(2023, 7)], -0.55), 6, 1.1, facecolor="#E3ECF6", linewidth=0))
+ax.add_patch(plt.Rectangle((x_of[(2023, 7)], -0.55), 6, 1.1, facecolor="#E9E4DA", linewidth=0))
 ax.text(x_of[(2023, 7)] + 3, 0.0, "Study window: 73 Sentinel-2 dates", ha="center", va="center", fontsize=17,
-        color="#1D4F86", fontweight="bold")
+        color=INK, fontweight="bold")
 ax.plot([0, len(months) - 1], [-0.75, -0.75], color=NEUTRAL, linewidth=1.5)
 for (y, m), i in x_of.items():
     ax.plot([i, i], [-0.82, -0.68], color=NEUTRAL, linewidth=1.2)
@@ -305,14 +307,18 @@ ax.axvspan(2.100, 2.280, color=HEAT_WASH, linewidth=0)
 ax.text(1.61, 3e5, "B11", ha="center", fontsize=17, color="#1D4F86", fontweight="bold")
 ax.text(2.19, 3e5, "B12", ha="center", fontsize=17, color="#9A3412", fontweight="bold")
 wl_um = np.linspace(1.0, 2.6, 300)
-for t_c, color in [(1400, HEAT), (1100, "#D9622B"), (800, "#E8A07C"), (500, NEUTRAL)]:
+for t_c, color in [(1500, "#8F2A06"), (1200, HEAT), (900, "#E08A5A"), (600, NEUTRAL)]:
     rad = planck(wl_um * 1e-6, t_c + 273.15) * 1e-6  # W m-2 sr-1 um-1
     ax.plot(wl_um, rad, color=color, linewidth=3)
     ratio = planck(2.19e-6, t_c + 273.15) / planck(1.61e-6, t_c + 273.15)
-    ax.text(2.62, rad[-1], f" {t_c} °C   B12/B11 = {ratio:.1f}", va="center", fontsize=15, color=INK)
+    # Sentinel-2A band solar irradiance: B11 245.6, B12 85.3 W m-2 um-1 (ESA). In reflectance units
+    # the emitted signal is divided by it, so the reflectance ratio is the radiance ratio x 2.88.
+    ax.text(2.62, rad[-1], f" {t_c} °C   {ratio:.1f}  |  {ratio * 245.6 / 85.3:.1f}", va="center", fontsize=15,
+            color=INK)
 ax.set_yscale("log")
 ax.set_xlim(1.0, 2.6)
 ax.set_ylim(1e1, 1e6)
+ax.text(2.62, 6e5, " B12/B11:  radiance  |  reflectance", fontsize=14, color=MUTED)
 style_axis(ax)
 ax.set_xlabel("Wavelength (µm)")
 ax.set_ylabel("Blackbody radiance\n(W m⁻² sr⁻¹ µm⁻¹, log scale)")
@@ -330,7 +336,7 @@ ax.set_xlim(-0.3, 5.9)
 style_axis(ax)
 ax.axvline(1.5, color=INK, linewidth=1.2, linestyle=(0, (4, 4)))
 ax.text(1.56, 312, "BF1 split ≈ 5 Sep", fontsize=16, color=INK, va="top")
-for key, color, label in [("M1", COOL, "M1 · heat = operation"), ("M0", NEUTRAL, "M0 · no satellite"),
+for key, color, label in [("M1", MUTED, "M1 · heat read as operation"), ("M0", NEUTRAL, "M0 · no satellite"),
                           ("M1_split", HEAT, "M1_split · primary")]:
     ys = [series[key][m] for m in sorted(series[key])]
     ax.plot(range(6), ys, color=color, linewidth=3.5 if key == "M1_split" else 2.5, marker="o", markersize=9,
@@ -373,7 +379,7 @@ summary = json.loads((DATA / "public_rerun_summary.json").read_text(encoding="ut
 split = pd.Timestamp(summary["changes"]["bf1"]["change_date"])
 
 fig, axes = plt.subplots(4, 1, figsize=(17, 7.8), sharex=True,
-                         gridspec_kw={"height_ratios": [1.25, 1.25, 0.8, 0.75], "hspace": 0.32})
+                         gridspec_kw={"height_ratios": [1.3, 1.3, 0.75, 0.75], "hspace": 0.34})
 panels = [
     ("bf1", "Blast furnace 1", HEAT),
     ("bf2", "Blast furnace 2", COOL),
@@ -382,9 +388,15 @@ for ax, (key, title, color) in zip(axes[:2], panels):
     d = obs[(obs.facility == key) & obs.usable]
     style_axis(ax)
     ax.axvspan(pd.Timestamp("2023-09-01"), pd.Timestamp("2023-10-01"), color=HEAT_WASH, alpha=0.55, linewidth=0)
-    ax.scatter(d.date, d.topk_background_excess, s=46, color=color, edgecolor=PAPER, linewidth=1.2, zorder=3)
-    ax.set_ylim(-0.08, 0.75)
+    hot = d.hot_pixel_count > 0
+    ax.scatter(d.date[hot], d.topk_background_excess[hot], s=60, color=color, edgecolor=PAPER, linewidth=1.2,
+               zorder=3)
+    ax.scatter(d.date[~hot], d.topk_background_excess[~hot], s=46, facecolor=PAPER, edgecolor=color,
+               linewidth=1.6, zorder=3)
+    ax.set_ylim(-0.08, 1.15)
     ax.set_title(title, loc="left", fontsize=19, color=INK, fontweight="bold", pad=6)
+    if key == "bf1":
+        ax.set_title("filled: hot pixels in zone  ·  hollow: none", loc="right", fontsize=14, color=MUTED, pad=6)
     if key == "bf1":
         c = summary["changes"]["bf1"]
         ax.plot([pd.Timestamp("2023-07-01"), split], [c["median_before"]] * 2, color=INK, linewidth=2)
@@ -393,19 +405,22 @@ for ax, (key, title, color) in zip(axes[:2], panels):
                 fontsize=15, color=INK)
         ax.text(pd.Timestamp("2023-10-10"), c["median_after"] + 0.05, f"median {c['median_after']:.3f}",
                 fontsize=15, color=INK)
-        ax.text(pd.Timestamp("2023-10-03"), 0.70, "◀ documented idling (month only)", fontsize=14,
+        ax.text(pd.Timestamp("2023-10-03"), 0.50, "◀ documented idling (month only)", fontsize=14,
                 color="#9A3412", va="top")
+        ax.annotate("14 Oct: 6 hot pixels", xy=(pd.Timestamp("2023-10-14"), 1.044),
+                    xytext=(pd.Timestamp("2023-11-20"), 0.80), fontsize=14, color=INK,
+                    arrowprops={"arrowstyle": "-", "color": INK, "lw": 1})
 for ax in axes[:3]:
     ax.axvline(split, color=INK, linewidth=1.2, linestyle=(0, (4, 4)))
-axes[0].text(split - pd.Timedelta(days=1), 0.70, "imagery-only split, 5 Sep ", fontsize=14, color=INK, va="top", ha="right")
+axes[0].text(split - pd.Timedelta(days=1), 1.10, "imagery-only split, 5 Sep ", fontsize=14, color=INK, va="top", ha="right")
 
 ax = axes[2]
 style_axis(ax)
 for key, marker in [("control_west", "o"), ("control_east", "s")]:
     d = obs[(obs.facility == key) & obs.usable]
     ax.scatter(d.date, d.topk_background_excess, s=34, color=NEUTRAL, marker=marker, edgecolor=PAPER, linewidth=1)
-ax.set_ylim(-0.08, 0.12)
-ax.set_title("Vegetated controls (W ●, E ■)", loc="left", fontsize=17, color=INK, fontweight="bold", pad=6)
+ax.set_ylim(-0.08, 1.15)
+ax.set_title("Vegetated controls (W ●, E ■), same scale", loc="left", fontsize=17, color=INK, fontweight="bold", pad=6)
 
 ax = axes[3]
 style_axis(ax)
@@ -415,7 +430,7 @@ ax.fill_between(d.date, 0, d.high_anomaly_probability, color=HEAT_WASH, alpha=0.
 ax.set_ylim(0, 1.05)
 ax.set_yticks([0, 0.5, 1])
 ax.axvline(split, color=INK, linewidth=1.2, linestyle=(0, (4, 4)))
-ax.set_title("BF1 optical model: probability of a ‘hot’ state", loc="left", fontsize=17, color=INK,
+ax.set_title("BF1 optical model: P(hot) stays ≈ 1 even when no hot pixel is seen (mis-calibrated)", loc="left", fontsize=17, color=INK,
              fontweight="bold", pad=6)
 axes[-1].xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%b"))
 axes[-1].set_xlim(pd.Timestamp("2023-06-28"), pd.Timestamp("2024-01-02"))
@@ -434,7 +449,7 @@ ax.text(2.4 - h2_c / 2, 0, "Jul–Dec central 1.16 Mt", ha="center", va="center"
 ax.plot([2.4 - h2_high, 2.4 - h2_low], [-0.45, -0.45], color=INK, linewidth=2.5)
 for x in [2.4 - h2_high, 2.4 - h2_low]:
     ax.plot([x, x], [-0.52, -0.38], color=INK, linewidth=2.5)
-ax.text(2.4 - h2_high, -0.62, "where the H1 / H2 boundary would fall under the low and high scenarios", va="top",
+ax.text(2.4 - h2_high, -0.62, "where the Jan–Jun / Jul–Dec boundary would fall under the low and high scenarios", va="top",
         fontsize=15, color=MUTED)
 ax.axvline(2.4, color=INK, linewidth=1.5)
 ax.text(2.4, 0.42, "2.4 Mt reported, 2023", ha="right", va="bottom", fontsize=16, color=INK, fontweight="bold")
