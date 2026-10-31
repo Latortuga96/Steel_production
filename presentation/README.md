@@ -1,6 +1,6 @@
 # Scientific presentation
 
-Source files of the 18-slide English presentation of the project
+Source files of the 18-slide Slides-artifact version of the English presentation of the project
 (Introduction, Method, Data, Results, Discussion, Conclusion, Future work).
 
 - `project/deck.json`: slide order, sections and fonts
@@ -8,3 +8,5 @@ Source files of the 18-slide English presentation of the project
 
 All figures come from `outputs/` and `docs/`. Tonnages are conditional
 engineering scenarios, not calibrated measurements.
+
+A Quarto (reveal.js) version with figures and speaker notes is in [`quarto/`](quarto/README.md).

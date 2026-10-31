@@ -1,0 +1,673 @@
+/* Presentation theme: "paper and heat".
+   Plain CSS so the deck renders the same with Quarto (revealjs) and plain pandoc. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;600&display=swap");
+
+:root {
+  --paper: #f7f5f0;
+  --paper-2: #efebe3;
+  --card: #fffdf8;
+  --ink: #141b2d;
+  --body: #3b4456;
+  --muted: #5b6372;
+  --rule: #e4dfd4;
+  --heat: #c2410c;
+  --heat-wash: #f8e3d8;
+  --cool: #2563a6;
+  --cool-wash: #e3ecf6;
+  --violet: #5b3a85;
+  --violet-wash: #ece6f3;
+  --night: #14213d;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Courier New", monospace;
+}
+
+/* ---------- base ---------- */
+.reveal-viewport,
+body {
+  background-color: var(--paper);
+}
+
+.reveal {
+  font-family: var(--sans);
+  font-size: 30px;
+  color: var(--body);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  padding: 0;
+}
+
+.reveal .slides h1,
+.reveal .slides h2,
+.reveal .slides h3 {
+  font-family: var(--serif);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: -0.01em;
+  text-shadow: none;
+}
+
+.reveal .slides h2 {
+  font-size: 58px;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 46px 0 30px 0;
+  max-width: 1380px;
+}
+
+.reveal .slides h3 {
+  font-family: var(--sans);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 10px 0;
+  letter-spacing: 0;
+}
+
+.reveal .slides p,
+.reveal .slides li {
+  font-size: 28px;
+  line-height: 1.45;
+  color: var(--body);
+}
+
+.reveal .slides p {
+  margin: 0 0 16px 0;
+}
+
+.reveal .slides ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.reveal .slides li {
+  margin-bottom: 10px;
+}
+
+.reveal .slides li::marker {
+  color: var(--heat);
+}
+
+.reveal .slides strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.reveal .slides em {
+  font-style: italic;
+}
+
+.reveal .slides code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--ink);
+  background: var(--paper-2);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.reveal .slides img {
+  margin: 0;
+  max-width: 100%;
+  border: none;
+  box-shadow: none;
+  background: none;
+}
+
+/* ---------- small type helpers ---------- */
+.reveal .eyebrow {
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--heat);
+  margin: 0 0 14px 0;
+}
+
+.reveal .lead {
+  font-size: 32px;
+  line-height: 1.4;
+  color: var(--ink);
+  max-width: 1250px;
+}
+
+.reveal .small,
+.reveal .slides .small p {
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.reveal .source {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* ---------- epistemic tags: the thread of the talk ---------- */
+.reveal .tag {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+
+.reveal .tag.measured {
+  background: var(--cool-wash);
+  color: #1d4f86;
+}
+
+.reveal .tag.inferred {
+  background: var(--violet-wash);
+  color: var(--violet);
+}
+
+.reveal .tag.assumed {
+  background: var(--heat-wash);
+  color: #9a3412;
+}
+
+/* ---------- layout ---------- */
+.reveal .grid2,
+.reveal .grid3,
+.reveal .grid4,
+.reveal .split,
+.reveal .split-r {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+
+.reveal .grid2 { grid-template-columns: 1fr 1fr; }
+.reveal .grid3 { grid-template-columns: repeat(3, 1fr); }
+.reveal .grid4 { grid-template-columns: repeat(4, 1fr); }
+.reveal .split { grid-template-columns: 1.55fr 1fr; gap: 56px; }
+.reveal .split-r { grid-template-columns: 1fr 1.35fr; gap: 56px; }
+.reveal .center-v { align-items: center; }
+
+.reveal .card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 34px 36px;
+}
+
+.reveal .card p:last-child,
+.reveal .card ul:last-child {
+  margin-bottom: 0;
+}
+
+.reveal .card.heat { border-top: 5px solid var(--heat); }
+.reveal .card.cool { border-top: 5px solid var(--cool); }
+.reveal .card.violet { border-top: 5px solid var(--violet); }
+
+.reveal .card .tag {
+  margin-bottom: 14px;
+}
+
+/* ---------- big numbers ---------- */
+.reveal .kpi .num {
+  font-family: var(--serif);
+  font-size: 76px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--heat);
+  margin: 0 0 10px 0;
+  white-space: nowrap;
+}
+
+.reveal .kpi .num.ink { color: var(--ink); }
+.reveal .kpi .num.cool { color: var(--cool); }
+
+.reveal .kpi .label {
+  font-size: 23px;
+  line-height: 1.4;
+  color: var(--muted);
+  margin: 0;
+}
+
+.reveal .kpi-xl .num {
+  font-size: 120px;
+}
+
+/* ---------- numbered steps ---------- */
+.reveal .step-n {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--heat);
+  line-height: 1;
+  margin: 0 0 12px 0;
+}
+
+/* ---------- chapter list ---------- */
+.reveal .chapters {
+  display: grid;
+  grid-template-columns: 90px 330px 1fr;
+  column-gap: 24px;
+  row-gap: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.reveal .chapters p {
+  margin: 0;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.reveal .chapters .n {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--heat);
+}
+
+.reveal .chapters .t {
+  font-size: 27px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.reveal .chapters .d {
+  font-size: 24px;
+  color: var(--muted);
+}
+
+/* ---------- mass-balance flow ---------- */
+.reveal .flow {
+  display: grid;
+  grid-template-columns: 1fr 50px 1fr 50px 1fr 50px 1fr;
+  align-items: stretch;
+  gap: 0;
+}
+
+.reveal .flow .box {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+
+.reveal .flow .box.final {
+  background: var(--night);
+  border-color: var(--night);
+}
+
+.reveal .flow .box.final h3,
+.reveal .flow .box.final p {
+  color: var(--paper);
+}
+
+.reveal .flow .arrow {
+  align-self: center;
+  text-align: center;
+  font-size: 34px;
+  color: var(--heat);
+  margin: 0;
+}
+
+.reveal .flow .box p {
+  font-size: 21px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.reveal .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.reveal .chips p {
+  margin: 0;
+  font-size: 21px;
+  background: var(--paper-2);
+  border-radius: 999px;
+  padding: 8px 18px;
+  color: var(--ink);
+}
+
+/* ---------- tables ---------- */
+.reveal .slides table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 23px;
+  margin: 0;
+}
+
+.reveal .slides table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 14px 12px 0;
+}
+
+.reveal .slides table td {
+  border-bottom: 1px solid var(--rule);
+  padding: 15px 14px 15px 0;
+  vertical-align: top;
+  color: var(--body);
+  line-height: 1.4;
+}
+
+.reveal .slides table td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- formula block ---------- */
+.reveal .formula {
+  background: var(--night);
+  border-radius: 16px;
+  padding: 26px 34px;
+}
+
+.reveal .formula p {
+  font-family: var(--mono);
+  font-size: 23px;
+  color: var(--paper);
+  margin: 0 0 8px 0;
+}
+
+.reveal .formula p:last-child { margin: 0; }
+.reveal .formula .hl { color: #f6a37a; }
+
+/* ---------- dark slides (title, dividers) ---------- */
+.reveal .slides section.dark,
+.reveal .slides section.dark p,
+.reveal .slides section.dark li {
+  color: #c9d2e3;
+}
+
+.reveal .slides section.dark h1,
+.reveal .slides section.dark h2 {
+  color: var(--paper);
+}
+
+.reveal .slides section.dark .eyebrow {
+  color: #f6a37a;
+}
+
+.reveal .cover-title {
+  font-family: var(--serif);
+  font-size: 104px;
+  font-weight: 600;
+  line-height: 1.02;
+  color: var(--paper);
+  letter-spacing: -0.02em;
+  margin: 0 0 34px 0;
+  max-width: 1250px;
+}
+
+.reveal .cover-sub {
+  font-size: 34px;
+  line-height: 1.35;
+  color: #c9d2e3;
+  max-width: 1150px;
+  margin: 0 0 90px 0;
+}
+
+.reveal .cover-meta {
+  font-size: 24px;
+  color: #aeb8cc;
+  border-top: 1px solid #34405e;
+  padding-top: 24px;
+  max-width: 1150px;
+}
+
+.reveal .divider-n {
+  font-family: var(--serif);
+  font-size: 150px;
+  font-weight: 600;
+  color: #f6a37a;
+  line-height: 1;
+  margin: 140px 0 20px 0;
+}
+
+.reveal .divider-t {
+  font-family: var(--serif);
+  font-size: 84px;
+  font-weight: 600;
+  color: var(--paper);
+  line-height: 1.05;
+  margin: 0 0 24px 0;
+}
+
+.reveal .divider-q {
+  font-size: 32px;
+  color: #c9d2e3;
+  max-width: 1100px;
+}
+
+/* ---------- statement slides ---------- */
+.reveal .statement {
+  font-family: var(--serif);
+  font-size: 76px;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  margin: 150px 0 40px 0;
+  max-width: 1350px;
+}
+
+.reveal .statement em {
+  color: var(--heat);
+  font-style: italic;
+}
+
+.reveal .slides section.heat-bg .statement,
+.reveal .slides section.heat-bg .statement em,
+.reveal .slides section.heat-bg p {
+  color: #fff7f2;
+}
+
+.reveal .slides section.heat-bg .statement em {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 10px;
+}
+
+.reveal .slides section.heat-bg .eyebrow {
+  color: #fde3d4;
+}
+
+/* ---------- chrome ---------- */
+.reveal .slide-number {
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--muted);
+  background: transparent;
+  right: 28px;
+  bottom: 20px;
+}
+
+.reveal .footer {
+  font-family: var(--sans);
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.reveal .progress {
+  height: 4px;
+  color: var(--heat);
+}
+
+.reveal .slides section .fragment.dim-in {
+  opacity: 0.25;
+  visibility: visible;
+}
+
+.reveal .slides section .fragment.dim-in.visible {
+  opacity: 1;
+}
+
+/* Paragraphs created inside styled blocks inherit the block's type. */
+.reveal .slides section div.cover-title p,
+.reveal .slides section div.cover-sub p,
+.reveal .slides section div.cover-meta p,
+.reveal .slides section div.divider-n p,
+.reveal .slides section div.divider-t p,
+.reveal .slides section div.divider-q p,
+.reveal .slides section div.statement p,
+.reveal .slides section div.lead p,
+.reveal .slides section div.step-n p,
+.reveal .slides section div.arrow p,
+.reveal .slides section div.small p {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+}
+
+.reveal .eyebrow,
+.reveal .kpi .num,
+.reveal .kpi .label {
+  display: block;
+}
+
+.reveal .flow .arrow {
+  font-size: 34px;
+  color: var(--heat);
+}
+
+.reveal .grid1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+/* Eyebrow sits above the slide title. */
+.reveal .slides section .eyebrow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+}
+
+.reveal .slides section .eyebrow + .tag,
+.reveal .slides section p > .tag:first-child {
+  margin-bottom: 8px;
+}
+
+/* Block title used inside cards and boxes. */
+.reveal .h3 {
+  display: block;
+  font-family: var(--sans);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 4px 0;
+}
+
+.reveal .card .h3 + .tag,
+.reveal .card .tag + .h3 { margin-top: 6px; }
+
+.reveal .grid2, .reveal .grid3, .reveal .grid4 { align-items: stretch; }
+.reveal .card p { font-size: 26px; }
+.reveal .card .kpi .label, .reveal .card.kpi .label { font-size: 23px; }
+.reveal .lead { margin-top: 40px; }
+.reveal .slides section > .small, .reveal .slides section > div.small { margin-top: 28px; }
+.reveal .slides section.dark .cover-title { margin-top: 150px; }
+
+/* ---------- second pass: scale and fill ---------- */
+.reveal .kicker {
+  display: block;
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--heat);
+  margin: 34px 0 6px 0;
+}
+
+.reveal .slides section.dark .kicker { color: #f6a37a; margin-top: 0; }
+
+.reveal .card p { font-size: 28px; }
+.reveal .h3 { font-size: 32px; margin-bottom: 8px; }
+.reveal .card { padding: 40px 40px; }
+.reveal .grid2, .reveal .grid3, .reveal .grid4 { gap: 32px; }
+.reveal .lead { font-size: 36px; }
+.reveal .kpi .num { font-size: 84px; }
+.reveal .kpi-xl .num { font-size: 150px; }
+.reveal .statement { font-size: 96px; margin-top: 190px; }
+.reveal .slides section .small,
+.reveal .slides section .small p { font-size: 23px; }
+.reveal .slides li { font-size: 28px; }
+.reveal .card li { font-size: 27px; }
+.reveal .slides table { font-size: 25px; }
+.reveal .slides table td { padding: 18px 16px 18px 0; }
+.reveal .chapters p { padding: 22px 0; }
+.reveal .chapters .t { font-size: 30px; }
+.reveal .chapters .d { font-size: 27px; }
+.reveal .chapters .n { font-size: 36px; }
+.reveal .flow .box { padding: 30px 28px; }
+.reveal .flow .box p { font-size: 25px; }
+.reveal .chips p { font-size: 24px; padding: 10px 22px; }
+.reveal .formula p { font-size: 25px; }
+.reveal .spacer-l { height: 70px; }
+
+.reveal .slides section.dark .refs li,
+.reveal .slides section.dark .refs p {
+  font-size: 22px;
+  line-height: 1.5;
+  color: #aeb8cc;
+  margin-bottom: 4px;
+}
+
+.reveal .slides section.dark .refs ul { list-style: none; padding-left: 0; }
+
+.reveal .slides section.dark code {
+  background: #22305a;
+  color: var(--paper);
+  font-size: 21px;
+}
+
+.reveal .compact .card { padding: 26px 32px; }
+.reveal .compact .card p { font-size: 24px; margin-bottom: 0; }
+.reveal .compact .step-n { font-size: 36px; margin-bottom: 4px; }
+.reveal .compact .h3 { font-size: 28px; }
+
+/* A soft "heat signature" behind the cover and closing slides. */
+.reveal .glow {
+  position: absolute;
+  right: -160px;
+  top: 40px;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 196, 150, 0.85) 0%, rgba(240, 120, 60, 0.55) 18%, rgba(194, 65, 12, 0.28) 40%, rgba(20, 33, 61, 0) 70%);
+  pointer-events: none;
+}
+
+.reveal .glow.glow-sm {
+  width: 520px;
+  height: 520px;
+  right: -80px;
+  top: -60px;
+}
