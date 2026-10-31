@@ -1,0 +1,69 @@
+# Expert panel review of the Quarto deck (37 slides)
+
+Four independent reviewers read `slides.qmd`, every rendered slide, the figures and their scripts, and checked
+claims against the code, `outputs/`, `metadata/`, `docs/` and the public-data rerun.
+Panel: remote-sensing scientist (RS), steel process engineer (PE), statistician (ST), scientific editor (ED).
+Findings below are merged and de-duplicated. Items marked ✔ were re-verified against the files after the review.
+
+**Verdict.** The numbers are right: every tonnage, percentage and count matches the outputs. The problems are in
+what the slides *claim* those numbers show. Three storylines need correction before presenting:
+the time-series figure hides a large post-split BF1 hot event, the "heat persists" lesson is a model artefact,
+and the significance / replication language overclaims.
+
+## Critical
+
+| # | Slides | Problem | Evidence | Fix | By |
+|---|---|---|---|---|---|
+| C1 ✔ | 21, 22 | The time-series y-axis stops at 0.75 and silently drops 4 BF1 and 8 BF2 points. The largest BF1 value of the whole series is **after** the split: 14 Oct 2023, excess 1.044, 6 hot pixels. BF1 also reads 0.08–0.12 on 31 Oct, 5 and 8 Nov. The chips skip these dates; on 23 Jul and 20 Aug BF1 has no hot pixels in its buffer. Alt text "up to 0.7 … then nearly flat" is wrong. | `data/public_rerun_observations.csv`; `make_figures.py` `set_ylim(-0.08, 0.75)` | Show the full range (or symlog with clipped points marked), add 14 Oct to the chips, rewrite title, caption and alt text: "BF1 drops to near zero on most dates, with isolated hot events (e.g. 14 Oct)". | RS |
+| C2 ✔ | 22, 27, 30, 31 + notes | The optical model's persistent "hot" probability at BF1 is a scaling artefact, not residual heat: after the split BF1 has hot pixels on only 2 of 29 dates, yet P(hot) ≥ 0.94. Noise-level excess ≈ 0.01 becomes z ≈ 2 via the 0.005 MAD floor, which fixed N(0,1)/N(3,1) emissions classify as hot. So "heat persists while throughput falls" and "a few hot pixels remain" are not findings. | `features.py:154`; `states.py`; rerun `inferred_states.csv` | Reframe M1 as a **mis-calibrated mapping** (the cold state is mis-specified for an idle industrial building), not as evidence that heat persists. Keep the central lesson but argue it from the mass-balance assumptions, not from the HMM. | RS, ST |
+| C3 | 15 | The "Crude steel" heading in the dark final box can't be seen (navy on navy): the CSS targets `h3` but the heading is `span.h3`. | `styles.css` `.flow .box.final h3` | Add `.reveal .flow .box.final .h3 { color: var(--paper); }`. | ED |
+
+## Major
+
+| # | Slides | Problem | Evidence | Fix | By |
+|---|---|---|---|---|---|
+| M1 ✔ | 25 | "Statistically supported" overclaims. p = 0.056 is above 0.05. p depends strongly on block size (rerun: 0.002 / 0.016 / 0.038 / 0.274 for 1 / 2 / 4 / 8 views), and the 4-view block (~12 d) is shorter than the 14-day dwell the deck assumes. The test is unadjusted across facilities and features. | `temporal_checks.csv`; `temporal.py:90`; `docs/methods_and_assumptions.md:11` | Title: "A BF1 drop consistent with the documented idling; formal significance not established". Show the p range across block sizes. | ST, RS, ED |
+| M2 ✔ | 22, 25 | The vegetated controls give **stronger** change statistics than BF1 in the rerun: control_east ΔBIC 28.3 (p 0.012), control_west 20.8 (p 0.002), sinter 21.2 (p 0.002), against BF1 10.4 (p 0.038). The slide 22 title "BF2 and the controls do not" is false. Their panel only looks flat because of its separate y-scale. | rerun `imagery_only_changes.json` | Retitle: "BF1 shows the largest drop; controls shift seasonally with much smaller amplitude". Plot the controls on the shared scale. Compare effect sizes, not p-values. | ST, RS, ED |
+| M3 | 23 | "Independent check … gives the same answer" overclaims. It is a reprocessing check: same dates, code and analyst. The identical 1.16 Mt is automatic: the central scenario depends only on the split date and fixed loads. The table also omits differences: pre-split median 0.096 vs 0.055, 8-block p 0.274 vs 0.122, split range across variants 13 Aug–5 Sep, support range 5 Aug–9 Sep, and one hold-out fold at 14 Aug. The run also stopped before writing its final status. | `production.py:35-53`; rerun `sensitivity.csv`, `temporal_checks.csv`, `run_status.json` | Retitle "Reprocessing check on the public archive". Add rows for medians, 8-block p and the date range. State that the tonnage matches because the date matches. Don't bold 1.16 Mt. | ST, PE, RS |
+| M4 | 22 vs 24 vs 25 | Three different before/after statistics for BF1 from two runs, never explained: 0.096 → 0.014 (rerun), monthly 0.054/0.041 → 0.011–0.017, and 0.055 → 0.013 (project). | slides | Label every figure and number with its run, or use one run per claim. | ED, ST |
+| M5 | 25 | "Across 81 mask and feature variants … 27 Aug – 7 Sep": 81 = 27 masks × 3 features; the range holds for the adjusted feature only. The report adds that raw B12 gives 15 Sep – 25 Oct, which the slide drops. | `outputs/report.pdf` p. 2 | "Across 27 mask variants, the adjusted feature splits 27 Aug – 7 Sep; raw B12 gives 15 Sep – 25 Oct." | ST, RS |
+| M6 | 11 | The physics is misstated. The B12/B11 radiance crossover is ≈ 1270 °C, not "about 1100 °C". The features use **reflectance**, so emission is divided by solar irradiance (B11 ≈ 246, B12 ≈ 85 W m⁻² µm⁻¹). B12 excess therefore exceeds B11 for molten iron and slag too (~1500 °C). The same emission also reads ≈ 2.4× higher in December than in July (sun angle), so the proxy is not seasonally stationary. The [Measured] tag on a physical premise is wrong. | Planck; ESA solar irradiance | Rewrite the title and caption. Explain radiance vs reflectance. Mention the seasonal sun-angle effect. Remove or replace the tag. | RS, PE, ED |
+| M7 | 11 | The formula says "minus the same statistic in a local ring", but the code subtracts the ring **median** of B12 − B11. The ring also excludes industrial buildings + 60 m and water. | `features.py:147-149` | "top-3 mean of (B12 − B11) in the buffer **minus the median** of (B12 − B11) in the 80–180 m ring (industrial buildings and water excluded)". | RS |
+| M8 | 15 | The production box describes M1 (capacity × state probability), but the primary M1_split uses no state probability: a fixed split date, with load before and after. "BF1 keeps a small residual load" presents an analyst stress value (3 %) as if it were a fact about the furnace. | `production.py`; `models.py`; A04 | "Capacity × assumed load before / after the imagery split (BF1 residual 3 %: analyst stress allowance)". Note M1 separately. | PE |
+| M9 | 26 | "Estimated output roughly halves" reads as a finding, but the ~52 % ratio is fixed by assumptions A03–A05; the imagery only sets the date. | (1.5 + 0.06) / 3.0 = 0.52 | "Under assumed loads, central output drops to ~52 % after the imagery-detected split." | PE |
+| M10 | 27 | "Would overstate output by about 40 %" treats M1_split as the truth. | `docs/methods_and_assumptions.md:19` | "Reading heat as operation gives 41 % more than the split scenario (1.63 vs 1.16 Mt); neither is validated." | PE, ST, ED |
+| M11 | 26, 34 | The envelope 0.56–2.32 Mt is not one coherent scenario. 0.56 takes the lowest model for each month (M1 low in Jul–Aug, M1_split low in Sep–Dec); no single model reaches it. 2.32 needs a 4.6 Mt/yr ceiling at 100 % availability, above any reported year. Both ends clash with the annual report (slide 28). | `outputs/model_comparison.csv` | Say this explicitly, or quote the M1_split range 0.60–2.32 Mt with the caveat. | PE |
+| M12 | 12 | "Masks never overlap, even with one-pixel halos", yet the map shows overlapping background rings. The map draws full rings without the industrial and water exclusions. "Native 20 m" holds for the rerun, not the project run (geographic resample). | figure; `docs/methods_and_assumptions.md:3` | "Extraction zones never overlap." Draw the real ring mask. State the grid per run. | ED, RS |
+| M13 ✔ | 24 | The caption says monthly **mean**; the code computes a monthly **median**. "Four-fold" overstates: monthly ratios run 2.4–4.9 and the notes say 3–4. "BF2 keeps working" infers operation from heat. | `models.py:214-220` | "Monthly median"; "falls three- to four-fold"; "BF2 shows no sustained drop". | ST, RS, PE, ED |
+| M14 | 28 | "Consistent with one furnace from September and BF2 back from April" mixes H1 and H2 history. The real point is that central loads give BF1 alone in Jan–Mar plus both furnaces in Apr–Jun ≈ 1.24 Mt (self-consistent), while M1 would leave only 0.77 Mt for H1. No epistemic tag on this slide. | recomputation | Rewrite with the H1 arithmetic; mention that M1 fits the annual figure worse; add [Assumed]. | PE, ED |
+| M15 | 5 | Caption clipped at the bottom; the "3.8" label sits over the bar top. "≈ 60 % of nominal capacity" compares a 2023 reporting unit with a 2025 Fos reference; 2021 is an unverified GEM value. | screenshot; `production_history.csv` | Shorten the caption; "≈ 60 % of the later (2025) 4.0 Mt/yr reference"; flag 2021. | ED, PE |
+| M16 | colour system | Blue / violet / orange are defined as Measured / Inferred / Assumed (slide 6), but charts also use blue for BF2, M1 (slide 27), the 1.24 Mt figure (slide 28) and the study-window box (slide 9). | screenshots | Keep blue/orange for BF2/BF1 in charts only; use neutral grey for models and derived values. | ED |
+
+## Minor
+
+| # | Slides | Problem | Fix | By |
+|---|---|---|---|---|
+| m1 | 15 | "4.0 Mt/yr ceiling at 90 % availability" is 3.6 Mt/yr effective and never binds in the central case. 4.0 Mt is a site figure, not a BOF rating. | "site 4.0 Mt/yr (2025 ref.) × 0.90 = 3.6 Mt/yr; not binding in the central case" | PE |
+| m2 | 15 | 94 % metallic yield is optimistic (typical BOF 88–92 %; reviewer's industry knowledge, not in project files). BF ratings are unverified (A01) or of ambiguous basis (A02). | Add "unverified rating"; consider widening the yield range in the discussion. | PE |
+| m3 | 9, 24 | "Both furnaces run at the start of July" and "BF2 keeps working" are inferences from heat. | "both show heat" or tag [Inferred]. | PE |
+| m4 | 37 | "A clean-copy rerun matches eleven result tables within 10⁻¹²" does not cover the change-detection outputs, and `outputs/clean_reproduction.json` is not in the repo. | "40 synthetic unit tests; deterministic rerun reproduces 11 output tables (change-detection outputs excluded)". | ST |
+| m5 | 18, 34 | "About every 3 days" is the median gap; p90 is 5 d (7 d in the rerun), and November has only 7 views. | Quote p90 and max too. | ST |
+| m6 | 14 | "About 57 usable views" is the project run; the time series shown uses 50–51. | State the run. | ED |
+| m7 | 8 | "Two blast furnaces 250 m apart" isn't shown on the figure; the BF labels are tiny; the caption says 20 m but the natural-colour bands are native 10 m (displayed at 20 m). | Add the distance; enlarge the labels; correct the caption. | ED |
+| m8 | 7 | The "Étang de Berre" label is clipped at the map edge. | Move the label inward. | ED |
+| m9 | 23, 28 | "H1 / H2" terminology vs "July–December" elsewhere. | Use month ranges everywhere. | ED |
+| m10 | 2, 11, 32, 34 | Bad line breaks: "Fos-sur-/Mer", "1.6 / µm", "0.56– / 2.32 Mt". | Non-breaking hyphen and spaces. | ED |
+| m11 | 11 | The formula box wraps mid-expression and uses an ASCII hyphen. | `white-space: nowrap`; a true minus sign. | ED |
+| m12 | many | Title widows; empty lower thirds on slides 11, 25, 31, 32, 34; no gap under the KPI cards on slide 25. | Rebalance. | ED |
+| m13 | 30, dark slides | Slide numbers are illegible on navy and orange; slide 30 has no eyebrow; dividers 06 and 07 have no subtitle question. | Lighter slide-number colour on dark slides; add the eyebrow and subtitles. | ED |
+| m14 | 37 | The glow sits behind the reproduction command; references [1]–[8] are never cited on content slides. | Move the glow; add citation markers on slides 5, 9 and 17. | ED |
+| m15 | data | The public-data cloud mask keeps SCL class 1 (saturated), and Sen2Cor may label strong hotspots as cloud (unverified). Same-day duplicates are chosen by tile cloud cover, not by cover over the site. | Note as a limitation of the reprocessing check. | RS |
+| m16 | 1 | Presenter, affiliation, event and date placeholders are still in place. | Fill in. | ED |
+
+## Checked and correct
+
+Monthly scenarios (282 / 282 / 159 / 147 / 142 / 147 kt) and totals (1.16 / 1.63 / 1.51 Mt, +41 %); the 2.4 − 1.16 = 1.24 Mt split;
+annual history 3.8 / 3.0 / 3.4 / 3.1 / 2.4 Mt; event months (BF2 Dec 2022 / Apr 2023, BF1 Sep 2023); coverage 57 / 73,
+3.0 / 5.0 / 10 d, monthly counts 13 / 10 / 10 / 9 / 7 / 8; tile 31TFJ, 10:39–10:49 UTC overpass, 73 acquisitions (S2A 37, S2B 36);
+hot-pixel rule; HMM settings; 499 permutations in blocks of 4; 40 test functions; furnace spacing ≈ 245–249 m;
+SCL classes {3, 8, 9, 10} and DN / 10000 scaling for processing baselines 05.09–05.11; the roadmap matches the dividers; alt text present on every figure.
