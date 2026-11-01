@@ -18,6 +18,7 @@ import argparse
 import concurrent.futures as cf
 import json
 import re
+import time
 import urllib.request
 from pathlib import Path
 
@@ -70,7 +71,18 @@ def utm_bounds(crs) -> tuple[float, float, float, float]:
     return (min(xs) // 60 * 60 - pad, min(ys) // 60 * 60 - pad, max(xs) // 60 * 60 + pad, max(ys) // 60 * 60 + pad)
 
 
-def crop(url: str, bounds) -> tuple[np.ndarray, dict]:
+def crop(url: str, bounds, attempts: int = 4) -> tuple[np.ndarray, dict]:
+    """Windowed read of a remote COG, retried on transient network errors."""
+    for attempt in range(attempts):
+        try:
+            return _crop_once(url, bounds)
+        except rasterio.errors.RasterioIOError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(2 ** (attempt + 1))
+
+
+def _crop_once(url: str, bounds) -> tuple[np.ndarray, dict]:
     with rasterio.open(url) as src:
         win = from_bounds(*bounds, transform=src.transform).round_offsets().round_lengths()
         data = src.read(1, window=win)
@@ -104,6 +116,14 @@ def fetch(item: dict, out: Path) -> str:
     return stamp
 
 
+def safe_fetch(item: dict, out: Path) -> str:
+    """Fetch one acquisition; report a failure instead of stopping the whole run."""
+    try:
+        return fetch(item, out)
+    except Exception as exc:  # noqa: BLE001 - one bad scene must not stop the others
+        return f"FAILED {item['datetime'][:10]}: {exc}"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
@@ -114,8 +134,8 @@ def main() -> None:
     items = list_items(args.start, args.end)
     print(f"{len(items)} unique acquisition dates")
     with cf.ThreadPoolExecutor(args.workers) as pool:
-        for result in pool.map(lambda i: fetch(i, args.out), items):
-            print(result)
+        for result in pool.map(lambda i: safe_fetch(i, args.out), items):
+            print(result, flush=True)
 
 
 if __name__ == "__main__":
