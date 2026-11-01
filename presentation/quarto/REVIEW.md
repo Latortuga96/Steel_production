@@ -96,3 +96,44 @@ The panel confirmed the first-round fixes; the numbers recompute. New or remaini
 - **Layout and consistency** (ED): bottom clearance ≥ 70 px on every slide; citations [2], [4], [6], [7], [8] placed; eyebrow "Reprocessing check"; "month by month" on slides 13 and 15; ceiling chip restored; "scenario extremes" in the chart legend; tags on slides 19 and 23; HMM panel in violet; median labels moved; larger physics and zone figures; shorter titles with balanced wrapping; darker M0 colour; slide 5 notes corrected.
 
 Still open: title-slide placeholders; whether the project-run "27 Aug – 7 Sep" range comes from exactly 27 adjusted fits (only the report text exists); `outputs/clean_reproduction.json` is not in the repository.
+
+## Third pass: deck restructured around the brief (41 slides)
+
+Panel: the four reviewers above plus a QAIrbon evaluator (EV) scoring against the technical-test brief.
+Items marked ✔ were re-verified against the code or data.
+
+**EV scores (/10):** Q1 estimate + QA 6 · Q2 frequency 7 · Q3 limits 6 · Q4 transfer 6 · techniques/sources explored 5 · communication 6 · consistency 7.
+**Verdict:** strong, honest and reproducible; the weak point is that imagery supplies one date and every tonne comes from assumed loads; the deck is too long and too dense.
+
+### Errors and overclaims to correct
+
+| # | Slides | Problem | Fix | By |
+|---|---|---|---|---|
+| 1 ✔ | 30 | "Negative controls" reports only the hot-pixel test; the change test also flags both controls (ΔBIC 20.8, 28.3), so the false-alarm rate is not controlled. BF2 is an active reference, not a negative control. | Rename "Controls and reference"; report both facts. | ST, RS |
+| 2 | 3, 30, 38 | Q1 "quality assured" — the checks support the **date**, not the tonnes. | "Date checked; tonnage rests on assumed loads, accuracy not measurable without labels." | PE, ST, ED |
+| 3 ✔ | 3, 36, 38 | Q4 "site-agnostic / ran unchanged / transfers as is": the rerun was the same site; the code imposes UTM 31N (EPSG:32631) and hard-codes BF1/BF2. | "Likely for BF–BOF sites after parameterising projection and furnace list; untested on a second site." | RS, PE, ST, ED, EV |
+| 4 | 3, 33 | "Regime change confirmed after 3–4 weeks": median ≈ 24 d, p90 ≈ 6 weeks, up to 7 in cloudy months; significance not established. | "Candidate flag after ~8 views: ~3.5 weeks median, up to ~7 in autumn; false-alarm rate unknown." | ST, RS |
+| 5 | 30 | Backtest called "blind": dates are known; two events in one window; tests dating only. | Pre-register windows, features, mask; run the same scan on controls; report date error. | ST, PE |
+| 6 | 29, 30 | "1.10–1.24 Mt consistent within rounding": 2.4 ± 0.05 implies 1.19–1.29 Mt; only the upper part fits. | "Partly consistent; requires BF2 near full load soon after restart." | PE, ST, ED |
+| 7 | 35, 40 | Sensor remedies mismatched: Landsat SWIR and thermal are also blocked by cloud; TIRS is daytime, 100 m; Sentinel-1 does not see heat or plumes; S5P NO₂ cannot isolate the plant among refineries, port and Marseille. | Night heat: VIIRS Nightfire, ECOSTRESS; Sentinel-1 for stockpiles; NO₂ only regional or drop. | RS, PE |
+| 8 ✔ | 27 | Split-date uncertainty not carried into tonnes: 13 Aug instead of 5 Sep changes Jul–Dec by ≈ 0.10 Mt (4.4 kt per day). | Show "± 0.1 Mt from split date" as a satellite-driven uncertainty. | EV |
+| 9 | 30 card 2, 31 | Sensitivity quoted for project run only; rerun buffers give 13–16 Aug, raw B12 Sep–Nov; full range ≈ 8 Aug – 11 Nov. | Give both. | ST, RS |
+| 10 | 35 | Missing limitation: one daily snapshot at 10:40 UTC of intermittent tapping → sampling noise (BF1 hot on only 11/22 dates while running). Customs data are national, not site-level; better: national monthly output (worldsteel / France Industrie Acier), ore/coal arrivals (AIS, port statistics). | Add row; correct remedies; split "significance" vs "date instability"; add "false-alarm rate". | RS, PE, ST |
+| 11 | 36 | EAF/DRI descriptions imprecise: EAF taps molten steel but in batches inside enclosed shops; DRI is an enclosed shaft at ~900–1000 °C; "night-only" irrelevant. Revisit is 2–5 days depending on latitude and orbit overlap. | Rewrite per reviewers. | PE, RS |
+| 12 | 3, 38 | Q1 not in customer form: annualised rate (≈ 2.3 Mt/yr, ≈ 58 % of reference), hot metal (≈ 1.05 Mt), confidence by step (timing high, tonnes low). | One answer box. | PE, EV |
+| 13 | 30 card 6, 38 | "Reproducible" while change-detection outputs are excluded from the reproduction check. | State the scope. | EV |
+| 14 | 16 vs docs | Ceiling "month by month" in the deck; docs say daily. (Code `engineering_months` applies it per month for the primary model.) | Note the difference in the notes. | EV |
+
+### What would raise the score most (EV ranking, merged with panel)
+
+1. Actually run the documented-event backtest (Dec 2022 BF2 idling, Apr 2023 restart) on the public archive, pre-registered, with controls.
+2. Give the customer a defensible band (e.g. treat the 2.4 Mt annual total as a soft constraint, clearly labelled) and relegate the 0.56 / 2.32 extremes.
+3. Trim to ~22–25 main slides; move statistical detail to an appendix; merge duplicates (3/38, 20/33, 30/34, 8/9, 14/16).
+4. Use the steelshop and sinter zones, already masked, as extra activity signals.
+5. Rank the limitations by impact and effort; give a concrete scaling plan (number of BF–BOF sites, mapping effort, calibration sites).
+6. Show a mock weekly activity index for Q2.
+7. Explore or at least discuss a second data source credibly (VIIRS Nightfire, AIS shipping).
+
+### Likely panel questions (EV)
+
+What does the satellite add over the capacity baseline? Isn't the 75 % load implicitly tuned to 2.4 Mt? Why believe the detection when controls score higher? Why keep the HMM? How would you scale to 50 sites and what accuracy would you promise?
