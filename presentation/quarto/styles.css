@@ -753,3 +753,5 @@ body {
 .reveal .card.qcard { border-top: 4px solid var(--ink); }
 .reveal .card { border-top-width: 4px; }
 .reveal .card:not(.heat):not(.cool):not(.violet):not(.qcard) { border-top: 4px solid transparent; }
+
+.reveal .compact .card { padding: 22px 30px; }
