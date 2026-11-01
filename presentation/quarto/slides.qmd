@@ -37,7 +37,7 @@ Estimating crude-steel production at ArcelorMittal Fos-sur-Mer, July–December 
 :::
 
 ::: {.cover-meta}
-[Presenter name] · [Affiliation] · [Event] · [Date]
+Florian Teste · QAIrbon technical test · 1 November 2026
 :::
 
 ::: {.notes}
