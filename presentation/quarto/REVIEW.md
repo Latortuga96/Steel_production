@@ -143,3 +143,9 @@ What does the satellite add over the capacity baseline? Isn't the 75 % load impl
 All 14 corrections above were applied: controls card reports the flagged controls and the uncontrolled false-alarm rate; Q1 states "date checked, tonnes not"; Q1 adds the annualised rate (≈ 2.3 Mt/yr, 57 %) and hot metal (≈ 1.05 Mt); Q4 is "likely, untested" and names the two code changes (UTM 31N, BF1/BF2); detection delay is "~3.5 weeks median, up to ~7"; the backtest is "pre-registered", not blind; the Jan–Jun check is "partly consistent"; sensor remedies corrected (VIIRS Nightfire, ECOSTRESS; Sentinel-1 for stockpiles; Sentinel-5P dropped); split-date uncertainty ± 0.1 Mt shown; sensitivity ranges for both runs; the snapshot limitation and national/port data added; EAF/DRI wording and revisit range corrected; reproducibility scope stated; neutral colour for the four answer cards.
 Steelshop and sinter signals were examined (sinter never hot; steelshop 4/21 → 11/26 hot-pixel dates) and are mentioned on the "Approaches tried" slide only, since they cannot be read as output.
 Not applied (awaiting decision): trimming to ~25 slides, running the 2022–23 backtest, an annual-constrained customer band.
+
+### Decisions taken after the third pass
+
+- **Trimmed** to a 27-slide main talk (dividers removed) plus a 9-slide appendix.
+- **Annual-constrained band** added as an optional, labelled customer range: 1.08–1.26 Mt (common load 73–88 %); the reference case reproduces 1.16 Mt.
+- **Pre-registered backtest** run on 109 public Sentinel-2 dates (Oct 2022 – Jun 2023): BF2 idling dated 14 Dec 2022 and restart 5 Apr 2023, both inside the documented months; no false alarm on BF1 or sinter; vegetated controls flagged 3 of 4 times. See `backtest/`.

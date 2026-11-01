@@ -68,7 +68,7 @@ Start with the event. In September 2023 blast furnace 1 at Fos-sur-Mer was idled
 ::: {.card .qcard}
 [Q1 · Production, Jul–Dec 2023]{.kicker-in}
 
-**1.16 Mt** crude steel (≈ 2.3 Mt/yr, 57 % of the 4.0 Mt/yr reference; ≈ 1.05 Mt hot metal). About 282 kt/month in Jul–Aug, about 145 kt/month after BF1 goes quiet near 5 Sep. **The date is checked from imagery; the tonnes rest on assumed loads** and cannot be validated without monthly labels.
+**1.16 Mt** crude steel (≈ 2.3 Mt/yr, 57 % of the 4.0 Mt/yr reference; annual-report band 1.08–1.26 Mt). About 282 kt/month in Jul–Aug, about 145 kt/month after BF1 goes quiet near 5 Sep. **Dating is tested** (two documented 2022–23 events found within days); **tonnes rest on assumed loads**.
 :::
 
 ::: {.card .qcard}
@@ -80,7 +80,7 @@ A usable view of each furnace **every 3 days** (median; 90 % within 5 days, wors
 ::: {.card .qcard}
 [Q3 · Limitations → remedies]{.kicker-in}
 
-No monthly ground truth, heat is not throughput, loads are assumed, one daytime snapshot. Remedies: **labels to calibrate** (operator, national monthly output), a **calibrated state model**, a **documented-event backtest**, more views.
+No monthly ground truth, heat is not throughput, loads are assumed, one daytime snapshot. Remedies: **labels to calibrate** (operator, national monthly output), a **calibrated detector** (controls still flagged), more views.
 :::
 
 ::: {.card .qcard}
@@ -91,7 +91,7 @@ No monthly ground truth, heat is not throughput, loads are assumed, one daytime 
 ::::
 
 ::: {.notes}
-The brief asks four questions, so here are the four answers before the details. One: about 1.16 million tonnes of crude steel for July to December, about 2.3 million tonnes a year or 57 percent of the reference capacity. The imagery dates the BF1 change; the tonnes rest on assumed loads, and without monthly labels their accuracy cannot be measured. Two: a usable view about every three days, enough for a weekly index and a monthly update; a change can be flagged after about three and a half weeks, longer in cloudy months. Three: the main limits are ground truth and the step from heat to production; labels and a backtest on documented events are the remedies. Four: likely transferable to other blast-furnace sites, but not yet tested, and the code needs small generalisations first.
+The brief asks four questions, so here are the four answers before the details. One: about 1.16 million tonnes of crude steel for July to December, about 2.3 million tonnes a year or 57 percent of the reference capacity. The imagery dates the BF1 change; the tonnes rest on assumed loads, and without monthly labels their accuracy cannot be measured. Two: a usable view about every three days, enough for a weekly index and a monthly update; a change can be flagged after about three and a half weeks, longer in cloudy months. Three: the main limits are ground truth and the step from heat to production; labelled data is the remedy. We did test dating: on two documented BF2 events from 2022 and 2023, the unchanged pipeline found both within days. Four: likely transferable to other blast-furnace sites, but not yet tested, and the code needs small generalisations first.
 :::
 
 ## Roadmap
@@ -656,14 +656,28 @@ Same code on the public Sentinel-2 archive (same site): same best split with the
 ::::
 
 ::: {.lead}
-**Checked: the date. Not checked: the tonnes.** Next: a pre-registered backtest on 2022–23 BF2 events.
+**Checked: the date, including a pre-registered backtest (next slide). Not checked: the tonnes.**
 :::
 
 ::: {.notes}
-The brief asks for quality-assurance elements to convince and to demonstrate performance. These six checks support the timing of the BF1 change and the integrity of the code. Card three is the honest weak point: the vegetated controls never show hot pixels, but the change test flags them as well, because of seasonal effects, so we do not know the false-alarm rate of the detector. None of the checks validates tonnes, because no monthly labels exist. The next step is a backtest on two documented BF2 events from 2022 and 2023 in the public archive. It cannot be blind, since the dates are known, so the settings must be fixed in advance, each event analysed in its own window, and the controls scanned the same way to estimate false alarms.
+The brief asks for quality-assurance elements to convince and to demonstrate performance. These six checks support the timing of the BF1 change and the integrity of the code. Card three is the honest weak point: the vegetated controls never show hot pixels, but the change test flags them as well, because of seasonal effects, so we do not know the false-alarm rate of the detector. None of the checks validates tonnes, because no monthly labels exist. To go further than these checks, I ran a backtest on two documented BF2 events, shown on the next slide.
 :::
 
-## BACKTEST_SLIDE_PLACEHOLDER
+## Backtest: two documented BF2 events, dated within days
+
+[04 · Results · Q1 · Performance test]{.eyebrow} [Inferred]{.tag .inferred}
+
+<img src="figures/fig_backtest.svg" alt="Sentinel-2 SWIR activity at BF2 and BF1 from October 2022 to June 2023. BF2 is hot until mid-December, almost never hot until early April, then hot again; the pre-registered scan places splits on 14 December and 5 April, inside the documented months. BF1 stays intermittently hot throughout." style="width:100%;height:330px;object-fit:contain;object-position:left top">
+
+| Documented event | Detected | Result |
+|---|---|---|
+| BF2 idled, Dec 2022 | 14 Dec (views 10–18 Dec); ΔBIC 21, p 0.014 | detected, dated |
+| BF2 restart, Apr 2023 | 5 Apr (views 2–9 Apr); ΔBIC 5.6, p 0.19 | detected, dated; weak statistics |
+| False alarms | BF1, sinter: 0 of 4 · vegetated controls: 3 of 4 (shifts < 0.01) | detector not calibrated on quiet surfaces |
+
+::: {.notes}
+This is the performance test the brief asks for, run on data the method had never seen. Before downloading anything, I wrote down and committed the settings and the success criteria: the unchanged pipeline, one window per documented event, detection with the right direction, and a date within fifteen days of the documented month. On public Sentinel-2 data from October 2022 to June 2023, the scan dated the BF2 idling to the fourteenth of December and the restart to the fifth of April, both inside the documented months. BF1 and the sinter plant, which had no documented event, were never flagged. The weak points are honest: the restart has weak statistical support, and the vegetated controls were flagged three times out of four, with tiny shifts, so the detector's false-alarm rate on quiet surfaces is not controlled. This tests timing, not tonnes, and I knew the event months, which is why everything was fixed in advance. Details in backtest/RESULTS.md.
+:::
 
 
 ## {.heat-bg background-color="#C2410C"}
@@ -737,7 +751,7 @@ The second question: monitoring frequency. Sentinel-2A and 2B together acquired 
 |---|---|---|
 | 1 · No monthly ground truth | Tonnage accuracy cannot be measured | National monthly output (worldsteel, France Industrie Acier), group quarterly data, operator labels |
 | 2 · Heat ≠ throughput; loads assumed | Imagery dates changes; loads set the tonnes | Calibrate loads on labelled periods; ore and coal arrivals (port data, AIS) |
-| 3 · Detection not calibrated | Controls flagged too; date uncertain by weeks | Pre-registered backtests; null calibrated on controls; report date ranges |
+| 3 · Detection not calibrated | Dates real events (backtest) but flags quiet controls | Calibrate the null on controls; amplitude thresholds; report date ranges |
 | 4 · One daytime snapshot (10:40 UTC) | Intermittent tapping caught by chance | More views (Sentinel-2C, Landsat 8/9); model the hot-pixel rate |
 | 5 · Clouds, low winter sun | Gaps up to 10 days; seasonal bias | Night heat: VIIRS Nightfire, ECOSTRESS; Sentinel-1 for stockpiles |
 | 6 · Single site | No transfer evidence | Two or three BF–BOF sites with published output |
@@ -796,7 +810,7 @@ Q1
 :::
 [Production]{.h3}
 
-**1.16 Mt** Jul–Dec 2023 (± 0.1 Mt from the split date alone). BF1 drop dated from imagery; tonnes from assumed loads, not validated.
+**1.16 Mt** Jul–Dec 2023 (annual-report band 1.08–1.26 Mt). Dating tested on two documented events; tonnes from assumed loads.
 :::
 
 ::: {.card .qcard}
@@ -814,7 +828,7 @@ Q3
 :::
 [Limitations]{.h3}
 
-No monthly labels; heat ≠ throughput; detector not calibrated. Remedy: **labels and backtests**.
+No monthly labels; heat ≠ throughput; detector flags quiet controls. Remedy: **labels and calibration**.
 :::
 
 ::: {.card .qcard}
@@ -832,7 +846,7 @@ Reproducible: 40 synthetic unit tests; a clean rerun reproduces 11 output tables
 :::
 
 ::: {.notes}
-To conclude, the four answers. One: about 1.16 million tonnes, plus or minus a tenth from the split date alone; the imagery dates the BF1 change, the tonnes rest on assumed loads. Two: a usable view every three days, enough for weekly and monthly products. Three: the main limits are ground truth, the heat-to-production step and an uncalibrated detector; labels and backtests address them. Four: likely transferable to blast-furnace sites, but not yet tested.
+To conclude, the four answers. One: about 1.16 million tonnes, 1.08 to 1.26 under the annual-report constraint; the imagery dates the BF1 change, the tonnes rest on assumed loads. Two: a usable view every three days, enough for weekly and monthly products. Three: the main limits are ground truth, the heat-to-production step and a detector that still flags quiet controls; labels and calibration address them. The backtest showed that dating works on two documented events. Four: likely transferable to blast-furnace sites, but not yet tested.
 :::
 
 ## Approaches tried, and promising ones not yet explored
@@ -846,15 +860,14 @@ To conclude, the four answers. One: about 1.16 million tonnes, plus or minus a t
 - Several SWIR features: B11/B12 quantiles, normalised indices both ways, hot fraction, background excess
 - Change detection, and a two-state HMM
 - Three production models: capacity only, heat as operation, regime split
-- Sensitivity grids, controls, month-by-month hold-outs
-- Steelshop and sinter zones: sinter never hot; steelshop hot more often after September (4/21 → 11/26), not interpretable as output
-- Rerun on the public Sentinel-2 archive
+- Sensitivity grids, controls, hold-outs
+- Steelshop and sinter zones: not interpretable as output (see notes)
+- Rerun on the public archive; pre-registered 2022–23 backtest
 :::
 
 ::: {.card .qcard}
 [Promising, not yet explored]{.h3}
 
-- Documented-event backtest, Dec 2022 – Jun 2023 (public archive)
 - Landsat 8/9 and Sentinel-2C for denser views; Landsat 5/7 for history
 - VIIRS Nightfire and ECOSTRESS for night-time heat
 - Ore and coal arrivals (AIS, port statistics); stockpile volumes from Sentinel-1
@@ -863,7 +876,7 @@ To conclude, the four answers. One: about 1.16 million tonnes, plus or minus a t
 ::::
 
 ::: {.notes}
-On the left, what the project actually implemented and compared, including the steelshop and sinter zones: the sinter plant never shows hot pixels, and the steelshop shows heat more often after September, which cannot be read as output. On the right, what I would do next, starting with a backtest on documented 2022 and 2023 events. Night-time heat from VIIRS or ECOSTRESS and shipping data for raw materials are the most promising independent sources. Sentinel-5P nitrogen dioxide is too coarse to isolate the plant among the Fos refineries and the port, so I would not rely on it.
+On the left, what the project actually implemented and compared, including the steelshop and sinter zones: the sinter plant never shows hot pixels, and the steelshop shows heat more often after September, which cannot be read as output. On the right, what I would do next, now that the 2022–23 backtest has shown that dating works. Night-time heat from VIIRS or ECOSTRESS and shipping data for raw materials are the most promising independent sources. Sentinel-5P nitrogen dioxide is too coarse to isolate the plant among the Fos refineries and the port, so I would not rely on it.
 :::
 
 ## {.dark background-color="#14213D"}

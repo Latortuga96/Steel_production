@@ -78,7 +78,7 @@ def main():
     obs[["date", "window", "facility", "usable", "topk_background_excess", "hot_pixel_count"]].to_csv(
         data / "backtest_observations.csv", index=False)
 
-    fig, axes = plt.subplots(2, 1, figsize=(16, 6.6), sharex=True, gridspec_kw={"hspace": 0.35})
+    fig, axes = plt.subplots(2, 1, figsize=(19, 5.6), sharex=True, gridspec_kw={"hspace": 0.45})
     for ax, (key, title, color) in zip(axes, [("bf2", "Blast furnace 2 (documented events)", COOL),
                                               ("bf1", "Blast furnace 1 (no documented event)", HEAT)]):
         d = obs[(obs.facility == key) & obs.usable]
@@ -102,7 +102,7 @@ def main():
     axes[0].set_title("shaded: documented month · dashed: detected split · dotted: window boundary",
                       loc="right", fontsize=14, color=MUTED, pad=6)
     axes[-1].xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%b %y"))
-    fig.text(0.075, 0.5, "SWIR activity proxy", rotation=90, fontsize=16, color=MUTED, va="center")
+    fig.text(0.085, 0.5, "SWIR activity proxy", rotation=90, fontsize=16, color=MUTED, va="center")
     fig.savefig(HERE / "figures" / "fig_backtest.svg", transparent=True, bbox_inches="tight", pad_inches=0.05)
     print(json.dumps(results, indent=1, default=str))
 

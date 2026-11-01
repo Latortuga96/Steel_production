@@ -1,6 +1,6 @@
 # Quarto slides
 
-Scientific presentation of the project in English: 41 slides, structured to answer the four questions of the technical-test brief, 16:9 (1600 × 900).
+Scientific presentation of the project in English: a 27-slide main talk plus a 9-slide appendix, structured to answer the four questions of the technical-test brief, 16:9 (1600 × 900).
 The story runs Introduction → Method → Data → Results → Discussion → Conclusion → Future work.
 Every number on a slide carries a tag that says how we know it: **Measured**, **Inferred** or **Assumed**.
 
@@ -14,6 +14,9 @@ Every number on a slide carries a tag that says how we know it: **Measured**, **
 | `scripts/make_maps.py` | Builds the study-area maps and image chips from those crops |
 | `data/acquisitions.csv` | The 73 acquisition dates with scene cloud cover |
 | `data/public_rerun_*.{csv,json}` | Scene-level features, states and change results from the pipeline rerun on public data |
+| `data/annual_constrained.json`, `scripts/annual_constrained.py` | Optional band: common load fitted to the reported 2.4 Mt (1.08–1.26 Mt Jul–Dec) |
+| `backtest/` | Pre-registered backtest on the Dec 2022 / Apr 2023 BF2 events: plan, configs and results |
+| `scripts/backtest_summary.py`, `data/backtest_*` | Applies the pre-registered criteria and draws the backtest figure |
 | `slides-preview.pdf` | Preview export of the rendered deck |
 
 ## Public-data rerun
@@ -31,6 +34,18 @@ The rerun finds the same BF1 split (5 September 2023, between the 4 and 6 Septem
 H2 scenario (1.16 Mt). The cloud mask comes from the L2A scene classification, so 50 rather than 57 dates pass QA.
 The `run` command ends with an error if pytest is not installed (it records package versions); all result tables are
 written before that step.
+
+## Backtest (pre-registered)
+
+```sh
+python presentation/quarto/scripts/fetch_public_s2.py --start 2022-10 --end 2023-06 --out /tmp/s2/data_bt
+python -m qairbon_steel.cli run --config presentation/quarto/backtest/config_w1.yaml --data /tmp/s2/data_bt --output /tmp/s2/bt_w1
+python -m qairbon_steel.cli run --config presentation/quarto/backtest/config_w2.yaml --data /tmp/s2/data_bt --output /tmp/s2/bt_w2
+python presentation/quarto/scripts/backtest_summary.py --w1 /tmp/s2/bt_w1 --w2 /tmp/s2/bt_w2
+```
+
+The `run` command stops at the production step (written for July–December 2023) after saving the
+change-detection outputs, which are all the backtest uses. Results: `backtest/RESULTS.md`.
 
 ## Render
 
