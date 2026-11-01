@@ -466,9 +466,9 @@ save(fig, "fig_plausibility.svg")
 # 13. How sure is 1.16 Mt? Ranges from widest to narrowest ------------------------------
 ac = json.loads((DATA / "annual_constrained.json").read_text(encoding="utf-8"))
 bands = [
-    ("Scenario extremes (all assumptions)", 0.559, 2.319, NEUTRAL),
-    ("Split date only (13 Aug – 7 Sep)", 1.058, 1.167, "#5B3A85"),
-    ("Annual-constrained (2.4 Mt report)", ac["h2_min"], ac["h2_max"], HEAT),
+    ("Scenario extremes (lowest / highest per month)", 0.559, 2.319, NEUTRAL),
+    ("Split date, all features (13 Aug – 11 Nov)", 1.058, 1.450, "#5B3A85"),
+    ("Fitted to the 2.4 Mt annual report", ac["h2_min"], ac["h2_max"], HEAT),
 ]
 fig, ax = plt.subplots(figsize=(13, 3.9))
 ax.set_xlim(0, 2.5)

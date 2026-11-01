@@ -149,3 +149,14 @@ Not applied (awaiting decision): trimming to ~25 slides, running the 2022–23 b
 - **Trimmed** to a 27-slide main talk (dividers removed) plus a 9-slide appendix.
 - **Annual-constrained band** added as an optional, labelled customer range: 1.08–1.26 Mt (common load 73–88 %); the reference case reproduces 1.16 Mt.
 - **Pre-registered backtest** run on 109 public Sentinel-2 dates (Oct 2022 – Jun 2023): BF2 idling dated 14 Dec 2022 and restart 5 Apr 2023, both inside the documented months; no false alarm on BF1 or sinter; vegetated controls flagged 3 of 4 times. See `backtest/`.
+
+## Final pass (5 reviewers) and resolution
+
+**EV verdict: pass, likely hire.** Scores: Q1 7.5 · Q2 7.5 · Q3 8 · Q4 7 · techniques 6.5 · communication 7.5 · consistency 7.5.
+Applied after the final pass:
+- Backtest wording: "both events detected in the right direction"; dates inside the month were likely by design; W2 at the 8-view edge; BIC pass rule (p < 0.05 would fail the restart); same-day control shift; winter coverage; steelshop noted as exploratory (backtest/RESULTS.md).
+- Annual band recomputed with BF1 split within September, BF1/BF2 capacity ratio 0.8–1.2 and BF1 residual 0–3 %: **1.07–1.37 Mt**, load 70–84 %; labelled "fitted, not validated" everywhere; "never used to fit" claims restricted to the central case.
+- Split-date effect stated as −0.10 / +0.01 Mt (adjusted feature), up to +0.3 Mt with raw-B12 dates; ranges figure updated.
+- Winter coverage added to Q2 and Q3; roadmap marks data details as appendix; appendix slides uncounted (counter reads /27).
+Rejected after checking: "57 % should be 58 %" (1.158 Mt over 184 d = 2.30 Mt/yr = 57 %); "title placeholders" (already filled).
+Not done (would need new data or work): national monthly output check, mock weekly index, calibrated detector null.

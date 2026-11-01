@@ -25,3 +25,13 @@ outputs are saved; only those outputs are evaluated.
 **Reading.** The unchanged pipeline dated both documented BF2 events within days, with no false alarm on industrial
 zones. The restart has weak statistical support, and the detector still flags vegetated controls, so its false-alarm
 rate on quiet surfaces is not controlled. This tests dating, not tonnes. The analyst knew the event months.
+
+**Caveats raised by the expert panel (all verified):**
+- *Dating is weak evidence by design.* With ≥ 8 usable views per side, the W1 split could only fall between 25 Nov 2022 and
+  19 Jan 2023, nearly all inside the pass interval; the W2 split (5 Apr) is the earliest date the 8-view rule allows.
+  The informative results are the direction and strength of the changes, not the dates.
+- *Pass rule.* Detection was judged on BIC (pre-registered). Under p < 0.05 the restart (p 0.19) would fail.
+- *Same-day control shift.* Control west splits on 14 Dec 2022 like BF2, with a tiny shift (0.014 → 0.011).
+- *Steelshop (not pre-registered).* Flagged in W2 on 25 Apr 2023 (0.058 → 0.493), consistent with hot metal returning after the BF2 restart.
+- *Winter coverage.* Both furnaces usable on 35–37 % of dates (median gap 5–6 d, longest 15–22 d), against 78 % in Jul–Dec 2023.
+- *Download script.* A retry for transient read errors was added after pre-registration (commit 5d5343c); it does not change which scenes are selected.
