@@ -27,17 +27,28 @@ from rasterio.windows import from_bounds
 from pyproj import Transformer
 
 BUCKET = "https://sentinel-cogs.s3.us-west-2.amazonaws.com/"
-TILE = "sentinel-s2-l2a-cogs/31/T/FJ/2023"
+TILE = "sentinel-s2-l2a-cogs/31/T/FJ"
 BANDS = ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B09", "B11", "B12"]
 # Site window in lon/lat: furnaces, steelshop, sinter plant, controls and background rings.
 AOI = (4.850, 43.418, 4.922, 43.458)
 CLOUD_SCL = {3, 8, 9, 10}
 
 
-def list_items() -> list[dict]:
+def months_between(start: str, end: str) -> list[tuple[int, int]]:
+    """Inclusive list of (year, month) from YYYY-MM to YYYY-MM."""
+    y, m = map(int, start.split("-"))
+    y_end, m_end = map(int, end.split("-"))
+    out = []
+    while (y, m) <= (y_end, m_end):
+        out.append((y, m))
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def list_items(start: str = "2023-07", end: str = "2023-12") -> list[dict]:
     items = []
-    for month in range(7, 13):
-        url = f"{BUCKET}?list-type=2&prefix={TILE}/{month}/&delimiter=/"
+    for year, month in months_between(start, end):
+        url = f"{BUCKET}?list-type=2&prefix={TILE}/{year}/{month}/&delimiter=/"
         text = urllib.request.urlopen(url, timeout=60).read().decode()
         for prefix in re.findall(r"<Prefix>([^<]+_L2A/)</Prefix>", text):
             name = prefix.rstrip("/").split("/")[-1]
@@ -96,8 +107,10 @@ def fetch(item: dict, out: Path) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--start", default="2023-07", help="first month, YYYY-MM")
+    parser.add_argument("--end", default="2023-12", help="last month, YYYY-MM (inclusive)")
     args = parser.parse_args()
-    items = list_items()
+    items = list_items(args.start, args.end)
     print(f"{len(items)} unique acquisition dates")
     with cf.ThreadPoolExecutor(8) as pool:
         for result in pool.map(lambda i: fetch(i, args.out), items):
