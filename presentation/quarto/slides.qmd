@@ -93,6 +93,7 @@ No monthly ground truth, heat is not throughput, loads are assumed, one daytime 
 ::: {.notes}
 The brief asks four questions, so here are the four answers before the details. One: about 1.16 million tonnes of crude steel for July to December, about 2.3 million tonnes a year or 57 percent of the reference capacity. The imagery dates the BF1 change; the tonnes rest on assumed loads, and without monthly labels their accuracy cannot be measured. Two: a usable view about every three days, enough for a weekly index and a monthly update; a change can be flagged after about three and a half weeks, longer in cloudy months. Three: the main limits are ground truth and the step from heat to production; labels and a backtest on documented events are the remedies. Four: likely transferable to other blast-furnace sites, but not yet tested, and the code needs small generalisations first.
 :::
+
 ## Roadmap
 
 [Outline]{.eyebrow}
@@ -120,7 +121,7 @@ The brief asks four questions, so here are the four answers before the details. 
 
 [Results]{.t}
 
-[**Q1** production estimate and quality assurance]{.d}
+[**Q1** estimate, uncertainty, quality assurance, backtest]{.d}
 
 [05]{.n}
 
@@ -143,20 +144,6 @@ The brief asks four questions, so here are the four answers before the details. 
 
 ::: {.notes}
 Seven chapters. The introduction includes the study area, because the geometry of the site drives the method.
-:::
-
-## {.dark background-color="#14213D"}
-
-::: {.divider-n}
-01
-:::
-
-::: {.divider-t}
-Introduction
-:::
-
-::: {.divider-q}
-Why monthly steel output matters, and where we look.
 :::
 
 ## Steel output is only reported yearly, and 2023 was weak
@@ -300,20 +287,6 @@ Event dates are kept out of all fitting. They are compared only after the imager
 Operating history. BF2 came back in April 2023 after a winter idling. Then in September BF1 was idled. This gives us a natural experiment: a documented change inside the study window. But we only use it to check our results afterwards, never to fit them.
 :::
 
-## {.dark background-color="#14213D"}
-
-::: {.divider-n}
-02
-:::
-
-::: {.divider-t}
-Method
-:::
-
-::: {.divider-q}
-How do we turn shortwave-infrared pixels into a statement about steel?
-:::
-
 ## Hot surfaces stand out in shortwave infrared
 
 [02 · Method · Physics]{.eyebrow}
@@ -435,42 +408,6 @@ Known event dates never enter features or change fitting. They are compared only
 The pipeline, coloured by type of knowledge. Steps one and two are measurements. Steps three and four are inferences. Steps five and six rest on assumptions.
 :::
 
-## Two simple tools turn noisy scenes into regimes
-
-[02 · Method · Temporal inference]{.eyebrow}
-
-:::: {.grid2}
-::: {.card .violet}
-[Change detection]{.tag .inferred}
-
-[Is there one change in activity?]{.h3}
-
-- Two-sided rank-mean split, at least 8 views per side
-- BIC against a no-change model
-- Block permutation test: 499 draws, blocks of 4 views
-- Same test on control areas, to expose seasonal artefacts
-:::
-
-::: {.card .violet}
-[Optical state model]{.tag .inferred}
-
-[How likely is a hot state each day?]{.h3}
-
-- Two states on capped scores z ∈ [−3, 6]
-- Fixed emissions N(0, 1) and N(3, 1), equal priors
-- Assumed 14-day dwell time, tested at 3 and 30 days
-- Forward–backward smoothing
-:::
-::::
-
-::: {.lead}
-With only 50–57 usable views per furnace, we deliberately choose **simple, fixed models** over elaborate fitted ones. The price: the fixed state model is not calibrated to an idle industrial site (see results).
-:::
-
-::: {.notes}
-Two complementary views of time. The change detector asks whether there is one shift. The HMM gives a daily probability of a hot optical state. Both describe optical evidence, not calibrated furnace operation.
-:::
-
 ## A transparent mass balance converts regimes into steel
 
 [02 · Method · Production model]{.eyebrow}
@@ -537,133 +474,6 @@ The ceiling is not binding in the central case. All parameters, sources and alte
 The primary model is a physical chain. The satellite only provides the split date; loads before and after it are assumed. Every parameter has a low, base and high value. The 94 percent yield is on the optimistic side for a BOF shop. A diagnostic variant, M1, instead multiplies capacity by the optical state probability and applies the ceiling day by day; we come back to it in the results.
 :::
 
-## {.dark background-color="#14213D"}
-
-::: {.divider-n}
-03
-:::
-
-::: {.divider-t}
-Data
-:::
-
-::: {.divider-q}
-One measurement source, and several documents that put it in context.
-:::
-
-## Sentinel-2 measures; documents give context
-
-[03 · Data · Sources]{.eyebrow}
-
-| Source | Content | Role |
-|---|---|---|
-| Sentinel-2 L2A [8] | 73 acquisitions, 1 Jul – 31 Dec 2023; 12 bands + cloud mask; SWIR at 20 m | Activity features [Measured]{.tag .measured} |
-| OpenStreetMap [2] | Dated furnace and plant buildings (2018 and 2022), ODbL | Extraction masks |
-| Company dossier, 2025 [5] | 4 Mt/yr steel with two blast furnaces | Site ceiling, applied to 2023 [Assumed]{.tag .assumed} |
-| Annual report, 2023 [1] | 2.4 Mt crude steel, Méditerranée reporting unit | Plausibility context only |
-| Company and press records [1, 3] | BF1 idled in September 2023 | Post-fit corroboration only |
-| Engineering priors | Capacities, loads, yield, scrap (A01–A10) | Scenario inputs [Assumed]{.tag .assumed} |
-
-::: {.small}
-No monthly production record was supplied or found. Annual totals are never used to fit, scale or truncate monthly results.
-:::
-
-::: {.notes}
-The data. Only Sentinel-2 is a measurement. Each document has one narrow, declared role.
-:::
-
-## 73 dates in six months; clouds decide which count
-
-[03 · Data · Imagery]{.eyebrow}
-
-<img src="figures/fig_acquisitions.svg" alt="Calendar of the 73 Sentinel-2 acquisitions from July to December 2023, coloured by scene cloud cover: mostly clear in July to September, many cloudy scenes in October and November." style="width:100%">
-
-::: {.legend-row}
-[ ]{.swatch .s1} scene cloud < 10 % [ ]{.swatch .s2} 10–50 % [ ]{.swatch .s3} > 50 %
-:::
-
-:::: {.grid4}
-::: {.kpi}
-[73]{.num .ink}
-[acquisitions by Sentinel-2A and 2B, tile 31TFJ]{.label}
-:::
-
-::: {.kpi}
-[12 + 1]{.num .ink}
-[spectral bands plus a cloud mask per date]{.label}
-:::
-
-::: {.kpi}
-[20 m]{.num .ink}
-[native resolution of B11 and B12]{.label}
-:::
-
-::: {.kpi}
-[10:39–10:49]{.num .ink}
-[UTC overpass: daytime only]{.label}
-:::
-::::
-
-::: {.notes}
-The imagery. Seventy-three acquisitions over six months, two satellites, one view every two to three days. Scene-level cloud cover is low in summer and much higher in October and November. Scene cloud is only a first filter: the pipeline then checks the pixels over each furnace.
-:::
-
-## After pixel checks, 57 of 73 dates are usable
-
-[03 · Data · Coverage · feeds Q2]{.eyebrow} [Measured]{.tag .measured}
-
-:::: {.split-r .center-v}
-::: {}
-::: {.kpi .kpi-xl}
-[78 %]{.num .cool}
-[of acquisitions usable for both blast furnaces: 57 of 73 dates]{.label}
-:::
-
-:::: {.grid3}
-::: {.kpi}
-[3.0 d]{.num .ink}
-[median gap]{.label}
-:::
-
-::: {.kpi}
-[5.0 d]{.num .ink}
-[90th percentile]{.label}
-:::
-
-::: {.kpi}
-[10 d]{.num .ink}
-[longest gap]{.label}
-:::
-::::
-:::
-
-::: {}
-<img src="figures/fig_coverage.svg" alt="Column chart of dates usable for both blast furnaces per month: July 13, August 10, September 10, October 9, November 7, December 8." style="width:100%">
-
-::: {.small}
-Project run. Missing views stay unknown, never interpolated. Public-data rerun: 50 dates, p90 gap 7 d.
-:::
-:::
-::::
-
-::: {.notes}
-After pixel-level quality control, 57 dates remain usable for both furnaces in the project run, about 78 percent, with a median gap of three days but gaps up to ten days. November has only seven usable dates. In the public-data rerun, a stricter cloud mask leaves 50 dates.
-:::
-
-## {.dark background-color="#14213D"}
-
-::: {.divider-n}
-04
-:::
-
-::: {.divider-t}
-Results
-:::
-
-::: {.divider-q}
-What did the imagery see, and what does it imply for steel output?
-:::
-
 ## Seen from orbit: BF1 often hot before September, rarely after
 
 [04 · Results · Imagery]{.eyebrow} [Measured]{.tag .measured}
@@ -690,42 +500,6 @@ Public-data rerun. Shaded: documented idling month, added after fitting. Control
 
 ::: {.notes}
 Every usable scene from the public-data rerun, filled dots when the zone contains hot pixels. At BF1, frequent heat until early September, then mostly near zero, but not always: 14 October is the single strongest value, on a partly cloudy scene. BF2 stays erratic. The controls also show statistically detectable seasonal shifts, about ten times smaller than the BF1 drop in absolute terms; because the controls are very quiet, those small shifts still score high on ranks. The bottom panel shows a weakness of our optical state model: it reports a hot state almost every day, even when no hot pixel is seen. The score divides the excess by a noise floor of 0.005, so noise-level values become z around 2, and the fixed emission model reads that as hot.
-:::
-
-## Reprocessing check: same best split with the default mask
-
-[04 · Results · Reprocessing check]{.eyebrow} [Measured]{.tag .measured} [Inferred]{.tag .inferred}
-
-| | Project run (supplied images) | Rerun (public L2A archive) |
-|---|---|---|
-| Usable dates, both BFs | 57 of 73 | 50 of 73 |
-| BF1 split date | 5 Sep (4–6 Sep views) | 5 Sep (4–6 Sep views) |
-| BF1 median before → after | 0.055 → 0.013 | 0.096 → 0.014 |
-| ΔBIC · p (4-view blocks) · p (8-view) | 9.2 · 0.056 · 0.122 | 10.4 · 0.038 · 0.274 |
-| Split range, adjusted feature | 27 Aug – 7 Sep (mask variants) | 5 Sep only with 40 m buffer; 20 m → 16 Aug, 60 m → 13 Aug |
-| BF2 | no change preferred | no change preferred |
-| Central Jul–Dec crude steel | 1.16 Mt | 1.16 Mt (follows from the date) |
-
-::: {.small}
-Same 73 acquisitions, code and analyst; different grid and cloud mask (L2A classes 3, 8, 9, 10): a reprocessing check, not a validation. The tonnage matches because it depends only on the split date. The rerun stopped at its final bookkeeping step; all result tables were written.
-:::
-
-::: {.notes}
-A reprocessing check. The original images are not in the repository, so I rebuilt the inputs from the public Sentinel-2 archive and reran the same pipeline. With the default 40 meter buffer, the best split lands on the same date. But in the rerun, a 20 or 60 meter buffer moves it to mid-August, the tonnage is identical by construction, and the p-value moves a lot with block size. Same date with the default mask, not independent proof.
-:::
-
-## Monthly view: BF1 falls about 2.5- to 5-fold, BF2 does not
-
-[04 · Results · Activity]{.eyebrow} [Measured]{.tag .measured}
-
-<img src="figures/fig_activity.svg" alt="Monthly median SWIR activity proxy. BF1: 0.054 in July and 0.041 in August, then 0.011 to 0.017 from September to December. BF2: between 0.061 and 0.429, with no sustained drop." style="width:100%;height:500px;object-fit:contain;object-position:left top">
-
-::: {.small}
-Project run: monthly **median** over 7–13 usable dates per month. Dashed line: imagery-only split. Source: `outputs/monthly_production_estimates.csv`.
-:::
-
-::: {.notes}
-Aggregated by month, from the project’s own run, as medians. At BF1, the proxy falls by a factor of about three to four after early September, between 2.4 and 4.9 depending on the months compared, and stays low until December. BF2 is noisy, with a dip in September, but no sustained drop. Heat says nothing about whether BF2 produced at full rate.
 :::
 
 ## BF1 drop fits the idling; significance not established
@@ -808,67 +582,36 @@ Split-date uncertainty alone: **± 0.1 Mt** (4.4 kt per day; mid-Aug split → 1
 Monthly scenarios. In the central case, monthly output falls from about 282 to about 145 thousand tonnes after the split, to 52 percent. That ratio is set by the assumed loads; the imagery only sets the date. The six-month central total is 1.16 Mt. The satellite-driven uncertainty is the split date: each day moves the total by about 4.4 thousand tonnes, so a mid-August split, found with other buffer sizes, gives about 1.06 Mt. The extremes are wide and not coherent scenarios: the low end takes the lowest model each month, the high end keeps BF1 running with a 4.6 Mt/yr ceiling at full availability, and both conflict with the annual report.
 :::
 
-## Optical state read as operation: 41 % more
+## How sure is 1.16 Mt?
 
-[04 · Results · Model comparison]{.eyebrow} [Assumed]{.tag .assumed}
+[04 · Results · Q1 · Uncertainty]{.eyebrow} [Assumed]{.tag .assumed}
 
-:::: {.split .center-v}
+<img src="figures/fig_bands.svg" alt="Three ranges for July–December 2023 crude steel around the central 1.16 Mt: scenario extremes 0.56 to 2.32 Mt; split date only 1.06 to 1.17 Mt; annual-constrained 1.08 to 1.26 Mt." style="width:100%;max-height:360px;object-fit:contain;object-position:left top">
+
+:::: {.grid3 .after-kpi}
 ::: {}
-<img src="figures/fig_models_monthly.svg" alt="Monthly central crude steel by model, M1_split in orange, M1 in dark grey, M0 in light grey: M1_split falls from 282 to about 145 thousand tonnes after the September split; M1, which treats optical heat as operation, stays between 265 and 282; M0 without satellite data stays near 250." style="width:100%">
+[Extremes]{.h3}
+
+Every assumption at its low or high value at once: not a plausible range, no probability attached.
 :::
 
-::: {.grid1 .kpi-stack}
-::: {.card .kpi}
-[1.16 Mt]{.num}
-[M1_split, primary: BF1 split lowers its load]{.label}
+::: {}
+[Split date]{.h3}
+
+The satellite-driven part: 13 Aug – 7 Sep moves the total by about 0.1 Mt.
 :::
 
-::: {.card .kpi}
-[1.63 Mt]{.num .ink}
-[M1, diagnostic: optical probability read as operation]{.label}
-:::
+::: {}
+[Annual-constrained]{.h3}
 
-::: {.card .kpi}
-[1.51 Mt]{.num .muted}
-[M0, baseline: 4.0 Mt/yr × 75 %, no satellite]{.label}
-:::
+One common load (73–88 %) fitted so 2023 matches the reported 2.4 Mt. An **optional customer band**, not a validation.
 :::
 ::::
 
 ::: {.notes}
-Model comparison, month by month. M1 multiplies capacity by the optical state probability. Because that probability stays near one, a calibration failure we saw on the time series, M1 barely moves after September and gives 1.63 Mt, 41 percent more than the split scenario. Neither number is validated, but M1 contradicts the documented idling and fits the annual report worse. M0, without satellite data, is flat by construction.
+How sure is 1.16 Mt? Three ranges, from widest to narrowest. The extremes combine every assumption at once and are not a plausible range. The split date, the only part driven by the imagery, moves the total by about a tenth of a megatonne. The third band answers the obvious question, is the 75 percent load tuned to the annual report? Here I do use the report, on purpose: one common load for both furnaces, chosen so that the whole of 2023 matches 2.4 million tonnes, allowing for rounding, a slow BF2 ramp-up in April and the split range. That gives 1.08 to 1.26 Mt for July to December, with loads between 73 and 88 percent, and the reference case falls exactly on 1.16. So the central case is consistent with the report. This band is useful for a customer, but it is a constraint, not a validation, and it relies on BF1 running all of January to August at the same load.
 :::
 
-## A sanity check against the annual report, not a validation
-
-[04 · Results · Plausibility]{.eyebrow} [Assumed]{.tag .assumed}
-
-:::: {.grid3}
-::: {.card .kpi}
-[2.4 Mt]{.num .ink}
-[reported crude steel, full year 2023, Méditerranée unit]{.label}
-:::
-
-::: {.card .kpi}
-[1.16 Mt]{.num}
-[our central scenario, July–December]{.label}
-:::
-
-::: {.card .kpi}
-[≈ 1.24 Mt]{.num .ink}
-[implied for January–June, if the boundaries matched]{.label}
-:::
-::::
-
-<img src="figures/fig_plausibility.svg" alt="Horizontal bar of 2.4 Mt reported for 2023, split into an implied 1.24 Mt for January to June and our central 1.16 Mt for July to December, with a whisker showing how the split moves under the low and high scenarios." style="width:100%;height:290px;object-fit:contain;object-position:left top;margin-top:16px">
-
-::: {.small}
-Same central loads, BF1 alone Jan–Mar, both Apr–Jun: 1.10–1.24 Mt depending on BF2 ramp-up. The rounded 2.4 Mt implies 1.19–1.29 Mt: **partly consistent**, if BF2 reached full load soon after restart. M1 leaves only 0.77 Mt. Never used to fit.
-:::
-
-::: {.notes}
-A simple arithmetic check. If the central July–December scenario were right, January–June would have produced about 1.24 Mt. Applying the same assumed loads to the first half, with BF1 alone until March and both furnaces from April, gives 1.10 to 1.24 Mt, depending on how fast BF2 ramped up after its April restart. The rounded 2.4 Mt implies 1.19 to 1.29 Mt for the first half, so only the upper part matches: partly consistent, if BF2 reached full load quickly. M1 would leave only 0.77 Mt for the first half, which is harder to explain. This is context, not validation: rounded value, assumed loads, and the scenario extremes conflict with it.
-:::
 
 ## Quality assurance: what is checked, and what is not
 
@@ -919,19 +662,9 @@ Same code on the public Sentinel-2 archive (same site): same best split with the
 ::: {.notes}
 The brief asks for quality-assurance elements to convince and to demonstrate performance. These six checks support the timing of the BF1 change and the integrity of the code. Card three is the honest weak point: the vegetated controls never show hot pixels, but the change test flags them as well, because of seasonal effects, so we do not know the false-alarm rate of the detector. None of the checks validates tonnes, because no monthly labels exist. The next step is a backtest on two documented BF2 events from 2022 and 2023 in the public archive. It cannot be blind, since the dates are known, so the settings must be fixed in advance, each event analysed in its own window, and the controls scanned the same way to estimate false alarms.
 :::
-## {.dark background-color="#14213D"}
 
-::: {.divider-n}
-05
-:::
+## BACKTEST_SLIDE_PLACEHOLDER
 
-::: {.divider-t}
-Discussion
-:::
-
-::: {.divider-q}
-What can a heat signal really tell us about a steel plant?
-:::
 
 ## {.heat-bg background-color="#C2410C"}
 
@@ -996,34 +729,6 @@ The second question: monitoring frequency. Sentinel-2A and 2B together acquired 
 :::
 
 
-## What we can claim, and what we cannot
-
-[05 · Discussion]{.eyebrow}
-
-:::: {.grid2}
-::: {.card .cool}
-[We can claim]{.h3}
-
-- Each furnace can be sampled separately: median gap 3 days, up to 10
-- Rerun: BF1 hot-pixel dates 11/22 → 2/29; BF2 steady (14/22 → 16/28)
-- Best split 5 Sep in both runs with the default mask; other masks and features: early Aug to mid-Nov
-- The timing agrees with the documented September idling
-:::
-
-::: {.card .heat}
-[We cannot claim]{.h3}
-
-- Formal statistical significance: p is marginal, block-dependent, unadjusted
-- An accuracy for monthly tonnage: no labels exist to compute errors
-- That optical heat equals operation or throughput (M1 did not work here)
-- A blind validation: the analyst knew the history
-:::
-::::
-
-::: {.notes}
-Being precise about claims. The left column is supported by measurement and inference. The right column lists claims that the data cannot support.
-:::
-
 ## Q3 · Limitations, ranked, and what would alleviate them
 
 [05 · Discussion · Q3 · Limitations]{.eyebrow}
@@ -1040,6 +745,7 @@ Being precise about claims. The left column is supported by measurement and infe
 ::: {.notes}
 The third question, with limitations ranked by their effect on tonnes. The first two are ground truth and the heat-to-throughput gap; both are solved by labelled data, for example national monthly crude-steel output, where Fos is one of only two French blast-furnace sites, or ore and coal arrivals. Third, the detector itself is not calibrated: it also flags the controls. Fourth, one daytime snapshot catches intermittent tapping only by chance. Note that Landsat and thermal sensors are also blocked by clouds; for night-time heat, VIIRS Nightfire is the relevant source, and radar is useful for stockpiles, not for heat.
 :::
+
 ## Q4 · Likely for blast-furnace sites, after two code changes and a test
 
 [05 · Discussion · Q4 · Other sites]{.eyebrow}
@@ -1077,19 +783,6 @@ Plan: parameterise projection and furnaces → list BF–BOF plants from GEM →
 
 ::: {.notes}
 The fourth question: can the method be generalised? Probably, for blast-furnace sites, but it has not been tested on a second site: the public-archive rerun was the same site. Two code changes come first: the projection is fixed to UTM zone 31 and the production model expects two furnaces named BF1 and BF2. Each new site then needs footprints and dated capacities, from OpenStreetMap and Global Energy Monitor, the two resources suggested in the brief. Electric-arc and direct-reduction plants have different heat signatures and need other data. The credible next step is two or three sites with published output.
-:::
-## {.dark background-color="#14213D"}
-
-::: {.divider-n}
-06
-:::
-
-::: {.divider-t}
-Conclusion
-:::
-
-::: {.divider-q}
-What did we learn?
 :::
 
 ## Answers to the four questions
@@ -1141,19 +834,6 @@ Reproducible: 40 synthetic unit tests; a clean rerun reproduces 11 output tables
 ::: {.notes}
 To conclude, the four answers. One: about 1.16 million tonnes, plus or minus a tenth from the split date alone; the imagery dates the BF1 change, the tonnes rest on assumed loads. Two: a usable view every three days, enough for weekly and monthly products. Three: the main limits are ground truth, the heat-to-production step and an uncalibrated detector; labels and backtests address them. Four: likely transferable to blast-furnace sites, but not yet tested.
 :::
-## {.dark background-color="#14213D"}
-
-::: {.divider-n}
-07
-:::
-
-::: {.divider-t}
-Future work
-:::
-
-::: {.divider-q}
-What was tried, and what would turn scenarios into measurements?
-:::
 
 ## Approaches tried, and promising ones not yet explored
 
@@ -1185,6 +865,7 @@ What was tried, and what would turn scenarios into measurements?
 ::: {.notes}
 On the left, what the project actually implemented and compared, including the steelshop and sinter zones: the sinter plant never shows hot pixels, and the steelshop shows heat more often after September, which cannot be read as output. On the right, what I would do next, starting with a backtest on documented 2022 and 2023 events. Night-time heat from VIIRS or ECOSTRESS and shipping data for raw materials are the most promising independent sources. Sentinel-5P nitrogen dioxide is too coarse to isolate the plant among the Fos refineries and the port, so I would not rely on it.
 :::
+
 ## {.dark background-color="#14213D"}
 
 <div class="glow glow-sm"></div>
@@ -1224,4 +905,276 @@ Dated source records: `metadata/sources.csv` and `docs/`.
 
 ::: {.notes}
 Thank you. The full source dossier and the reproduction command are on this slide.
+:::
+
+## {.dark background-color="#14213D"}
+
+::: {.divider-t}
+Appendix
+:::
+
+::: {.divider-q}
+Details for questions: methods, data, model comparison, reprocessing.
+:::
+
+
+## Two simple tools turn noisy scenes into regimes
+
+[Appendix · Method · Temporal inference]{.eyebrow}
+
+:::: {.grid2}
+::: {.card .violet}
+[Change detection]{.tag .inferred}
+
+[Is there one change in activity?]{.h3}
+
+- Two-sided rank-mean split, at least 8 views per side
+- BIC against a no-change model
+- Block permutation test: 499 draws, blocks of 4 views
+- Same test on control areas, to expose seasonal artefacts
+:::
+
+::: {.card .violet}
+[Optical state model]{.tag .inferred}
+
+[How likely is a hot state each day?]{.h3}
+
+- Two states on capped scores z ∈ [−3, 6]
+- Fixed emissions N(0, 1) and N(3, 1), equal priors
+- Assumed 14-day dwell time, tested at 3 and 30 days
+- Forward–backward smoothing
+:::
+::::
+
+::: {.lead}
+With only 50–57 usable views per furnace, we deliberately choose **simple, fixed models** over elaborate fitted ones. The price: the fixed state model is not calibrated to an idle industrial site (see results).
+:::
+
+::: {.notes}
+Two complementary views of time. The change detector asks whether there is one shift. The HMM gives a daily probability of a hot optical state. Both describe optical evidence, not calibrated furnace operation.
+:::
+
+## Sentinel-2 measures; documents give context
+
+[Appendix · Data · Sources]{.eyebrow}
+
+| Source | Content | Role |
+|---|---|---|
+| Sentinel-2 L2A [8] | 73 acquisitions, 1 Jul – 31 Dec 2023; 12 bands + cloud mask; SWIR at 20 m | Activity features [Measured]{.tag .measured} |
+| OpenStreetMap [2] | Dated furnace and plant buildings (2018 and 2022), ODbL | Extraction masks |
+| Company dossier, 2025 [5] | 4 Mt/yr steel with two blast furnaces | Site ceiling, applied to 2023 [Assumed]{.tag .assumed} |
+| Annual report, 2023 [1] | 2.4 Mt crude steel, Méditerranée reporting unit | Plausibility context only |
+| Company and press records [1, 3] | BF1 idled in September 2023 | Post-fit corroboration only |
+| Engineering priors | Capacities, loads, yield, scrap (A01–A10) | Scenario inputs [Assumed]{.tag .assumed} |
+
+::: {.small}
+No monthly production record was supplied or found. Annual totals are never used to fit, scale or truncate monthly results.
+:::
+
+::: {.notes}
+The data. Only Sentinel-2 is a measurement. Each document has one narrow, declared role.
+:::
+
+## 73 dates in six months; clouds decide which count
+
+[Appendix · Data · Imagery]{.eyebrow}
+
+<img src="figures/fig_acquisitions.svg" alt="Calendar of the 73 Sentinel-2 acquisitions from July to December 2023, coloured by scene cloud cover: mostly clear in July to September, many cloudy scenes in October and November." style="width:100%">
+
+::: {.legend-row}
+[ ]{.swatch .s1} scene cloud < 10 % [ ]{.swatch .s2} 10–50 % [ ]{.swatch .s3} > 50 %
+:::
+
+:::: {.grid4}
+::: {.kpi}
+[73]{.num .ink}
+[acquisitions by Sentinel-2A and 2B, tile 31TFJ]{.label}
+:::
+
+::: {.kpi}
+[12 + 1]{.num .ink}
+[spectral bands plus a cloud mask per date]{.label}
+:::
+
+::: {.kpi}
+[20 m]{.num .ink}
+[native resolution of B11 and B12]{.label}
+:::
+
+::: {.kpi}
+[10:39–10:49]{.num .ink}
+[UTC overpass: daytime only]{.label}
+:::
+::::
+
+::: {.notes}
+The imagery. Seventy-three acquisitions over six months, two satellites, one view every two to three days. Scene-level cloud cover is low in summer and much higher in October and November. Scene cloud is only a first filter: the pipeline then checks the pixels over each furnace.
+:::
+
+## After pixel checks, 57 of 73 dates are usable
+
+[Appendix · Data · Coverage · feeds Q2]{.eyebrow} [Measured]{.tag .measured}
+
+:::: {.split-r .center-v}
+::: {}
+::: {.kpi .kpi-xl}
+[78 %]{.num .cool}
+[of acquisitions usable for both blast furnaces: 57 of 73 dates]{.label}
+:::
+
+:::: {.grid3}
+::: {.kpi}
+[3.0 d]{.num .ink}
+[median gap]{.label}
+:::
+
+::: {.kpi}
+[5.0 d]{.num .ink}
+[90th percentile]{.label}
+:::
+
+::: {.kpi}
+[10 d]{.num .ink}
+[longest gap]{.label}
+:::
+::::
+:::
+
+::: {}
+<img src="figures/fig_coverage.svg" alt="Column chart of dates usable for both blast furnaces per month: July 13, August 10, September 10, October 9, November 7, December 8." style="width:100%">
+
+::: {.small}
+Project run. Missing views stay unknown, never interpolated. Public-data rerun: 50 dates, p90 gap 7 d.
+:::
+:::
+::::
+
+::: {.notes}
+After pixel-level quality control, 57 dates remain usable for both furnaces in the project run, about 78 percent, with a median gap of three days but gaps up to ten days. November has only seven usable dates. In the public-data rerun, a stricter cloud mask leaves 50 dates.
+:::
+
+## Reprocessing check: same best split with the default mask
+
+[Appendix · Results · Reprocessing check]{.eyebrow} [Measured]{.tag .measured} [Inferred]{.tag .inferred}
+
+| | Project run (supplied images) | Rerun (public L2A archive) |
+|---|---|---|
+| Usable dates, both BFs | 57 of 73 | 50 of 73 |
+| BF1 split date | 5 Sep (4–6 Sep views) | 5 Sep (4–6 Sep views) |
+| BF1 median before → after | 0.055 → 0.013 | 0.096 → 0.014 |
+| ΔBIC · p (4-view blocks) · p (8-view) | 9.2 · 0.056 · 0.122 | 10.4 · 0.038 · 0.274 |
+| Split range, adjusted feature | 27 Aug – 7 Sep (mask variants) | 5 Sep only with 40 m buffer; 20 m → 16 Aug, 60 m → 13 Aug |
+| BF2 | no change preferred | no change preferred |
+| Central Jul–Dec crude steel | 1.16 Mt | 1.16 Mt (follows from the date) |
+
+::: {.small}
+Same 73 acquisitions, code and analyst; different grid and cloud mask (L2A classes 3, 8, 9, 10): a reprocessing check, not a validation. The tonnage matches because it depends only on the split date. The rerun stopped at its final bookkeeping step; all result tables were written.
+:::
+
+::: {.notes}
+A reprocessing check. The original images are not in the repository, so I rebuilt the inputs from the public Sentinel-2 archive and reran the same pipeline. With the default 40 meter buffer, the best split lands on the same date. But in the rerun, a 20 or 60 meter buffer moves it to mid-August, the tonnage is identical by construction, and the p-value moves a lot with block size. Same date with the default mask, not independent proof.
+:::
+
+## Monthly view: BF1 falls about 2.5- to 5-fold, BF2 does not
+
+[Appendix · Results · Activity]{.eyebrow} [Measured]{.tag .measured}
+
+<img src="figures/fig_activity.svg" alt="Monthly median SWIR activity proxy. BF1: 0.054 in July and 0.041 in August, then 0.011 to 0.017 from September to December. BF2: between 0.061 and 0.429, with no sustained drop." style="width:100%;height:500px;object-fit:contain;object-position:left top">
+
+::: {.small}
+Project run: monthly **median** over 7–13 usable dates per month. Dashed line: imagery-only split. Source: `outputs/monthly_production_estimates.csv`.
+:::
+
+::: {.notes}
+Aggregated by month, from the project’s own run, as medians. At BF1, the proxy falls by a factor of about three to four after early September, between 2.4 and 4.9 depending on the months compared, and stays low until December. BF2 is noisy, with a dip in September, but no sustained drop. Heat says nothing about whether BF2 produced at full rate.
+:::
+
+## Optical state read as operation: 41 % more
+
+[Appendix · Results · Model comparison]{.eyebrow} [Assumed]{.tag .assumed}
+
+:::: {.split .center-v}
+::: {}
+<img src="figures/fig_models_monthly.svg" alt="Monthly central crude steel by model, M1_split in orange, M1 in dark grey, M0 in light grey: M1_split falls from 282 to about 145 thousand tonnes after the September split; M1, which treats optical heat as operation, stays between 265 and 282; M0 without satellite data stays near 250." style="width:100%">
+:::
+
+::: {.grid1 .kpi-stack}
+::: {.card .kpi}
+[1.16 Mt]{.num}
+[M1_split, primary: BF1 split lowers its load]{.label}
+:::
+
+::: {.card .kpi}
+[1.63 Mt]{.num .ink}
+[M1, diagnostic: optical probability read as operation]{.label}
+:::
+
+::: {.card .kpi}
+[1.51 Mt]{.num .muted}
+[M0, baseline: 4.0 Mt/yr × 75 %, no satellite]{.label}
+:::
+:::
+::::
+
+::: {.notes}
+Model comparison, month by month. M1 multiplies capacity by the optical state probability. Because that probability stays near one, a calibration failure we saw on the time series, M1 barely moves after September and gives 1.63 Mt, 41 percent more than the split scenario. Neither number is validated, but M1 contradicts the documented idling and fits the annual report worse. M0, without satellite data, is flat by construction.
+:::
+
+## A sanity check against the annual report, not a validation
+
+[Appendix · Results · Plausibility]{.eyebrow} [Assumed]{.tag .assumed}
+
+:::: {.grid3}
+::: {.card .kpi}
+[2.4 Mt]{.num .ink}
+[reported crude steel, full year 2023, Méditerranée unit]{.label}
+:::
+
+::: {.card .kpi}
+[1.16 Mt]{.num}
+[our central scenario, July–December]{.label}
+:::
+
+::: {.card .kpi}
+[≈ 1.24 Mt]{.num .ink}
+[implied for January–June, if the boundaries matched]{.label}
+:::
+::::
+
+<img src="figures/fig_plausibility.svg" alt="Horizontal bar of 2.4 Mt reported for 2023, split into an implied 1.24 Mt for January to June and our central 1.16 Mt for July to December, with a whisker showing how the split moves under the low and high scenarios." style="width:100%;height:290px;object-fit:contain;object-position:left top;margin-top:16px">
+
+::: {.small}
+Same central loads, BF1 alone Jan–Mar, both Apr–Jun: 1.10–1.24 Mt depending on BF2 ramp-up. The rounded 2.4 Mt implies 1.19–1.29 Mt: **partly consistent**, if BF2 reached full load soon after restart. M1 leaves only 0.77 Mt. Never used to fit.
+:::
+
+::: {.notes}
+A simple arithmetic check. If the central July–December scenario were right, January–June would have produced about 1.24 Mt. Applying the same assumed loads to the first half, with BF1 alone until March and both furnaces from April, gives 1.10 to 1.24 Mt, depending on how fast BF2 ramped up after its April restart. The rounded 2.4 Mt implies 1.19 to 1.29 Mt for the first half, so only the upper part matches: partly consistent, if BF2 reached full load quickly. M1 would leave only 0.77 Mt for the first half, which is harder to explain. This is context, not validation: rounded value, assumed loads, and the scenario extremes conflict with it.
+:::
+
+## What we can claim, and what we cannot
+
+[Appendix · Discussion]{.eyebrow}
+
+:::: {.grid2}
+::: {.card .cool}
+[We can claim]{.h3}
+
+- Each furnace can be sampled separately: median gap 3 days, up to 10
+- Rerun: BF1 hot-pixel dates 11/22 → 2/29; BF2 steady (14/22 → 16/28)
+- Best split 5 Sep in both runs with the default mask; other masks and features: early Aug to mid-Nov
+- The timing agrees with the documented September idling
+:::
+
+::: {.card .heat}
+[We cannot claim]{.h3}
+
+- Formal statistical significance: p is marginal, block-dependent, unadjusted
+- An accuracy for monthly tonnage: no labels exist to compute errors
+- That optical heat equals operation or throughput (M1 did not work here)
+- A blind validation: the analyst knew the history
+:::
+::::
+
+::: {.notes}
+Being precise about claims. The left column is supported by measurement and inference. The right column lists claims that the data cannot support.
 :::

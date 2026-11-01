@@ -108,11 +108,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--start", default="2023-07", help="first month, YYYY-MM")
+    parser.add_argument("--workers", type=int, default=8, help="parallel downloads")
     parser.add_argument("--end", default="2023-12", help="last month, YYYY-MM (inclusive)")
     args = parser.parse_args()
     items = list_items(args.start, args.end)
     print(f"{len(items)} unique acquisition dates")
-    with cf.ThreadPoolExecutor(8) as pool:
+    with cf.ThreadPoolExecutor(args.workers) as pool:
         for result in pool.map(lambda i: fetch(i, args.out), items):
             print(result)
 

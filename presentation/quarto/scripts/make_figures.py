@@ -461,3 +461,29 @@ ax.tick_params(length=0)
 ax.spines["bottom"].set_color(NEUTRAL)
 ax.set_xlabel("Crude steel, 2023 (Mt)")
 save(fig, "fig_plausibility.svg")
+
+
+# 13. How sure is 1.16 Mt? Ranges from widest to narrowest ------------------------------
+ac = json.loads((DATA / "annual_constrained.json").read_text(encoding="utf-8"))
+bands = [
+    ("Scenario extremes (all assumptions)", 0.559, 2.319, NEUTRAL),
+    ("Split date only (13 Aug – 7 Sep)", 1.058, 1.167, "#5B3A85"),
+    ("Annual-constrained (2.4 Mt report)", ac["h2_min"], ac["h2_max"], HEAT),
+]
+fig, ax = plt.subplots(figsize=(13, 3.9))
+ax.set_xlim(0, 2.5)
+ax.set_ylim(-0.6, len(bands) + 0.1)
+ax.grid(axis="x", color=GRID, linewidth=1)
+ax.set_axisbelow(True)
+ax.tick_params(length=0)
+for spine in ["left", "bottom"]:
+    ax.spines[spine].set_visible(False)
+for i, (label, lo, hi, color) in enumerate(bands):
+    y = len(bands) - 1 - i
+    ax.plot([lo, hi], [y, y], color=color, linewidth=14, solid_capstyle="butt", alpha=0.85)
+    ax.text(hi + 0.03, y, f"{lo:.2f}–{hi:.2f} Mt", va="center", fontsize=17, color=INK, fontweight="bold")
+ax.axvline(1.158, color=INK, linewidth=2)
+ax.text(1.18, len(bands) - 0.25, "central 1.16 Mt", ha="left", fontsize=16, color=INK)
+ax.set_yticks(range(len(bands)), [b[0] for b in reversed(bands)], fontsize=17, color=INK)
+ax.set_xlabel("Crude steel, July–December 2023 (Mt)")
+save(fig, "fig_bands.svg")

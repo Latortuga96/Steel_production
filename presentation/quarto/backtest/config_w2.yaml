@@ -1,0 +1,55 @@
+# Paths are relative to this config file; CLI --data/--output override them.
+data_dir: data
+output_dir: outputs
+facilities: ../../../metadata/facilities.geojson
+assumptions: ../../../metadata/assumptions.yaml
+references: ../../../metadata/references.csv
+start: '2023-02-15'
+end_exclusive: '2023-07-01'
+preprocess:
+  reflectance_scale: auto
+  reflectance_offset: 0.0
+  cloud_value: 1
+  clear_value: 0
+  cloud_buffer_pixels: 1
+  footprint_edge_pixels: 1
+  bright_cloud_threshold: 0.30
+  max_valid_reflectance: 5.0
+  upper_plateau_flag: 1.49
+  exclude_upper_plateau: false
+features:
+  buffer_m: 40
+  background_inner_m: 80
+  background_outer_m: 180
+  min_clear_fraction: 0.80
+  min_background_pixels: 20
+  min_background_clear_fraction: 0.50
+  top_k: 3
+  b12_threshold: 0.30
+  swir_difference_threshold: 0.10
+temporal:
+  primary_feature: topk_background_excess
+  min_segment_observations: 8
+  permutation_count: 499
+  permutation_block_size: 4
+  random_seed: 42
+  support_loglik_loss: 1.92
+states:
+  dwell_days: 14
+  dwell_sensitivity_days: [3, 14, 30]
+production_models:
+  site_capacity_tpy: 4000000
+  capacity_source_id: R03
+  m0_utilization_low: 0.50
+  m0_utilization_central: 0.75
+  m0_utilization_high: 0.95
+  unobserved_state_probability: 0.5
+  state_probability_stress: 0.25
+  max_support_distance_days: 5
+sensitivity:
+  buffers_m: [20, 40, 60]
+  cloud_buffers: [0, 1, 2]
+  min_clear_fractions: [0.6, 0.8, 0.95]
+  features: [topk_background_excess, b12_q95, hot_fraction]
+  feature_thresholds: [0.25, 0.30, 0.40]
+  extra_plateau_check: true
