@@ -137,3 +137,9 @@ Items marked ✔ were re-verified against the code or data.
 ### Likely panel questions (EV)
 
 What does the satellite add over the capacity baseline? Isn't the 75 % load implicitly tuned to 2.4 Mt? Why believe the detection when controls score higher? Why keep the HMM? How would you scale to 50 sites and what accuracy would you promise?
+
+### Third pass: resolution (applied)
+
+All 14 corrections above were applied: controls card reports the flagged controls and the uncontrolled false-alarm rate; Q1 states "date checked, tonnes not"; Q1 adds the annualised rate (≈ 2.3 Mt/yr, 57 %) and hot metal (≈ 1.05 Mt); Q4 is "likely, untested" and names the two code changes (UTM 31N, BF1/BF2); detection delay is "~3.5 weeks median, up to ~7"; the backtest is "pre-registered", not blind; the Jan–Jun check is "partly consistent"; sensor remedies corrected (VIIRS Nightfire, ECOSTRESS; Sentinel-1 for stockpiles; Sentinel-5P dropped); split-date uncertainty ± 0.1 Mt shown; sensitivity ranges for both runs; the snapshot limitation and national/port data added; EAF/DRI wording and revisit range corrected; reproducibility scope stated; neutral colour for the four answer cards.
+Steelshop and sinter signals were examined (sinter never hot; steelshop 4/21 → 11/26 hot-pixel dates) and are mentioned on the "Approaches tried" slide only, since they cannot be read as output.
+Not applied (awaiting decision): trimming to ~25 slides, running the 2022–23 backtest, an annual-constrained customer band.
