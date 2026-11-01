@@ -731,3 +731,20 @@ body {
 
 .reveal .slides h2 { text-wrap: balance; }
 .reveal .split-r { grid-template-columns: 1.25fr 1fr; }
+
+/* ---------- four-questions layout ---------- */
+.reveal .kicker-in {
+  display: block;
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--heat);
+  margin-bottom: 8px;
+}
+.reveal .answers .card { padding: 26px 32px; }
+.reveal .answers .card p { font-size: 24px; line-height: 1.42; margin: 0; }
+.reveal .grid4 .step-n { font-size: 40px; }
+.reveal .grid4 .card p { font-size: 24px; }
+.reveal .slides table td, .reveal .slides table th { font-size: 22px; }
