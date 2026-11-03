@@ -71,3 +71,7 @@ Writing checks passed: preserved meaning and numbers; no promotional claims, fil
 ## Slide 4 spectral legend
 
 Verified make_maps.py / chips(): RGB maps to B12, B11, B8A on the 20 m B12 grid, with fixed channel display scales 0.55/0.45/0.40 and clipping to [0,1]. Added a visible legend and speaker clarification; original chips_bf.jpg is unchanged. The composite is not a difference map. The modeled indicator is the mean of the three highest target B12−B11 values minus the background-ring median difference; it is an exploratory spectral contrast without temperature or utilization calibration.
+
+## Closing narrative, slides 11–16
+
+Reworded six titles to foreground the tested sensitivity, annual context, observed cadence, validation priorities, second-plant experiment and delivered contributions. The conclusion now leads with the extracted indicator and auditable conditional scenario. Retained the uncertainty qualifications, monthly-ground-truth requirement and event/non-event validation need. Updated speaker transitions and oral rehearsal. Figures, source data, assumptions and calculations are unchanged. Wording avoids claims of quantified predictive uncertainty, proven scaling or validated event detection.

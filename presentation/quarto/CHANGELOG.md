@@ -47,3 +47,7 @@ Increased the monthly-aggregation label contrast and size, kept 1.16 Mt on one l
 ## Why SWIR inset on slide 3
 
 Added a short observational motivation beneath the true-colour/SWIR comparison. The inset pairs the possible visibility of very hot materials with reflected-sunlight and surface-property effects. Speaker notes distinguish this from direct temperature, operation or throughput measurement. Reduced only the display height of the unchanged site image to preserve spacing.
+
+## Closing narrative, slides 11–16
+
+Reworded six titles to foreground the tested sensitivity, annual context, observed cadence, validation priorities, second-plant experiment and delivered contributions. The conclusion now leads with the extracted indicator and auditable conditional scenario. Retained the uncertainty qualifications, monthly-ground-truth requirement and event/non-event validation need. Updated speaker transitions and oral rehearsal. Figures, source data, assumptions and calculations are unchanged. Wording avoids claims of quantified predictive uncertainty, proven scaling or validated event detection.

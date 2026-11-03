@@ -84,43 +84,45 @@ Production trajectory · 60 seconds. Read the total above each bar, then explain
 
 The exact H2 result is 1,157,631.587 tonnes, rounded to 1.16 Mt. Orange and blue are steel-equivalent contributions by hot-metal source; the common scrap/yield is attributed pro rata. Where a daily site cap binds, both contributions are reduced by the same factor, preserving the total. No cap binds for central inputs. These components are not separately metered steel streams. Transition: test the assumptions driving this number.
 
-## 11. Assumed BF2 load dominates this sensitivity comparison {.final-main}
+## 11. BF2 load drives the largest tested production sensitivity {.final-main}
 
 Sensitivity · 65 seconds. Each horizontal span recomputes H2 production at documented low and high values of one parameter. The vertical line is the 1.16 Mt central result. BF2 load matters most in this particular one-at-a-time comparison because BF2 contributes throughout the period. Scrap share and capacity also matter. The site nominal ceiling has no effect within its own tested bounds while other inputs remain central; lower availability does bind.
 
-Purple varies the candidate date only, between 12 August and 14 September from the project's exploratory rank-split profile. These are not validated date bounds or a confidence interval. The original all-feature 1.06–1.45 Mt range, combined extremes 0.56–2.32 Mt and annual-fit 1.07–1.37 Mt answer different questions and remain in the appendix. The no-BF1-reduction stress changes the operating scenario itself. Its effect can exceed any single industrial row. Transition: compare the scenario with the annual report.
+Purple varies the candidate date only, between 12 August and 14 September from the project's exploratory rank-split profile. These are not validated date bounds or a confidence interval. The original all-feature 1.06–1.45 Mt range, combined extremes 0.56–2.32 Mt and annual-fit 1.07–1.37 Mt answer different questions and remain in the appendix. The no-BF1-reduction stress changes the operating scenario itself. Its effect can exceed any single industrial row. Transition: place the conditional scenario in its annual reporting context.
 
-## 12. The annual total leaves monthly accuracy unknown {.final-main}
+## 12. Annual reporting puts the scenario in context {.final-main}
 
 Plausibility · 55 seconds. Identify 2.4 Mt as the published reporting-unit total. It gives no monthly ground truth. Subtraction gives 1.242 Mt for H1 only if boundaries match. The primary model was not scaled to force annual agreement. The conditional annual-fit experiment is a separate exercise with a separate range.
 
-Even an exact annual match would allow many incompatible monthly trajectories. Source [1] is the 2023 corporate annual report, pages 97 and 99. The 2025 industrial dossier [5] supplies a later 4 Mt/year reference; it cannot prove the precise 2023 BOF capacity. No 2024 estimates or unverified benchmarks are introduced. Transition: discuss how often we could update an activity indicator.
+Even an exact annual match would allow many incompatible monthly trajectories. Source [1] is the 2023 corporate annual report, pages 97 and 99. The 2025 industrial dossier [5] supplies a later 4 Mt/year reference; it cannot prove the precise 2023 BOF capacity. No 2024 estimates or unverified benchmarks are introduced. Transition: use the acquisition record to assess the available monitoring cadence.
 
-## 13. Weekly activity review is plausible; alert latency is unproven {.final-main}
+## 13. 57 usable observations show the available monitoring cadence {.final-main}
 
 Monitoring · 65 seconds. Read acquired versus both-pass rows to distinguish orbit visits from usable observations. The monthly counts are 13, 10, 10, 9, 7 and 8. The 14 cloud-related rejected dates have cloud/bright-cloud contamination in target QA; two other dates fail other QA or coverage. Scene-wide cloud cover alone is not the acceptance rule.
 
 Project-run usable gaps have median 3.007 days, 90th percentile 5.000 days and maximum 10.001 days. The public rerun has 50 joint dates; the longer reported backtest experienced a 22-day gap. The retrospective one-change method needs at least eight points each side, with an observed median future collection time of 24.4 days for eight views. This is not an operational latency distribution: there is no validated sequential alerting algorithm here.
 
-Propose weekly activity review with stale-data flags and monthly scenario updates, while separately developing and evaluating false-alarm and detection-delay behaviour. Transition: identify the work needed to make this reliable.
+Propose weekly activity review with stale-data flags and monthly scenario updates, while separately developing and evaluating false-alarm and detection-delay behaviour. Transition: turn the quantity, observability and detection gaps into three testable priorities.
 
-## 14. What prevents us from validating production? {.final-main}
+## 14. Three priorities for validating production estimates {.final-main}
 
-Limitations · 60 seconds. Prioritize missing ground truth, the physical gap between SWIR and tonnage, and uncalibrated detection specificity. Each one needs a different experiment: industrial labels for quantity error, process calibration for observability, and event/non-event tests for detection.
+Validation priorities · 60 seconds. Prioritize missing ground truth, the physical gap between SWIR and tonnage, and uncalibrated detection specificity. Each one needs a different experiment: industrial labels for quantity error, process calibration for observability, and event/non-event tests for detection.
 
-Clouds remove observations, seasonal sun angles change reflected radiance, and 20 m pixels mix assets. Slag or other hot-material handling can also produce a signal without ongoing furnace production. Night-time thermal, higher-resolution imagery, SAR and plume observations each need validation against the process being monitored. Full constraints and prior approaches remain in Appendices F and G. Transition: describe a calibrated transfer path rather than claiming generic deployment.
+Clouds remove observations, seasonal sun angles change reflected radiance, and 20 m pixels mix assets. Slag or other hot-material handling can also produce a signal without ongoing furnace production. Night-time thermal, higher-resolution imagery, SAR and plume observations each need validation against the process being monitored. Full constraints and prior approaches remain in Appendices F and G. Transition: apply those tests at another BF–BOF plant.
 
-## 15. Transfer to BF–BOF plants requires local calibration {.final-main}
+## 15. How to test the method at another BF–BOF plant {.final-main}
 
 Transferability · 60 seconds. Distinguish reusable software from transferable scientific validity. Raster alignment, quality masks and daily accounting are reusable. Furnace layouts, coordinate systems, heat sources, nominal rating definitions and utilization mappings need local configuration and evidence. Existing site-specific projection and furnace identifiers must be generalized before a broad deployment.
 
-Evaluation should hold out entire sites, not only randomly split nearby dates that share weather and industrial conditions. EAF steelmaking is episodic and electricity-driven; DRI uses different process observables. Each route needs its own SWIR interpretation and mass balance. Start with production records and non-event periods. Calibrate across sites before testing live monitoring. Transition: summarize the scientific result at the correct evidence level.
+Evaluation should hold out entire sites, not only randomly split nearby dates that share weather and industrial conditions. EAF steelmaking is episodic and electricity-driven; DRI uses different process observables. Each route needs its own SWIR interpretation and mass balance. Start with production records and non-event periods. Calibrate across sites before testing live monitoring. Transition: bring together the satellite evidence, auditable model and next validation test.
 
-## 16. Production accuracy still needs site records {.final-main}
+## 16. Satellite activity evidence and an auditable production scenario {.final-main}
 
-Conclusions · 45 seconds. Return to the customer's question. We find useful activity evidence but have not demonstrated absolute production accuracy. The date is a leading retrospective candidate, not a precisely established shutdown day. The 1.16 Mt scenario can be traced to its inputs, and the sensitivity analysis shows how those inputs affect it.
+Conclusions · 45 seconds. Start with the contributions. We extracted a quality-screened SWIR activity indicator, analyzed a candidate BF1 change and built a daily industrial calculation whose inputs and monthly totals can be audited. The 1.16 Mt result is conditional on those inputs; the sensitivity analysis identifies where further industrial information would most affect this scenario.
 
-The closing sentence needs the same caveat as the analysis: heat alone cannot establish a furnace's true state. Loads supply the tonnes; the imagery supplies the candidate date. Next priority is site-level records and independent event/non-event evaluation.
+The candidate change is consistent with the reported September event at month-level precision. It is not a validated shutdown day. Independent monthly site records are needed to measure production accuracy, and separate event/non-event tests are needed to evaluate alerts.
+
+The retained closing sentence has the same scope: imagery suggests the candidate timing; assumed loads determine the modeled rates. Timing also affects the total by selecting how long each assumed regime applies.
 
 ## 17.  {.final-main .dark .discussion-cover background-color="#14213D"}
 

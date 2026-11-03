@@ -96,13 +96,17 @@ Over these tested ranges, the assumed BF2 load affects tonnage more than the cho
 
 Why 75% for BF2? It is an analyst-chosen central load. The supplied data do not identify absolute utilization. The 55–90% range exposes sensitivity; it is not an observed range or a claim that those bounds contain the truth. Operator records would be needed to justify the central load for this period. None of these bars is a confidence interval.
 
-## 12 · Annual comparison · 12:50–13:50
+The next comparison places this conditional result in its annual reporting context.
+
+## 12 · Annual context · 12:50–13:50
 
 The published 2023 reporting-unit total is 2.4 million tonnes. Subtracting our second-half scenario leaves about 1.24 million for the first half, if the reporting boundaries match.
 
 That is a plausibility check with two restrictions. First, the reporting unit is not proven identical to our modeled boundary. Second, an annual total permits many different monthly trajectories. Even exact annual agreement would not tell us whether September or October was correct.
 
 The later reference capacity comes from a 2025 document. I have not treated it as a verified exact 2023 rating or fitted the primary scenario to the annual total.
+
+The acquisition record tells us how often an activity indicator could be refreshed.
 
 ## 13 · Monitoring frequency · 13:50–15:05
 
@@ -112,11 +116,13 @@ That supports a proposal to review an activity indicator weekly, with an indicat
 
 The retrospective change method needs at least eight views on each side of a candidate. Collecting eight future views took about 24.4 days at the observed median. This does not measure alert delay: we have not tested a sequential alerting system against real event dates and false alarms. The longer historical backtest also had gaps up to 22 days.
 
-## 14 · Validation gaps · 15:05–16:05
+## 14 · Validation priorities · 15:05–16:05
 
 Three tests are needed next. Monthly production records would let us measure tonnage errors. Process records would let us test how SWIR activity relates to load, scrap and yield. Event and non-event periods would let us measure false alarms and detection delay.
 
 Additional sensors may help, but each brings its own sampling and attribution limits. I would judge them by whether they improve those held-out tests, rather than by adding more inputs to the current scenario.
+
+Those three tests also define how I would evaluate the method at another plant.
 
 ## 15 · Transfer · 16:05–16:55
 
@@ -126,7 +132,9 @@ The extraction and daily accounting can be reused. Footprints, capacity definiti
 
 ## 16 · Closing · 16:55–17:40
 
-BF1 shows a substantial SWIR decline around early September. Using that candidate date with the stated industrial assumptions gives a second-half scenario of about 1.16 million tonnes. Industrial records and independent event testing are the next steps before claiming production accuracy or reliable alerts.
+This study produced a quality-screened satellite activity indicator, an analyzed candidate change near BF1, and an auditable daily production model. Under the stated industrial inputs, its July–December scenario totals about 1.16 million tonnes. The sensitivity analysis identifies BF2 load as the largest driver within the tested bounds.
+
+The imagery provides evidence of an activity change consistent with the reported September event. Monthly site records are needed to measure tonnage accuracy; event and non-event tests are needed to evaluate alerts.
 
 “Heat can roughly date a furnace change. The tonnes came from assumed loads; the imagery only set the date.”
 
