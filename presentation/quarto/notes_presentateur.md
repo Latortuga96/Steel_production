@@ -1,8 +1,8 @@
 # Notes du présentateur
 
-Parcours principal : slides 1–20, environ 16–18 minutes selon les échanges. Notes en français ; slides en anglais. Les annexes sont réservées aux questions.
+Parcours principal : slides 1–16, environ 15–18 minutes puis questions. Les 19 slides de détail et la séparation d’annexe sont réservées aux questions.
 
-Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. Le PDF standard ne contient pas les notes ; ce fichier en fournit une copie lisible.
+Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce fichier en fournit une copie lisible.
 
 ## Slide 1 — Ouverture · 20 s
 
@@ -62,29 +62,19 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Vigilance.** Ces valeurs ne sont pas apprises sur la réflectance. Le plafond effectif central est 4 Mt/an × 90 %, soit 3,6 Mt/an ; il ne contraint pas le central. La correction applique le plafond avant agrégation, sans compenser une saturation ancienne par une capacité disponible plus tard.
 
-**Transition.** Montrer ce qui est réellement visible dans les images.
+**Transition.** Montrer les séries de toutes les observations ; les vignettes détaillées restent en annexe.
 
-## Slide 7 — Images avant/après · 45 s
-
-**Images avant/après · 45 s**
-
-**À dire.** Montrer que BF1 présente des pixels chauds sur 11/22 dates avant le 5 septembre et 2/29 après, contre 14/22 puis 16/28 pour BF2 dans le retraitement public. Le contraste concerne une fréquence d’observations, pas une production.
-
-**Vigilance.** Le seuil temporel vient des mêmes données. L’événement du 14 octobre est conservé ; la scène est très nuageuse et présente une saturation possible. Ne pas sélectionner seulement les images favorables.
-
-**Transition.** Regarder toutes les dates et les témoins.
-
-## Slide 8 — Séries temporelles · 60 s
+## Slide 7 — Séries temporelles · 60 s
 
 **Séries temporelles · 60 s**
 
-**À dire.** BF1 baisse sur la plupart des vues, avec des événements isolés après la rupture. Les témoins changent eux aussi, à plus faible amplitude. Le HMM garde une probabilité élevée malgré la raréfaction des pixels chauds.
+**À dire.** BF1 baisse sur la plupart des vues, avec des événements isolés après la rupture. Les témoins changent eux aussi, à plus faible amplitude. Les diagnostics HMM et témoins restent disponibles dans la figure complète en annexe.
 
-**Vigilance.** Cette probabilité élevée révèle ici un problème de calibration du score et des émissions fixes ; elle ne démontre pas une chaleur résiduelle persistante. Toutes les courbes doivent être lues avec leur jeu de données.
+**Vigilance.** La figure simplifiée conserve toutes les observations exploitables BF1 et BF2 ; elle ne démontre ni température ni débit. Toutes les courbes doivent être lues avec leur jeu de données.
 
-**Transition.** Quantifier le changement sans exagérer sa certitude.
+**Transition.** Quantifier le changement sans exagérer sa certitude. Les témoins et le HMM restent disponibles en annexe ; la figure principale conserve toutes les vues exploitables des deux fours.
 
-## Slide 9 — Rupture · 60 s
+## Slide 8 — Rupture · 60 s
 
 **Rupture · 60 s**
 
@@ -94,7 +84,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Montrer comment une date devient un scénario de tonnes.
 
-## Slide 10 — Résultats mensuels · 60 s
+## Slide 9 — Résultats mensuels · 60 s
 
 **Résultats mensuels · 60 s**
 
@@ -102,9 +92,9 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Vigilance.** La plage 0,56–2,32 Mt est une enveloppe de scénarios, sans probabilité. Sa borne basse additionne des minima mensuels qui ne forment pas forcément un scénario industriel unique.
 
-**Transition.** Distinguer les trois plages présentées.
+**Transition.** Distinguer les trois plages présentées. Formulation à privilégier : « Capacity-based scenario informed by satellite change detection », jamais « production mesurée par satellite ».
 
-## Slide 11 — Incertitude · 75 s
+## Slide 10 — Incertitude · 75 s
 
 **Incertitude · 75 s**
 
@@ -112,29 +102,9 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Vigilance.** Ce ne sont pas trois intervalles de confiance. La bande annuelle maintient notamment rendement et ferraille fixes, suppose le périmètre compatible avec Fos et une charge commune sur l’année. Chaque jour de déplacement du split vaut environ 4,4 kt sous les hypothèses centrales.
 
-**Transition.** Expliquer ce que les contrôles valident effectivement.
+**Transition.** Résumer le niveau de preuve avant la fréquence de suivi. Les tests logiciels, témoins et vérifications rétrospectives sont détaillés en annexe.
 
-## Slide 12 — Assurance qualité · 60 s
-
-**Assurance qualité · 60 s**
-
-**À dire.** Présenter les contrôles comme des preuves sur des niveaux différents : intégrité des pixels, sensibilité, témoins, documents et reproductibilité. Les 41 tests et la reproduction de 11 tables soutiennent l’implémentation.
-
-**Vigilance.** Ils ne mesurent pas l’erreur des tonnes. Les témoins sont parfois signalés ; le taux de fausses alertes reste non calibré. La reproduction n’inclut pas les sorties de détection des ruptures.
-
-**Transition.** Présenter le backtest avec son statut de preuve.
-
-## Slide 13 — Backtest rapporté · 60 s
-
-**Backtest rapporté · 60 s**
-
-**À dire.** Le compte rendu de la branche situe une baisse BF2 le 14 décembre 2022 et une hausse le 5 avril 2023. La baisse a un support plus fort, p=0,014 ; le redémarrage est faible, p=0,19. Les témoins végétalisés sont signalés trois fois sur quatre.
-
-**Vigilance.** Les tables W1/W2 détaillées n’ont pas été retrouvées : ces chiffres sont rapportés, non reproduits indépendamment. Les fenêtres et la règle des huit vues favorisent une date proche des événements connus. Ce test ne valide pas les tonnes.
-
-**Transition.** Énoncer la conclusion centrale de la méthode.
-
-## Slide 14 — Message central · 20 s
+## Slide 11 — Message central · 20 s
 
 **Message central · 20 s**
 
@@ -144,7 +114,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Répondre à la fréquence de surveillance.
 
-## Slide 15 — Fréquence · 60 s
+## Slide 12 — Fréquence · 60 s
 
 **Fréquence · 60 s**
 
@@ -154,7 +124,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Classer les limitations selon leur impact sur les tonnes.
 
-## Slide 16 — Limites et remèdes · 60 s
+## Slide 13 — Limites et remèdes · 60 s
 
 **Limites et remèdes · 60 s**
 
@@ -164,7 +134,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Expliquer ce qui serait réutilisable ailleurs.
 
-## Slide 17 — Généralisation · 50 s
+## Slide 14 — Généralisation · 50 s
 
 **Généralisation · 50 s**
 
@@ -174,7 +144,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Conclure en répondant directement aux consignes.
 
-## Slide 18 — Conclusion · 35 s
+## Slide 15 — Conclusion · 35 s
 
 **Conclusion · 35 s**
 
@@ -182,19 +152,9 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Vigilance.** Ne pas terminer sur une promesse d’erreur chiffrée. L’ajustement annuel n’apporte pas de validation indépendante.
 
-**Transition.** Proposer un ordre de travail concret.
+**Transition.** Ouvrir les questions. Priorité : labels de site et calibration des fausses alertes ; pistes de capteurs et détails en annexe.
 
-## Slide 19 — Prochaines étapes · 50 s
-
-**Prochaines étapes · 50 s**
-
-**À dire.** Mon ordre serait : obtenir des labels de site, archiver et reproduire le backtest, tester des alertes séquentielles, puis compléter par Landsat et des sources nocturnes ou logistiques. La fusion des sources devrait apporter des preuves complémentaires plutôt qu’un modèle plus complexe sans labels.
-
-**Vigilance.** Sentinel-2C n’existait pas en 2023 : c’est une perspective de déploiement, pas une donnée disponible pour reconstruire cette période. Le radar peut renseigner des changements de stocks ; il ne donne pas directement un volume. Chaque nouvelle source doit être évaluée sur couverture, attribution et utilité.
-
-**Transition.** Ouvrir les questions et garder les annexes disponibles.
-
-## Slide 20 — Questions · 10 s
+## Slide 16 — Questions · 10 s
 
 **Questions · 10 s**
 
@@ -204,17 +164,67 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Utiliser les annexes à la demande, sans les dérouler toutes.
 
-## Slide 21 — Annexes
+## Slide 17 — Annexes
 
 **Annexes**
 
 **À dire.** Les annexes détaillent les données, la physique, les masques, les modèles et la cohérence annuelle. Choisir seulement la slide qui répond à la question.
 
-**Vigilance.** La numérotation physique du PDF inclut les annexes ; le parcours principal s’arrête après 20 slides.
+**Vigilance.** La numérotation physique du PDF inclut les annexes ; le parcours principal s’arrête après 16 slides.
 
 **Transition.** Revenir à la question précise du jury.
 
-## Slide 22 — Plan détaillé
+## Slide 18 — Images avant/après · 45 s
+
+**Images avant/après · 45 s**
+
+**À dire.** Montrer que BF1 présente des pixels chauds sur 11/22 dates avant le 5 septembre et 2/29 après, contre 14/22 puis 16/28 pour BF2 dans le retraitement public. Le contraste concerne une fréquence d’observations, pas une production.
+
+**Vigilance.** Le seuil temporel vient des mêmes données. L’événement du 14 octobre est conservé ; la scène est très nuageuse et présente une saturation possible. Ne pas sélectionner seulement les images favorables.
+
+**Transition.** Regarder toutes les dates et les témoins.
+
+## Slide 19 — Séries temporelles · 60 s
+
+**Séries temporelles · 60 s**
+
+**À dire.** BF1 baisse sur la plupart des vues, avec des événements isolés après la rupture. Les témoins changent eux aussi, à plus faible amplitude. Le HMM garde une probabilité élevée malgré la raréfaction des pixels chauds.
+
+**Vigilance.** Cette probabilité élevée révèle ici un problème de calibration du score et des émissions fixes ; elle ne démontre pas une chaleur résiduelle persistante. Toutes les courbes doivent être lues avec leur jeu de données.
+
+**Transition.** Quantifier le changement sans exagérer sa certitude.
+
+## Slide 20 — Assurance qualité · 60 s
+
+**Assurance qualité · 60 s**
+
+**À dire.** Présenter les contrôles comme des preuves sur des niveaux différents : intégrité des pixels, sensibilité, témoins, documents et reproductibilité. Les 41 tests et la reproduction de 11 tables soutiennent l’implémentation.
+
+**Vigilance.** Ils ne mesurent pas l’erreur des tonnes. Les témoins sont parfois signalés ; le taux de fausses alertes reste non calibré. La reproduction n’inclut pas les sorties de détection des ruptures.
+
+**Transition.** Présenter le backtest avec son statut de preuve.
+
+## Slide 21 — Backtest rapporté · 60 s
+
+**Backtest rapporté · 60 s**
+
+**À dire.** Le compte rendu de la branche situe une baisse BF2 le 14 décembre 2022 et une hausse le 5 avril 2023. La baisse a un support plus fort, p=0,014 ; le redémarrage est faible, p=0,19. Les témoins végétalisés sont signalés trois fois sur quatre.
+
+**Vigilance.** Les tables W1/W2 détaillées n’ont pas été retrouvées : ces chiffres sont rapportés, non reproduits indépendamment. Les fenêtres et la règle des huit vues favorisent une date proche des événements connus. Ce test ne valide pas les tonnes.
+
+**Transition.** Énoncer la conclusion centrale de la méthode.
+
+## Slide 22 — Prochaines étapes · 50 s
+
+**Prochaines étapes · 50 s**
+
+**À dire.** Mon ordre serait : obtenir des labels de site, archiver et reproduire le backtest, tester des alertes séquentielles, puis compléter par Landsat et des sources nocturnes ou logistiques. La fusion des sources devrait apporter des preuves complémentaires plutôt qu’un modèle plus complexe sans labels.
+
+**Vigilance.** Sentinel-2C n’existait pas en 2023 : c’est une perspective de déploiement, pas une donnée disponible pour reconstruire cette période. Le radar peut renseigner des changements de stocks ; il ne donne pas directement un volume. Chaque nouvelle source doit être évaluée sur couverture, attribution et utilité.
+
+**Transition.** Ouvrir les questions et garder les annexes disponibles.
+
+## Slide 23 — Plan détaillé
 
 **Plan détaillé**
 
@@ -224,7 +234,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Ouvrir directement la preuve demandée.
 
-## Slide 23 — Historique annuel
+## Slide 24 — Historique annuel
 
 **Historique annuel**
 
@@ -234,7 +244,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Montrer la chronologie industrielle si nécessaire.
 
-## Slide 24 — Chronologie
+## Slide 25 — Chronologie
 
 **Chronologie**
 
@@ -244,7 +254,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Distinguer mécanisme physique et indicateur calculé.
 
-## Slide 25 — Physique du SWIR
+## Slide 26 — Physique du SWIR
 
 **Physique du SWIR**
 
@@ -252,9 +262,11 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Vigilance.** Ce schéma de corps noir explique le choix des bandes ; il ne constitue pas une inversion de température. Des matériaux chauds hors du four peuvent contribuer au signal.
 
+**Complément radiométrique.** Le L2A fourni est une réflectance de surface et sert ici à un proxy empirique. Pour une analyse en radiance, repartir des L1C correspondants et des métadonnées solaires ; ne pas appliquer directement la conversion L1C aux valeurs L2A. Une radiance TOA reste un mélange de composantes et ne sépare pas seule émission thermique et réflexion. Aucun tel retraitement physique n’est revendiqué. Documentation : https://sentiwiki.copernicus.eu/web/s2-products
+
 **Transition.** Décrire l’échantillonnage spatial exact.
 
-## Slide 26 — Masques et fond
+## Slide 27 — Masques et fond
 
 **Masques et fond**
 
@@ -264,7 +276,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Expliquer les modèles temporels.
 
-## Slide 27 — Modèles temporels
+## Slide 28 — Modèles temporels
 
 **Modèles temporels**
 
@@ -274,7 +286,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Préciser le rôle de chaque source.
 
-## Slide 28 — Sources
+## Slide 29 — Sources
 
 **Sources**
 
@@ -284,7 +296,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Décrire le calendrier et les bandes.
 
-## Slide 29 — Acquisitions
+## Slide 30 — Acquisitions
 
 **Acquisitions**
 
@@ -294,7 +306,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Passer à la couverture effective.
 
-## Slide 30 — Couverture
+## Slide 31 — Couverture
 
 **Couverture**
 
@@ -304,7 +316,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Expliquer les différences entre les deux traitements.
 
-## Slide 31 — Retraitement public
+## Slide 32 — Retraitement public
 
 **Retraitement public**
 
@@ -314,7 +326,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Montrer les signaux mensuels si la question porte sur leur variabilité.
 
-## Slide 32 — Médianes mensuelles
+## Slide 33 — Médianes mensuelles
 
 **Médianes mensuelles**
 
@@ -324,7 +336,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Comparer les trois scénarios de production.
 
-## Slide 33 — Comparaison des modèles
+## Slide 34 — Comparaison des modèles
 
 **Comparaison des modèles**
 
@@ -334,7 +346,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Utiliser le total annuel comme contrôle de cohérence.
 
-## Slide 34 — Cohérence annuelle
+## Slide 35 — Cohérence annuelle
 
 **Cohérence annuelle**
 
@@ -344,7 +356,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Revenir à ce qui est démontré et à ce qui manque.
 
-## Slide 35 — Portée des conclusions
+## Slide 36 — Portée des conclusions
 
 **Portée des conclusions**
 

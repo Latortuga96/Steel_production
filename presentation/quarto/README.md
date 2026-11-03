@@ -1,14 +1,14 @@
 # Quarto slides
 
-Scientific presentation in English: a 20-slide main talk, 14 appendix slides and an appendix divider, structured around the four questions of the technical-test brief, 16:9 (1600 × 900).
-The story runs Introduction → Method → Data → Results → Discussion → Conclusion → Future work.
+Scientific presentation in English: a 16-slide main talk, 19 appendix slides and an appendix divider, structured around the four questions of the technical-test brief, 16:9 (1600 × 900).
+The main talk covers the client brief, site, method, conditional results, monitoring and transfer. Full diagnostics, the retrospective plausibility check and future work are in the appendix.
 Every number on a slide carries a tag that says how we know it: **Measured**, **Inferred** or **Assumed**.
 
 | File | Contents |
 |---|---|
 | `slides.qmd` | Slides and speaker notes (press `S` in the browser) |
-| `notes_presentateur.md` | French presenter notes for all 35 PDF pages, timings and cautions |
-| `questions_jury.md` | 24 likely questions, suggested answers and appendix references |
+| `notes_presentateur.md` | French presenter notes for all 36 PDF pages, timings and cautions |
+| `questions_jury.md` | 27 likely questions, suggested answers and appendix references |
 | `styles.css` | Theme: colours, type and layout classes |
 | `figures/` | Charts (SVG), maps and Sentinel-2 image chips (JPG/PNG) |
 | `scripts/make_figures.py` | Rebuilds the charts from `outputs/`, `metadata/` and `data/` |
@@ -55,6 +55,7 @@ Use Quarto 1.4 or later.
 
 ```sh
 python presentation/quarto/scripts/annual_constrained.py
+python presentation/quarto/scripts/make_main_activity.py  # main-talk activity figure
 python presentation/quarto/scripts/make_figures.py   # optional: needs matplotlib
 quarto render presentation/quarto/slides.qmd         # writes slides.html
 quarto preview presentation/quarto/slides.qmd        # live preview
