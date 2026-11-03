@@ -1,5 +1,11 @@
 # Final presentation changes
 
+## Slide 12 annual-report chart — 4 November 2026
+
+Replaced the number-only annual comparison with three zero-based reported bars: 3.10 Mt in 2022, 2.40 Mt in 2023 and 1.90 Mt in 2024 for the Méditerranée reporting unit. Primary company-authored SEC tables for 2022/2023 and the company 2024 PDF were inspected; direct links and locators are recorded in `data/annual_reporting_context.json`.
+
+A separate 2023 bar uses the same Mt scale and origin. Its orange H2 segment comes from the unchanged precise model total; its hatched H1 segment is the conditional annual-minus-model residual. Labels distinguish reported, modeled and calculated quantities. Matching site/reporting boundaries remain a condition, 2024 is later context, and monthly accuracy remains unknown. Updated slide 12 notes, rehearsal script, appendix backup, figure inventory and numerical/layout checks. No production assumptions or model outputs changed.
+
 ## Speaker-note review and restored acquisition calendar — 4 November 2026
 
 Read all 58 speaker-note blocks against the current deck and rewrote all 17 main speeches, separating delivery, pointing cues, optional answers and transitions. A single JSON source now generates the integrated notes, both Markdown note files and rehearsal script, with a consistent suggested 18:55 allocation (not measured delivery time). Corrected obsolete transitions, the sensitivity example, supplied/public-run distinctions and exact scenario day counts. Review details: `SPEAKER_NOTES_REVIEW.md`.

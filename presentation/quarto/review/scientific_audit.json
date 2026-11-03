@@ -3,6 +3,7 @@
   "original_figures_preserved_and_used": 21,
   "new_python_figures": 9,
   "native_mass_balance": "page 9; quantities calculated from assumptions; screenshot preview supplied",
+  "native_annual_comparison": "page 12; three company-reported annual totals; conditional H1 residual plus frozen H2 model; common zero-based Mt scale and primary-source links checked",
   "main_slides": 17,
   "appendix_slides": 41,
   "daily_rows": 184,
@@ -313,6 +314,6 @@
       "sha256": "912e3ec15ac1c3e098dc08958a3c3a2d51ab5e420724cc3dbdd1e64c8ecfc57b"
     }
   ],
-  "final_pdf_sha256": "887ebabb35da95db5dc4d1d840f4c63e5c444276a1f4c5a33ee9683c647506a2",
+  "final_pdf_sha256": "ada82529865e588082532716faa6c6ea9433326df06d1ba496578ece231582a3",
   "visual_review": "See SCIENTIFIC_QA.md; automated checks alone do not establish visual or scientific validity."
 }

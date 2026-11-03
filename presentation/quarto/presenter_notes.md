@@ -258,23 +258,25 @@ Read one example before comparing bar lengths; distinguish low/high input values
 
 The annual report provides an external comparison, with an important boundary qualification.
 
-## 12. Comparing the scenario with annual reporting
+## 12. Published annual output puts the scenario in context
 
 **Suggested time: 13:10–14:10 (60 s).**
 
 **Say**
 
-The two large numbers have different roles: 2.40 Mt is a published full-year reporting-unit total, while 1.16 Mt is our July–December site scenario. Their boundaries have not been shown to match.
+The upper chart contains only reported annual production: 3.10 million tonnes in 2022, 2.40 in 2023 and 1.90 in 2024. All three use the same scale and reporting unit, ArcelorMittal Méditerranée, which includes Fos and the Saint-Chély finishing facility. The 2024 figure is later context, not an input to our 2023 model.
 
-The smaller 1.24 Mt is just 2.40 minus 1.16, conditional on common boundaries. It is not an independent estimate for January–June. The annual report supplies context, but even an exact annual match could hide monthly errors. The primary scenario was not fitted to the annual total.
+The lower bar asks where our six-month scenario would fit within 2023, only if the boundaries match. Orange is the modeled July–December total, 1.16 million tonnes. The hatched 1.24 million tonnes is the remainder needed for January–June. It is subtraction, not an observed first-half result.
+
+This illustrates annual scale. It does not test monthly accuracy, and the scenario was not fitted to the annual total.
 
 **Point to**
 
-Read reported versus modeled labels first, then the smaller conditional subtraction.
+Read the three annual bars first. Then distinguish the orange modeled H2 segment from the hatched calculated H1 residual; point to the boundary condition above that bar.
 
 **If asked — outside the main schedule**
 
-The published Méditerranée reporting unit may not match the modeled site boundary; equivalence has not been established. The separate annual-constrained experiment is not the primary scenario. The later 4.0 Mt/year capacity reference comes from 2025, not a confirmed exact 2023 rating.
+Company-authored annual reports give 3.1/2.4/1.9 Mt for the Méditerranée reporting unit. The SEC 2022/2023 Europe crude-steel tables and 2024 report p.65 were inspected. Saint-Chély is described as a finishing facility, but site/reporting-unit equivalence has not been independently established. The residual is calculated from the unchanged precise 1.157631587 Mt H2 scenario and rounded for display, about 1.242368413 Mt. No monthly error, agreement percentage or independent H1 measurement follows. Annual-constrained experiments are separate. Exact sources and verification details are in data/annual_reporting_context.json.
 
 **Transition**
 
@@ -608,7 +610,7 @@ December 2022 BF2 idling, April 2023 restart and September 2023 BF1 idling are r
 
 **Answer — for questions only**
 
-The 1.24 Mt implied first half is subtraction conditional on matching reporting boundaries. The secondary H1 scenario envelope uses assumptions about the BF2 restart and load; it is not an independent measurement or monthly error model. This comparison did not fit the primary 1.16 Mt result. Keep the annual-constrained fit separate from external validation.
+The 1.24 Mt implied first half is subtraction conditional on matching reporting boundaries. The secondary H1 scenario envelope uses assumptions about the BF2 restart and load; it is not an independent measurement or monthly error model. This comparison did not fit the primary 1.16 Mt result. Keep the annual-constrained fit separate from external validation. Main slide 12 now adds a 2022–2024 reported annual chart with sources linked directly. Its hatched 2023 H1 segment is conditional subtraction; orange H2 is modeled. The later 2024 figure is context, not a 2023 input.
 
 ## 54. G4 · Methods tried and proposed follow-up tests
 

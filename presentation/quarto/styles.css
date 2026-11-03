@@ -1080,3 +1080,29 @@ body {
 .reveal .slides .validation-questions td { font-size: 27px; }
 .reveal .slides .validation-questions td, .reveal .slides .validation-questions tbody th { padding: 27px 18px; line-height: 1.45; vertical-align: middle; border-bottom: 1px solid var(--rule); }
 .reveal .slides .validation-bottom { border-left: 4px solid var(--heat); padding: 15px 22px; font-size: 29px; line-height: 1.4; margin: 28px 0; }
+
+/* Reported annual totals and a separately labeled conditional reconciliation. */
+.reveal .slides .annual-chart-heading { font-size: 28px; margin: 25px 0 7px; }
+.reveal .slides .annual-chart-boundary { font-size: 23px; color: var(--muted); margin: 0 0 25px; }
+.reveal .annual-bars { margin: 0 0 28px; }
+.reveal .annual-bar-row { display: grid; grid-template-columns: 100px 1fr; gap: 20px; align-items: center; margin-bottom: 14px; }
+.reveal .annual-bar-row > span { font-size: 29px; }
+.reveal .annual-bar-track { border-left: 1px solid var(--rule); }
+.reveal .annual-bar-fill { height: 48px; background: #66748b; display: flex; justify-content: flex-end; align-items: center; box-sizing: border-box; padding-right: 20px; }
+.reveal .annual-bar-fill strong { color: #fffdf8; font-size: 29px; }
+.reveal .annual-study-year .annual-bar-fill { background: var(--ink); }
+.reveal .annual-study-year > span { font-weight: 700; }
+.reveal .annual-axis { position: relative; height: 28px; margin-left: 120px; font-size: 21px; color: var(--muted); border-top: 1px solid var(--rule); }
+.reveal .annual-axis span { position: absolute; top: 5px; }
+.reveal .annual-reconcile-heading { border-top: 1px solid var(--rule); padding-top: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: baseline; font-size: 27px; }
+.reveal .annual-reconcile-heading > span { font-size: 22px; color: var(--muted); }
+.reveal .annual-split-scale { margin-left: 120px; }
+.reveal .annual-split { display: flex; height: 100px; }
+.reveal .annual-split > div { box-sizing: border-box; padding: 13px 22px; }
+.reveal .annual-split span { display: block; font-size: 18px; letter-spacing: .02em; margin-bottom: 5px; }
+.reveal .annual-split strong { display: block; font-size: 40px; }
+.reveal .annual-split-residual { background: repeating-linear-gradient(135deg,#eeeae2,#eeeae2 8px,#e2ddd3 8px,#e2ddd3 9px); border: 1px solid #c8c2b7; }
+.reveal .annual-split-modeled { background: var(--heat); color: #fffdf8; }
+.reveal .annual-split-modeled strong { color: #fffdf8; }
+.reveal .slides .annual-split-note { font-size: 23px; margin: 12px 0 22px; }
+.reveal .slides .annual-chart-conclusion { font-size: 29px; font-weight: 600; margin: 0 0 22px; }

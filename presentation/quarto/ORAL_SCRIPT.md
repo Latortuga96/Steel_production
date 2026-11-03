@@ -128,13 +128,15 @@ The remaining factors and complete tornado are in E7, with exact endpoint tables
 
 The annual report provides an external comparison, with an important boundary qualification.
 
-## 12. Comparing the scenario with annual reporting
+## 12. Published annual output puts the scenario in context
 
-*13:10–14:10 (60 s). Visual cue: Read reported versus modeled labels first, then the smaller conditional subtraction.*
+*13:10–14:10 (60 s). Visual cue: Read the three annual bars first. Then distinguish the orange modeled H2 segment from the hatched calculated H1 residual; point to the boundary condition above that bar.*
 
-The two large numbers have different roles: 2.40 Mt is a published full-year reporting-unit total, while 1.16 Mt is our July–December site scenario. Their boundaries have not been shown to match.
+The upper chart contains only reported annual production: 3.10 million tonnes in 2022, 2.40 in 2023 and 1.90 in 2024. All three use the same scale and reporting unit, ArcelorMittal Méditerranée, which includes Fos and the Saint-Chély finishing facility. The 2024 figure is later context, not an input to our 2023 model.
 
-The smaller 1.24 Mt is just 2.40 minus 1.16, conditional on common boundaries. It is not an independent estimate for January–June. The annual report supplies context, but even an exact annual match could hide monthly errors. The primary scenario was not fitted to the annual total.
+The lower bar asks where our six-month scenario would fit within 2023, only if the boundaries match. Orange is the modeled July–December total, 1.16 million tonnes. The hatched 1.24 million tonnes is the remainder needed for January–June. It is subtraction, not an observed first-half result.
+
+This illustrates annual scale. It does not test monthly accuracy, and the scenario was not fitted to the annual total.
 
 Monitoring also depends on when usable observations arrive.
 

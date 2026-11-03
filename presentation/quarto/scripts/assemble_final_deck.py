@@ -39,6 +39,34 @@ def controls_table():
     )
 
 
+def annual_reporting_chart():
+    """Editable bars: reported years, then explicitly conditional 2023 arithmetic."""
+    context = json.loads((HERE / "data/annual_reporting_context.json").read_text(encoding="utf-8"))
+    annual = next(row["mt"] for row in context["annual"] if row["year"] == 2023)
+    modeled = audit["central_h2_tonnes"] / 1e6
+    residual = annual - modeled
+    assert 0 < modeled < annual
+    rows = []
+    for row in context["annual"]:
+        current = " annual-study-year" if row["year"] == 2023 else ""
+        rows.append(f'<div class="annual-bar-row{current}"><span>{row["year"]}</span><div class="annual-bar-track"><div class="annual-bar-fill" style="width:{row["mt"] / 3.5 * 100:.6f}%"><strong>{row["mt"]:.2f} Mt</strong></div></div></div>')
+    sources = " · ".join(f'<a href="{row["url"]}">{row["year"]}</a>' for row in context["annual"])
+    return (
+        '<p class="annual-chart-heading"><strong>Reported annual crude steel</strong> · ArcelorMittal Méditerranée</p>'
+        '<p class="annual-chart-boundary">Reporting unit: Fos-sur-Mer + Saint-Chély finishing facility</p>'
+        '<div class="annual-bars" role="img" aria-label="Reported full-year crude steel: 2022 3.10 million tonnes, 2023 2.40, 2024 1.90. All bars start at zero.">'
+        + "".join(rows)
+        + '<div class="annual-axis"><span style="left:0">0</span><span style="left:28.571429%">1</span><span style="left:57.142857%">2</span><span style="left:85.714286%">3 Mt</span></div></div>'
+        + f'<div class="annual-reconcile-heading"><strong>2023 · illustrative split of the {annual:.2f} Mt annual total</strong><span>Only if reporting boundaries match</span></div>'
+        + f'<div class="annual-split-scale"><div class="annual-split" style="width:{annual / 3.5 * 100:.6f}%" role="img" aria-label="Illustrative 2023 reconciliation on the same million-tonne scale as the annual bars: January to June conditional residual 1.24 million tonnes, July to December modeled scenario 1.16 million tonnes. First half not measured.">'
+        + f'<div class="annual-split-residual" style="width:{residual / annual * 100:.6f}%"><span>JAN–JUN · CONDITIONAL RESIDUAL</span><strong>{residual:.2f} Mt</strong></div>'
+        + f'<div class="annual-split-modeled" style="width:{modeled / annual * 100:.6f}%"><span>JUL–DEC · MODELED SCENARIO</span><strong>{modeled:.2f} Mt</strong></div></div></div>'
+        + f'<p class="annual-split-note">{annual:.2f} − {modeled:.2f} ≈ {residual:.2f} Mt: the first half is calculated by subtraction, not measured.</p>'
+        + '<p class="annual-chart-conclusion">Annual context; monthly production accuracy remains unknown.</p>'
+        + caption(f'Company annual reports: {sources}. The scenario was not fitted to the annual total. 2024 is later context, not a model input.', "appendix-g-plausibility")
+    )
+
+
 TITLE_EDITS = {
     'Can satellites help when monthly production is unavailable?': 'Estimating steel production without monthly records',
     'BF1’s hot signal becomes rare after early September': 'Bright SWIR detections at BF1 become rare after early September',
@@ -314,13 +342,8 @@ add(
 )
 
 add(
-    "Comparing the scenario with annual reporting",
-    """
-<div class="annual-two-values"><div><span>REPORTED · FULL YEAR 2023</span><strong>2.40 Mt</strong><p>Méditerranée reporting unit [1]</p></div><div><span>MODELED · JULY–DECEMBER 2023</span><strong>1.16 Mt</strong><p>Fos-sur-Mer conditional scenario</p></div></div>
-<div class="annual-residual"><strong>Conditional residual: 2.40 − 1.16 = 1.24 Mt for January–June</strong><p>Only if reporting boundaries match. This is subtraction, not an independent estimate.</p></div>
-<p class="annual-reading">The published total provides reporting context.<br><strong>It cannot establish monthly production accuracy.</strong></p>
-"""
-    + caption("The reported and modeled boundaries may differ. The primary scenario was not fitted to the annual total. Monthly site production records remain unavailable.", "appendix-g-plausibility"),
+    "Published annual output puts the scenario in context",
+    annual_reporting_chart(),
     "",
 )
 
