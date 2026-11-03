@@ -65,7 +65,7 @@ To export a PDF, open `slides.html?print-pdf` in Chrome and print to PDF.
 Fonts (Inter, Source Serif 4, JetBrains Mono) load from Google Fonts, so render and present with a network connection,
 or install the fonts locally.
 
-The title slide is filled in. Update its date when scheduling the talk.
+The cover names the site and study period, with the presenter below. It does not display an event date.
 
 ## Correction and evidence scope
 

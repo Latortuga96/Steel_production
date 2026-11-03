@@ -1,5 +1,5 @@
 ---
-pagetitle: "Watching a steel plant from space"
+pagetitle: "Steel production at Fos-sur-Mer"
 lang: en
 format:
   revealjs:
@@ -21,24 +21,13 @@ format:
     preview-links: false
     footer: "Fos-sur-Mer · Sentinel-2 · July–December 2023"
 ---
-## {.dark background-color="#14213D"}
+## {.opening-cover background-color="#F7F5F0"}
 
-<div class="glow"></div>
-
-[QAIrbon technical test · Geospatial data scientist]{.eyebrow}
-
-::: {.cover-title}
-Watching a steel plant\
-from space
-:::
-
-::: {.cover-sub}
-Estimating crude-steel production at ArcelorMittal Fos-sur-Mer, July–December 2023, from Sentinel-2 imagery: estimate, quality assurance, monitoring frequency, limits and transfer.
-:::
-
-::: {.cover-meta}
-Florian Teste · QAIrbon technical test · 1 November 2026
-:::
+<div class="opening-kicker">QAIrbon · Geospatial data science</div>
+<div class="opening-title">Steel production<br>at Fos-sur-Mer</div>
+<div class="opening-subtitle">A Sentinel-2 feasibility study</div>
+<div class="opening-period">July–December 2023</div>
+<div class="opening-meta"><span>Florian Teste</span><span>Technical assessment</span></div>
 
 ::: {.notes}
 **Ouverture · 20 s**

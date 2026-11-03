@@ -804,3 +804,45 @@ body {
 .reveal .method-result .method-head { color: var(--heat); }
 .reveal .method-caption { max-width: 1180px; margin: 22px auto 0; }
 .reveal .method-caption p { font-size: 24px; line-height: 1.35; }
+
+/* Cover: the subject, site and period carry the hierarchy. */
+.reveal .opening-cover { position: relative; }
+.reveal .opening-kicker {
+  margin-top: 42px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.reveal .opening-title {
+  margin-top: 140px;
+  font-family: var(--serif);
+  font-size: 108px;
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.reveal .opening-subtitle {
+  margin-top: 32px;
+  font-family: var(--sans);
+  font-size: 36px;
+  line-height: 1.3;
+  color: var(--body);
+}
+.reveal .opening-period {
+  margin-top: 20px;
+  font-family: var(--sans);
+  font-size: 30px;
+  color: var(--heat);
+}
+.reveal .opening-meta {
+  margin-top: 150px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+  font-size: 24px;
+  color: var(--muted);
+}
