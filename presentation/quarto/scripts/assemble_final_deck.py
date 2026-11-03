@@ -177,7 +177,7 @@ add(
     """
 <div class="workflow-canvas">
 <div class="workflow-evidence">
-<div class="workflow-source workflow-satellite"><span class="evidence-label measured">MEASURED</span><h3>Satellite observations</h3><p>Sentinel-2 L2A · pixel QA<br>Background-adjusted B12 − B11</p><div class="workflow-date"><span class="evidence-label inferred">INFERRED</span><strong>Candidate BF1 change · ≈5 Sep</strong><p>Change scan · BIC · block permutations</p></div></div>
+<div class="workflow-source workflow-satellite"><span class="evidence-label measured">MEASURED</span><h3>Satellite observations</h3><p>Sentinel-2 L2A · pixel QA<br>Background-adjusted B12 − B11</p><div class="workflow-date"><span class="evidence-label inferred">INFERRED</span><strong>BF1 candidate date · ≈5 Sep</strong><p>Change scan · BIC · block permutations</p></div></div>
 <div class="workflow-source workflow-industry"><span class="evidence-label assumed">ASSUMED</span><h3>Industrial inputs</h3><p>Capacities · operating loads<br>Scrap · yield · daily site ceiling</p><div class="workflow-loads">BF1: before / residual after the change<br>BF2: constant central load</div></div>
 </div>
 <svg class="workflow-merge" viewBox="0 0 90 520" role="img" aria-label="Candidate change timing and industrial assumptions both enter the daily mass balance"><defs><marker id="workflow-arrow-head" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#14213d" stroke-width="1.3"/></marker></defs><path d="M0 240 H38 V450 H0 M38 265 H85" fill="none" stroke="#14213d" stroke-width="2" marker-end="url(#workflow-arrow-head)"/></svg>

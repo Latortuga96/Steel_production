@@ -39,3 +39,7 @@ Recomposed the workflow as two input blocks on the left, an explicit daily calcu
 Applied the no-ai-slop skill to the slide and its speaker notes: shortened the title, removed the repeated closing summary, used concrete process verbs and retained the specific scientific qualifications. The scientific-writing skill was not found among available or local skills; a direct scientific review checked product level, candidate-date uncertainty, assumed loads, conversion order, aggregation and the absence of monthly ground truth. No new findings, inputs or calculations were introduced. The complete edited slide is in slides.qmd and its preview is review/slides/slide-06.png.
 
 Writing checks passed: preserved meaning and numbers; no promotional claims, filler, invented calibration or probability interpretation. Notes match the new spatial order. Only slide 6 was redesigned; appendix D1 and other slides remain unchanged.
+
+## Final slide 6 polish
+
+Increased the monthly-aggregation label contrast and size, kept 1.16 Mt on one line and clarified the inferred output as “BF1 candidate date”. Layout and vector connectors remain unchanged. Other slide sources and PDF page rasterizations are identical to the preceding version.

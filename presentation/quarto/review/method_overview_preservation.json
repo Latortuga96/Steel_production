@@ -5,5 +5,6 @@
   "all_other_source_slides_byte_identical": true,
   "max_differing_color_channels_per_other_page_at_72dpi": 0,
   "no_ai_slop": "Slide and notes edited and checked against skill eval",
-  "scientific_writing_skill": "Unavailable; direct review against implementation and documented assumptions completed"
+  "scientific_writing_skill": "Unavailable; direct review against implementation and documented assumptions completed",
+  "latest_change": "Three cosmetic changes only: stronger monthly aggregation label, inline Mt unit, explicit candidate date."
 }
