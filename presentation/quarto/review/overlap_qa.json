@@ -1,0 +1,15 @@
+{
+  "slides_checked": 58,
+  "minimum_intersection_pixels": 2,
+  "scope": "DOM text fragments against other text fragments and image element boxes; SVG interiors checked visually",
+  "intersections": [
+    {
+      "slide": 1,
+      "type": "text/text",
+      "a": "Watching a Steel Plant",
+      "b": "from Space",
+      "width": 450.71875,
+      "height": 31.890625
+    }
+  ]
+}

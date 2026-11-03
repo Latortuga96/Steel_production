@@ -16,6 +16,7 @@ English scientific presentation: **17 main slides and 41 technical appendix slid
 | `ORAL_SCRIPT.md` | English rehearsal script with a suggested 18:55 allocation, generated from the reviewed notes |
 | `speaker_notes.json` | Single source for integrated notes, both Markdown note files and the rehearsal script |
 | `SPEAKER_NOTES_REVIEW.md` | Scope, corrections and checks from the complete speaker-note review |
+| `FINAL_PROOFREAD.md` | Final 58-page visual and text checklist, corrections and verification scope |
 | `EDITORIAL_REVIEW.md` | No-ai-slop copy edits and the five targeted feedback corrections |
 | `review/main-contact-sheet.png` | All 17 main slides |
 | `review/all-contact-*.jpg` | Complete presentation contact sheets |

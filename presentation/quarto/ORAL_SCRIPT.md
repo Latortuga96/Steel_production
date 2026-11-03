@@ -132,13 +132,11 @@ The annual report provides an external comparison, with an important boundary qu
 
 *13:10–14:10 (60 s). Visual cue: Read the reported labels on the annual bars. Then point to the orange model estimate, the hatched calculated residual, and the separate Not available label for reported July-December output.*
 
-The upper chart contains only reported annual production: 3.10 million tonnes in 2022, 2.40 in 2023 and 1.90 in 2024. All three use the same scale and reporting unit, ArcelorMittal Méditerranée, which includes Fos and the Saint-Chély finishing facility. The 2024 figure is later context, not an input to our 2023 model.
+The blue bars show company-reported annual crude steel: 3.10 million tonnes in 2022, 2.40 in 2023 and 1.90 in 2024. Their reporting unit includes Fos and Saint-Chély finishing. The 2024 figure is later context, not a model input.
 
-The lower bar asks where our six-month scenario would fit within 2023, only if the boundaries match. Orange is the modeled July–December total, 1.16 million tonnes. The hatched 1.24 million tonnes is the remainder needed for January–June. It is subtraction, not an observed first-half result.
+Below, orange is our conditional July–December model estimate: 1.16 million tonnes. The hatched 1.24 million tonnes is the remainder after subtracting it from the reported 2023 annual total, only if reporting boundaries match. It is not observed first-half production.
 
-This illustrates annual scale. It does not test monthly accuracy, and the scenario was not fitted to the annual total.
-
-There is no reported July-December value here to pair with the model estimate, so we cannot calculate its prediction error.
+The label on the right identifies the missing comparison: reported July–December output is unavailable. We therefore cannot calculate prediction error. The annual chart gives context; the model was not fitted to that annual total.
 
 Monitoring also depends on when usable observations arrive.
 

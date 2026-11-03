@@ -1,5 +1,11 @@
 # Final presentation changes
 
+## Final slide-by-slide proofread — 4 November 2026
+
+Inspected all 58 pages individually at 1600×900, then re-inspected affected pages after corrections. Adjusted the slide 6 aggregation label, slide 15 input-box padding, the closing sentence, and spacing below large appendix values. Sensitivity tables now use readable labels, percentages and grouped capacity values. Clarified the candidate status in E4, the current project timing profile in D4, retained public sensitivity in E1, the common date/assumptions in F1, and the unmeasured H1 residual in G3. Removed the unsupported preregistration wording and added the 2022–2024 report-source record to the references. Model inputs and outputs are unchanged.
+
+Full checklist: `FINAL_PROOFREAD.md`. Automated layout, image/link, note consistency and scientific accounting checks pass. DOM intersection report: `review/overlap_qa.json`; its sole remaining candidate is the cover title’s font boxes, visually checked with no glyph collision. This proofread does not rerun or newly claim the existing 45 software tests and 11-table reproduction.
+
 ## Slide 12 annual-report chart — 4 November 2026
 
 Follow-up clarity pass: every annual bar now says “reported”; the orange segment says “model estimate”, the hatching says “calculated residual”, and a separate label explicitly states that reported July–December output is unavailable. The conclusion therefore states that prediction error cannot be calculated from this comparison. Notes use the same distinctions.

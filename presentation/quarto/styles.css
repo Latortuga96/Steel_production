@@ -914,7 +914,7 @@ body {
 .reveal .workflow-model li span { display: block; color: #e0e3ea; font-size: 23px; line-height: 1.4; }
 .reveal .workflow-model li:last-child { padding-bottom: 0; }
 .reveal .workflow-sum { padding: 0 12px; text-align: center; }
-.reveal .workflow-sum span { display: block; position: relative; left: 50%; transform: translateX(-50%); width: 110px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; color: var(--ink); line-height: 1.4; margin-bottom: 13px; }
+.reveal .workflow-sum span { display: block; position: relative; left: 50%; transform: translateX(-50%); width: 80px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; color: var(--ink); line-height: 1.4; margin-bottom: 13px; }
 .reveal .workflow-sum svg { display: block; width: 100%; height: 24px; }
 .reveal .workflow-total { padding-left: 18px; }
 .reveal .workflow-total-label { color: var(--heat); display: block; font-size: 18px; line-height: 1.5; letter-spacing: .05em; }
@@ -994,7 +994,7 @@ body {
 .reveal .transfer-box > span { display: block; font-size: 17px; letter-spacing: .05em; color: var(--muted); margin-bottom: 12px; }
 .reveal .transfer-box h3 { font-size: 28px; line-height: 1.25; margin: 0 0 15px; }
 .reveal .transfer-box p { font-size: 24px; line-height: 1.45; margin: 0; }
-.reveal .transfer-data { left: 0; top: 150px; width: 20%; height: 210px; border-top: 3px solid var(--cool); }
+.reveal .transfer-data { left: 0; top: 150px; width: 20%; height: 230px; border-top: 3px solid var(--cool); }
 .reveal .transfer-training { left: 28%; top: 40px; width: 26%; height: 210px; border-top: 3px solid var(--heat); background: #f5ede5; }
 .reveal .transfer-freeze { left: 60%; top: 90px; width: 14%; height: 165px; padding: 17px 18px; background: #14213d; border-color: #14213d; }
 .reveal .transfer-freeze h3 { color: #fffdf8; font-size: 26px; margin-bottom: 12px; }
@@ -1100,6 +1100,11 @@ body {
 .reveal .annual-h2-truth { position: absolute; left: 73%; top: 7px; width: 27%; }
 .reveal .annual-h2-truth strong { display: block; font-size: 24px; font-weight: 500; margin-bottom: 12px; }
 .reveal .annual-h2-truth span { display: block; font-size: 32px; font-weight: 600; color: var(--muted); }
+
+/* Extra clearance between large serif values and their explanatory labels. */
+.reveal .final-appendix .kpi .num { margin-bottom: 24px; }
+.reveal .final-appendix .kpi-xl .num { margin-bottom: 34px; }
+.reveal .final-appendix .kpi-stack .kpi .num { margin-bottom: 16px; }
 .reveal .annual-split { display: flex; height: 100px; }
 .reveal .annual-split > div { box-sizing: border-box; padding: 13px 22px; }
 .reveal .annual-split span { display: block; font-size: 18px; letter-spacing: .02em; margin-bottom: 5px; }

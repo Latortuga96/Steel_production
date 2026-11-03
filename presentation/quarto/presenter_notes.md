@@ -264,13 +264,11 @@ The annual report provides an external comparison, with an important boundary qu
 
 **Say**
 
-The upper chart contains only reported annual production: 3.10 million tonnes in 2022, 2.40 in 2023 and 1.90 in 2024. All three use the same scale and reporting unit, ArcelorMittal Méditerranée, which includes Fos and the Saint-Chély finishing facility. The 2024 figure is later context, not an input to our 2023 model.
+The blue bars show company-reported annual crude steel: 3.10 million tonnes in 2022, 2.40 in 2023 and 1.90 in 2024. Their reporting unit includes Fos and Saint-Chély finishing. The 2024 figure is later context, not a model input.
 
-The lower bar asks where our six-month scenario would fit within 2023, only if the boundaries match. Orange is the modeled July–December total, 1.16 million tonnes. The hatched 1.24 million tonnes is the remainder needed for January–June. It is subtraction, not an observed first-half result.
+Below, orange is our conditional July–December model estimate: 1.16 million tonnes. The hatched 1.24 million tonnes is the remainder after subtracting it from the reported 2023 annual total, only if reporting boundaries match. It is not observed first-half production.
 
-This illustrates annual scale. It does not test monthly accuracy, and the scenario was not fitted to the annual total.
-
-There is no reported July-December value here to pair with the model estimate, so we cannot calculate its prediction error.
+The label on the right identifies the missing comparison: reported July–December output is unavailable. We therefore cannot calculate prediction error. The annual chart gives context; the model was not fitted to that annual total.
 
 **Point to**
 
@@ -510,7 +508,7 @@ The central model uses the calendar date 5 September as the switch: four Septemb
 
 **Answer — for questions only**
 
-The 0.56–2.32 Mt span combines parameter and structural choices and has no probability interpretation. Do not call its envelope a confidence interval.
+The 0.56–2.32 Mt span combines parameter and structural choices and has no probability interpretation. Do not call its envelope a confidence interval. The caption now uses the current project rank-profile dates, 12 August–14 September, giving 1.053–1.197 Mt. At fixed assumptions, a day changes modeled output by about 4.363 kt; no BF1 load reduction adds about 0.515 Mt. These are conditional sensitivities, not error bars.
 
 ## 37. D5 · Assumed production inputs
 
@@ -552,13 +550,13 @@ Monthly medians are descriptive aggregation of usable satellite views, not utili
 
 **Answer — for questions only**
 
-Each row changes one input to its low/high bounds while holding the rest central. Production endpoints are independently checked against engineering_months by the scenario test and delivery audit. Low/high refers to input values, not a probability quantile. Timing bounds are the exploratory 12 August–14 September profile. A no-BF1-reduction stress is a separate structural case. The top-five chart is on main slide 11 and the full chart in E7.
+Each row changes one input to its low/high bounds while holding the rest central. Production endpoints are independently checked against engineering_months by the scenario test and delivery audit. Low/high refers to input values, not a probability quantile. Timing bounds are the exploratory 12 August–14 September profile. A no-BF1-reduction stress is a separate structural case. The top-five chart is on main slide 11 and the full chart in E7. Table inputs are formatted as percentages or tonnes per year, with readable labels; the underlying values and results are unchanged.
 
 ## 44. E6 · Sensitivity to one input at a time (2/2)
 
 **Answer — for questions only**
 
-These are the remaining one-input endpoints under central settings for all other parameters. A zero span for nominal site capacity occurs because that tested range does not constrain the central daily output; it does not show that capacity is irrelevant under every scenario. Reduced availability can make the cap bind. The scenario test checks all 20 endpoints against the engineering model.
+These are the remaining one-input endpoints under central settings for all other parameters. A zero span for nominal site capacity occurs because that tested range does not constrain the central daily output; it does not show that capacity is irrelevant under every scenario. Reduced availability can make the cap bind. The scenario test checks all 20 endpoints against the engineering model. Table inputs are formatted as percentages or tonnes per year, with readable labels; the underlying values and results are unchanged.
 
 ## 45. E7 · Sensitivity to all ten tested inputs
 
@@ -618,7 +616,7 @@ The 1.24 Mt implied first half is subtraction conditional on matching reporting 
 
 **Answer — for questions only**
 
-Separate work actually run on supplied data from retained reports and future sensor ideas. Feature/mask checks and the supplied pipeline were rerun; public tables and historical backtest material are retained with incomplete experiment archives. Night thermal, higher-resolution imagery, Landsat, SAR, arrivals and plumes require their own sampling, process-attribution and held-out tests. EAF/DRI use different industrial mappings. More inputs alone do not validate tonnes.
+Separate work actually run on supplied data from retained reports and future sensor ideas. Feature/mask checks and the supplied pipeline were rerun; public tables and historical backtest material are retained with incomplete experiment archives. Night thermal, higher-resolution imagery, Landsat, SAR, arrivals and plumes require their own sampling, process-attribution and held-out tests. EAF/DRI use different industrial mappings. More inputs alone do not validate tonnes. The visible slide calls the historical backtest reported; a preregistration claim has been removed because a substantiating record is not available in this checkout.
 
 ## 55. G5 · Regional context
 

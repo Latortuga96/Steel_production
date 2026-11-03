@@ -174,6 +174,12 @@ np.testing.assert_allclose(
 )
 assert (daily.total_crude_steel_tonnes <= daily.daily_site_ceiling_tonnes + 1e-7).all()
 oat = pd.read_csv(HERE / "data/final/one_at_a_time_sensitivity.csv")
+timing = oat.loc[oat.parameter == "candidate_split_date"].iloc[0]
+timing_caption = f"{timing.output_at_low_tonnes / 1e6:.3f}–{timing.output_at_high_tonnes / 1e6:.3f} Mt"
+assert timing_caption in slides[35], "D4 timing caption must match the frozen profile"
+for row in oat.itertuples():
+    table_slide = slides[42] if row.parameter in oat.iloc[:5].parameter.values else slides[43]
+    assert f"{row.output_at_low_tonnes / 1e6:.3f} / {row.output_at_high_tonnes / 1e6:.3f}" in table_slide
 for row in oat.itertuples():
     for setting in ["low", "high"]:
         params, date = dict(central), split

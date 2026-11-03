@@ -238,7 +238,7 @@ add(
 </div>
 <svg class="workflow-merge" viewBox="0 0 90 520" role="img" aria-label="Candidate change timing and industrial assumptions both enter the daily mass balance"><defs><marker id="workflow-arrow-head" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#14213d" stroke-width="1.3"/></marker></defs><path d="M0 240 H38 V450 H0 M38 265 H85" fill="none" stroke="#14213d" stroke-width="2" marker-end="url(#workflow-arrow-head)"/></svg>
 <div class="workflow-model"><span class="workflow-model-label">MODELED · DAILY CALCULATION</span><h3>Industrial mass balance</h3><ol><li><strong>Select the load regime</strong><span>Candidate date selects BF1’s<br>assumed before / after load.</span></li><li><strong>Calculate crude steel</strong><span>Hot metal → charge with scrap<br>→ apply metallic yield.</span></li><li><strong>Apply the site ceiling</strong><span>Combine both furnaces;<br>cap each day before summing.</span></li></ol></div>
-<div class="workflow-sum"><span>Monthly<br>aggregation</span><svg viewBox="0 0 85 24" aria-hidden="true"><path d="M0 12 H76 M67 3 L76 12 L67 21" fill="none" stroke="#14213d" stroke-width="2"/></svg></div>
+<div class="workflow-sum"><span>Sum by<br>month</span><svg viewBox="0 0 85 24" aria-hidden="true"><path d="M0 12 H76 M67 3 L76 12 L67 21" fill="none" stroke="#14213d" stroke-width="2"/></svg></div>
 <div class="workflow-total"><span class="workflow-total-label">CONDITIONAL SCENARIO</span><strong>1.16<span>Mt</span></strong><p>Crude steel<br>July–December 2023</p></div>
 </div>
 <p class="workflow-caveat">Change timing is uncertain. Operating loads are assumed; monthly production accuracy is unknown.</p>
@@ -399,7 +399,7 @@ add(
 <div class="conclusion-lines">
 <p><span class="evidence-label measured">MEASURED</span><strong>Satellite observations</strong> · A QA-screened SWIR indicator shows BF1’s early-September decline.</p>
 <p><span class="evidence-label assumed">MODELED</span><strong>Production scenario</strong> · The daily model gives <strong>≈1.16 Mt</strong> under the stated industrial assumptions; the sensitivity analysis identifies which inputs matter most.</p>
-<p><span class="evidence-label inferred">NEXT TEST</span><strong>Validation</strong> · Monthly accuracy needs independent site records; reliable alerts need event and non-event tests.</p>
+<p><span class="evidence-label inferred">NEXT TEST</span><strong>Validation</strong> · Monthly error needs site records; alerts need event and non-event labels.</p>
 </div>
 <blockquote class="final-insight">Heat can roughly date a furnace change. The tonnes came from assumed loads; the imagery only set the date.</blockquote>
 """,
@@ -506,6 +506,37 @@ def reuse(index, prefix, anchor, notes, extra=""):
         '[How likely is a hot state each day?]{.h3}': '[Retrospective optical-state probabilities]{.h3}',
     }
     for old_text, new_text in inherited_edits.items():
+        body = body.replace(old_text, new_text)
+    # Final proofread: clarify inherited wording without editing archived figures.
+    final_edits = {
+        "appendix-c-temporal": {
+            "Block permutation test: 499 draws, blocks of 4 views": "Block permutations: 499 draws; 4- and 8-view blocks",
+        },
+        "appendix-d": {
+            "Satellite observations inform the **date**. Industrial assumptions determine the **tonnes**.": "Satellite observations inform the **candidate date**. Timing and industrial assumptions jointly determine the **tonnes**.",
+        },
+        "appendix-d-original-production": {
+            "Split date: **−0.10 / +0.01 Mt** for the adjusted feature (4.4 kt per day); later raw-B12 dates would add up to +0.3 Mt. Versus both furnaces running all period: ≈ 0.5 Mt less. Extremes are not a confidence interval; see notes.": "Project timing profile: **1.053–1.197 Mt**, using 12 Aug–14 Sep dates (central: 1.158 Mt). At fixed loads, one day changes H2 by ≈ 4.36 kt. The separate no-BF1-reduction stress adds ≈ 0.515 Mt. Scenario extremes are not a confidence interval.",
+        },
+        "appendix-e": {
+            "Changing the candidate date: adjusted feature 13 Aug – 7 Sep": "Retained public comparison: adjusted feature 13 Aug – 7 Sep",
+        },
+        "appendix-e-monthly-swir": {
+            "Dashed line: imagery-only split.": "Dashed line: imagery-only **candidate** split; statistical significance is not established.",
+        },
+        "appendix-f": {
+            "The tonnage matches because it depends only on the split date.": "The tonnage matches because both runs use the same split date and industrial assumptions.",
+        },
+        "appendix-g-plausibility": {
+            "if the boundaries matched": "if reporting boundaries match",
+            "Not used to fit the central case.": "The H1 residual is subtraction, not reported output. Not used to fit the central case.",
+        },
+        "appendix-g-alternatives": {
+            "Rerun on the public archive; pre-registered 2022–23 backtest": "Public-archive rerun; reported 2022–23 backtest (incomplete experiment archive)",
+        },
+    }
+    for old_text, new_text in final_edits.get(anchor, {}).items():
+        assert old_text in body, (anchor, old_text)
         body = body.replace(old_text, new_text)
     appendix(f"{prefix} · {heading}", body + extra, notes, anchor)
 
@@ -705,6 +736,28 @@ reuse(
 
 with (HERE / "data/final/one_at_a_time_sensitivity.csv").open() as f:
     sensitivities = list(csv.DictReader(f))
+input_labels = {
+    "bf2_utilization": "BF2 load",
+    "scrap_fraction_of_metallic_charge": "Scrap share of metallic charge",
+    "bf2_hot_metal_capacity_tpy": "BF2 hot-metal capacity (t/year)",
+    "candidate_split_date": "Candidate split date",
+    "bf1_utilization_before": "BF1 active load",
+    "bf1_hot_metal_capacity_tpy": "BF1 hot-metal capacity (t/year)",
+    "bf1_utilization_after": "BF1 residual load",
+    "metallic_to_crude_yield": "Metallic yield",
+    "steelshop_availability": "Steelshop availability",
+    "steelshop_crude_capacity_tpy": "Site steel ceiling (t/year)",
+}
+
+
+def format_sensitivity_input(parameter, value):
+    if parameter == "candidate_split_date":
+        return value
+    if parameter.endswith("_tpy"):
+        return f"{float(value):,.0f}"
+    return f"{float(value):.0%}"
+
+
 for k, subset in enumerate([sensitivities[:5], sensitivities[5:]]):
     rows = [
         "| Input varied | Low input | High input | H2 at low / high input (Mt) |",
@@ -712,7 +765,7 @@ for k, subset in enumerate([sensitivities[:5], sensitivities[5:]]):
     ]
     for r in subset:
         rows.append(
-            f"| {r['parameter'].replace('_', ' ')} | {r['low_input']} | {r['high_input']} | {float(r['output_at_low_tonnes']) / 1e6:.3f} / {float(r['output_at_high_tonnes']) / 1e6:.3f} |"
+            f"| {input_labels[r['parameter']]} | {format_sensitivity_input(r['parameter'], r['low_input'])} | {format_sensitivity_input(r['parameter'], r['high_input'])} | {float(r['output_at_low_tonnes']) / 1e6:.3f} / {float(r['output_at_high_tonnes']) / 1e6:.3f} |"
         )
     appendix(
         f"E{5 + k} · One-at-a-time endpoints ({k + 1}/2)",
@@ -843,7 +896,7 @@ refs = """
 appendix(
     "G8 · References and dated source records",
     refs
-    + "\nSource URLs, dates and boundary notes: `metadata/sources.csv`; supporting documents: `docs/`. ",
+    + "\nSource URLs, dates and boundary notes: `metadata/sources.csv`; supporting documents: `docs/`.\n\nAnnual-report tables (2022–2024): `data/annual_reporting_context.json` — direct URLs and page locators.",
     "",
     "appendix-g-references",
 )
