@@ -301,27 +301,31 @@ Transition: carry the candidate date into the industrial model to select between
 )
 
 add(
-    "Converting assumed furnace loads into steel output",
-    labels("ASSUMED", "INFERRED")
-    + f"""
-<div class="mass-balance" role="img" aria-label="Daily mass balance: combine furnace hot metal, include scrap, apply yield, then cap site output">
-<div><h3>BF1 + BF2</h3><strong>Hot metal</strong><p>capacity × load / 365</p><small>Per active BF: {hm:,.0f} t/day</small></div><span>→</span>
-<div><h3>Include scrap</h3><strong>Metallic charge</strong><p>hot metal / (1 − {p["scrap_fraction_of_metallic_charge"]:.0%})</p><small>Per active BF: {charge:,.0f} t/day</small></div><span>→</span>
-<div><h3>Apply yield</h3><strong>Crude steel</strong><p>metallic charge × {p["metallic_to_crude_yield"]:.0%}</p><small>Per active BF: {steel:,.0f} t/day</small></div><span>→</span>
-<div><h3>Site ceiling</h3><strong>Daily minimum</strong><p>min(combined steel, ceiling)</p><small>{p["steelshop_crude_capacity_tpy"] * p["steelshop_availability"] / 1e6:.1f} Mt/year / 365</small></div>
+    "From a candidate change to two assumed production regimes",
+    f"""
+<p class="regime-input">From slide 8: early-September candidate → <strong>model switch on 5 September 2023</strong>.</p>
+<div class="regime-comparison">
+<div class="regime-panel"><h3>BEFORE THE CANDIDATE CHANGE</h3><div class="regime-loads"><div class="regime-bf1"><span>BF1 load</span><strong>{p["bf1_utilization_before"]:.0%}</strong></div><div class="regime-bf2"><span>BF2 load</span><strong>{p["bf2_utilization"]:.0%}</strong></div></div><div class="regime-rate"><strong>{steel * 2:,.0f}<span> t/day</span></strong><p>Modeled crude steel</p></div></div>
+<svg class="regime-arrow" viewBox="0 0 60 24" aria-label="Switch between assumed load regimes"><path d="M4 12 H52 M43 3 L52 12 L43 21" fill="none" stroke="#14213d" stroke-width="2"/></svg>
+<div class="regime-panel"><h3>AFTER THE CANDIDATE CHANGE</h3><div class="regime-loads"><div class="regime-bf1"><span>BF1 residual load</span><strong>{p["bf1_utilization_after"]:.0%}</strong></div><div class="regime-bf2"><span>BF2 load</span><strong>{p["bf2_utilization"]:.0%}</strong></div></div><div class="regime-rate"><strong>{post:,.0f}<span> t/day</span></strong><p>Modeled crude steel</p></div></div>
 </div>
-<p class="assumption-line"><strong>ASSUMED</strong> · 2.0 Mt hot metal/year per BF (unverified basis) · 75% active load · BF1 residual load 3% after the split</p>
-<div class="daily-comparison"><div><strong>{steel * 2:,.0f} t/day</strong><span>both furnaces at assumed active load</span></div><div><strong>{post:,.0f} t/day</strong><span>BF1 at assumed residual load; BF2 active</span></div></div>
+<div class="regime-assumption-heading">SHARED INDUSTRIAL ASSUMPTIONS · LOADS ARE NOT ESTIMATED FROM SWIR</div>
+<div class="regime-assumptions"><div><strong>{p["bf1_hot_metal_capacity_tpy"]/1e6:.1f} Mt/year</strong><span>Hot-metal capacity per BF<br>2023 basis unverified</span></div><div><strong>{p["scrap_fraction_of_metallic_charge"]:.0%}</strong><span>Scrap / total<br>metallic charge</span></div><div><strong>{p["metallic_to_crude_yield"]:.0%}</strong><span>Metallic yield</span></div><div><strong>{p["steelshop_crude_capacity_tpy"]*p["steelshop_availability"]/1e6:.1f} Mt/year</strong><span>Effective steelshop ceiling<br>4.0 Mt/year × 90% availability</span></div></div>
+<p class="regime-equation">Steel/day = min[combined hot metal/day × yield / (1 − scrap share), site ceiling/day]</p>
 """
     + caption(
-        "Daily ceiling = assumed 4.0 Mt/year × 90% availability. Combine both furnaces, cap each day, then sum months. The 3% allowance is a scenario input, not measured shutdown production.",
-        "appendix-d",
+        "Capacities, loads and conversion factors are assumed. The BF1 residual of 3% is a scenario convention, not measured shutdown production. Combine both furnaces before the daily cap; it does not bind in this central case. Detailed conversion: Appendix D2.",
+        "appendix-d-daily",
     ),
-    """Mass balance · 80 seconds. Make the word assumed explicit before discussing any number. The model assigns 2 Mt/year hot-metal capacity to each furnace, but the exact 2023 rating and BF2 capacity basis are unverified. Utilization, scrap and yield are scenario choices. The imagery changes only the date at which BF1 utilization moves from 75% to a 3% residual allowance.
+    """Industrial scenario · 80 seconds. Start with the switch at the top. Slide 8 suggests an early-September activity change bracketed by the 4 and 6 September acquisitions. The model uses 5 September as the representative switch date. The satellite does not estimate the operating loads shown here.
 
-Each active furnace gives 2,000,000 × .75 / 365 = 4,109.589 t hot metal per day. Divide by .85 for charge and multiply by .94 for 4,544.722 t steel equivalent. Combine both furnaces before applying the steelshop ceiling of 4,000,000 × .90 / 365 = 9,863.014 t/day. The central scenario never reaches this ceiling. After the split BF1 contributes 181.789 and BF2 4,544.722 t/day, totaling 4,726.511. Daily capping precedes monthly aggregation; low availability can bind on some days.
+Compare the two panels. Before the switch, the scenario assigns 75% load to both furnaces. After it, BF1 receives a 3% residual allowance while BF2 stays at 75%. These configurations give 9,089 and 4,727 modeled tonnes of crude steel per day, respectively. The 3% residual is a modeling convention, not observed output from an idled furnace.
 
-Scrap is a fraction of the total metallic charge, not a percentage added to hot metal. BF attributions are accounting equivalents under common scrap/yield, not separate observed crude-steel streams. Transition: add the daily amounts across each month.""",
+Read the common assumptions below: 2.0 Mt/year per BF on an assumed hot-metal basis, 15% scrap as a share of total metallic charge, 94% metallic yield, and a 3.6 Mt/year effective site ceiling from 4.0 Mt/year times 90% availability. Exact 2023 capacities and the reported BF2 capacity basis remain unverified. These inputs come from the industrial references and the analyst's scenario file, not radiometric calibration.
+
+The equation combines both hot-metal streams, divides by one minus the scrap share, applies yield, and caps total site steel each day. The central cap is 9,863 t/day, above both displayed rates, so neither is capped. Appendix D2 retains the per-furnace 4,110 → 4,835 → 4,545 t/day conversion. Furnace-specific steel equivalents are accounting allocations rather than measured separate steel streams.
+
+Transition: aggregate the capped daily values into monthly scenarios and the six-month total.""",
 )
 
 add(

@@ -933,18 +933,26 @@ body {
 .reveal .control-comparison th { font-size: 20px; }
 .reveal .statistics-copy .main-stat { color: var(--heat); font-size: 49px; font-weight: 600; line-height: 1; margin: 15px 0 20px; }
 .reveal .slides .run-note { font-size: 22px; margin-top: 16px; color: var(--muted); }
-.reveal .mass-balance { display: grid; grid-template-columns: 1fr 32px 1.1fr 32px 1fr 32px 1.1fr; gap: 15px; margin: 50px 0 35px; align-items: start; }
-.reveal .mass-balance > div { border-top: 3px solid var(--rule); padding-top: 20px; }
-.reveal .mass-balance > span { padding-top: 72px; font-size: 34px; color: var(--heat); }
-.reveal .mass-balance h3 { color: var(--heat); font-size: 24px; }
-.reveal .mass-balance strong { font-family: var(--serif); font-size: 34px; display: block; margin: 14px 0; }
-.reveal .mass-balance p { font-size: 23px; }
-.reveal .mass-balance small { font-size: 22px; line-height: 1.4; display: block; }
-.reveal .slides .assumption-line { font-size: 25px; line-height: 1.5; }
-.reveal .assumption-line strong { color: var(--heat); }
-.reveal .daily-comparison { display: flex; gap: 90px; margin-top: 32px; }
-.reveal .daily-comparison strong { font-size: 43px; color: var(--ink); display: block; }
-.reveal .daily-comparison span { font-size: 24px; display: block; margin-top: 8px; }
+.reveal .slides .regime-input { font-size: 27px; margin: 25px 0; }
+.reveal .regime-comparison { display: grid; grid-template-columns: 1fr 60px 1fr; gap: 30px; align-items: center; }
+.reveal .regime-panel { padding: 20px 28px; background: #f0efec; }
+.reveal .regime-panel h3 { font-size: 19px; letter-spacing: .04em; margin: 0 0 18px; }
+.reveal .regime-loads { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 0 0 15px; }
+.reveal .regime-loads span { display: block; font-size: 23px; margin-bottom: 6px; }
+.reveal .regime-loads strong { display: block; font: 600 43px var(--serif); }
+.reveal .regime-bf1, .reveal .regime-bf1 strong { color: var(--heat); }
+.reveal .regime-bf2, .reveal .regime-bf2 strong { color: var(--cool); }
+.reveal .regime-rate { border-top: 1px solid var(--rule); padding-top: 14px; }
+.reveal .regime-rate > strong { font: 600 50px var(--serif); color: var(--ink); }
+.reveal .regime-rate > strong span { font-size: 27px; margin-left: 8px; }
+.reveal .regime-rate p { font-size: 22px; margin: 5px 0 0; }
+.reveal .regime-arrow { display: block; width: 60px; height: 24px; }
+.reveal .regime-assumption-heading { font-size: 18px; letter-spacing: .03em; color: var(--heat); margin: 25px 0 12px; }
+.reveal .regime-assumptions { display: grid; grid-template-columns: 1fr 1fr 1fr 1.25fr; gap: 30px; }
+.reveal .regime-assumptions > div { border-top: 1px solid var(--rule); padding-top: 12px; }
+.reveal .regime-assumptions strong { display: block; font-size: 30px; color: var(--ink); margin-bottom: 8px; }
+.reveal .regime-assumptions span { display: block; font-size: 21px; line-height: 1.4; }
+.reveal .slides .regime-equation { font-size: 24px; line-height: 1.4; margin: 20px 0 15px; }
 .reveal .production-layout { display: grid; grid-template-columns: 1fr 290px; gap: 40px; align-items: center; }
 .reveal .production-total > strong { display: block; font: 600 80px var(--serif); color: var(--heat); }
 .reveal .production-total > span { display: block; font-size: 28px; line-height: 1.4; margin: 15px 0 40px; }

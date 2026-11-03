@@ -74,13 +74,17 @@ For the BF1 case study, the leading split lies between the 4 and 6 September acq
 
 Transition: carry the candidate date into the industrial model to select between assumed before/after BF1 loads.
 
-## 9. From assumed furnace loads to daily steel output {.final-main}
+## 9. From a candidate change to two assumed production regimes {.final-main}
 
-Mass balance · 80 seconds. Make the word assumed explicit before discussing any number. The model assigns 2 Mt/year hot-metal capacity to each furnace, but the exact 2023 rating and BF2 capacity basis are unverified. Utilization, scrap and yield are scenario choices. The imagery changes only the date at which BF1 utilization moves from 75% to a 3% residual allowance.
+Industrial scenario · 80 seconds. Start with the switch at the top. Slide 8 suggests an early-September activity change bracketed by the 4 and 6 September acquisitions. The model uses 5 September as the representative switch date. The satellite does not estimate the operating loads shown here.
 
-Each active furnace gives 2,000,000 × .75 / 365 = 4,109.589 t hot metal per day. Divide by .85 for charge and multiply by .94 for 4,544.722 t steel equivalent. Combine both furnaces before applying the steelshop ceiling of 4,000,000 × .90 / 365 = 9,863.014 t/day. The central scenario never reaches this ceiling. After the split BF1 contributes 181.789 and BF2 4,544.722 t/day, totaling 4,726.511. Daily capping precedes monthly aggregation; low availability can bind on some days.
+Compare the two panels. Before the switch, the scenario assigns 75% load to both furnaces. After it, BF1 receives a 3% residual allowance while BF2 stays at 75%. These configurations give 9,089 and 4,727 modeled tonnes of crude steel per day, respectively. The 3% residual is a modeling convention, not observed output from an idled furnace.
 
-Scrap is a fraction of the total metallic charge, not a percentage added to hot metal. BF attributions are accounting equivalents under common scrap/yield, not separate observed crude-steel streams. Transition: add the daily amounts across each month.
+Read the common assumptions below: 2.0 Mt/year per BF on an assumed hot-metal basis, 15% scrap as a share of total metallic charge, 94% metallic yield, and a 3.6 Mt/year effective site ceiling from 4.0 Mt/year times 90% availability. Exact 2023 capacities and the reported BF2 capacity basis remain unverified. These inputs come from the industrial references and the analyst's scenario file, not radiometric calibration.
+
+The equation combines both hot-metal streams, divides by one minus the scrap share, applies yield, and caps total site steel each day. The central cap is 9,863 t/day, above both displayed rates, so neither is capped. Appendix D2 retains the per-furnace 4,110 → 4,835 → 4,545 t/day conversion. Furnace-specific steel equivalents are accounting allocations rather than measured separate steel streams.
+
+Transition: aggregate the capped daily values into monthly scenarios and the six-month total.
 
 ## 10. The assumed BF1 load reduction roughly halves monthly output {.final-main}
 

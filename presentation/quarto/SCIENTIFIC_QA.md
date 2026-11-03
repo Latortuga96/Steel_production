@@ -103,3 +103,7 @@ Targeted hierarchy change only: short scan explanation at left, larger rank-seri
 ## Slide 8 method before case result
 
 Changed the headline to the general activity-change method and replaced date selection as step three with statistical support checks: BIC against no change, block permutations and mask/feature sensitivity. BF1 is labeled as a case-study output in early September; the 4–6 September acquisition bracket is retained, while the 5 September annotation remains on the unchanged chart as its representative midpoint. Reduced the result-panel typography and updated oral notes. The ranks, dates, statistics and production scenarios are unchanged. No blind-validation claim is introduced.
+
+## Slide 9 two-regime explanation
+
+Replaced the per-furnace formula chain with two explicit site configurations: BF1/BF2 at 75%/75%, then 3%/75%, yielding the unchanged 9,089 and 4,727 modeled t/day. The candidate-derived switch is shown above, while shared capacity/scrap/yield/site-ceiling assumptions appear below. The capacity basis is unverified, loads are not SWIR estimates, and the residual is a convention. A secondary site-level equation explains the calculation; the detailed per-furnace conversion remains in D2. No data, assumptions or model results changed.

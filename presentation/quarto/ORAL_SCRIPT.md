@@ -72,13 +72,13 @@ No event date enters this primary fit, but I knew the reported history, so this 
 
 ## 9 · Daily steel calculation · 8:05–9:55
 
-The imagery supplies the candidate transition date. To calculate tonnes, I assume capacity, load, scrap share and metallic yield.
+The satellite contributes the early-September candidate timing. The model uses 5 September as a representative switch date; it does not derive the displayed load percentages from the imagery.
 
-Walk across the diagram. At 2 million tonnes of hot-metal capacity per year and 75% load, one furnace supplies about 4,110 tonnes of hot metal per day. Scrap represents 15% of the total metallic charge, so I divide by 0.85. Applying a 94% yield gives about 4,545 tonnes of steel equivalent per active furnace per day.
+Compare the two configurations. Before the switch, BF1 and BF2 are both assigned 75% load, giving about 9,089 tonnes of modeled crude steel per day. After the switch, BF1 is assigned a 3% residual load and BF2 remains at 75%, giving about 4,727 tonnes per day. The residual is a scenario allowance, not a measurement of shutdown production.
 
-I combine the two furnace contributions before applying the daily steelshop ceiling. With both at the assumed active load, the total is about 9,089 tonnes per day. After the candidate split, BF1 receives an assumed 3% residual load and BF2 stays at 75%, giving about 4,727 tonnes per day.
+Both configurations use the same industrial assumptions: 2 million tonnes of hot-metal capacity per furnace per year, 15% scrap in the total metallic charge, 94% yield and a 3.6-million-tonne annual effective steelshop ceiling. The capacity basis for 2023 is unverified. Loads, scrap and yield are analyst choices; none was calibrated from SWIR.
 
-The 3% residual is an allowance in the scenario. It is not measured production during an idling event. The exact 2023 capacity basis is also unverified. The model applies the site ceiling every day before adding up the months; the central scenario never reaches it.
+Combine the hot-metal streams, include scrap, apply yield, then cap daily site output. The central ceiling is about 9,863 tonnes per day, so neither displayed rate binds. Appendix D2 retains the detailed per-furnace conversion. The next slide sums the capped daily values into monthly production scenarios.
 
 ## 10 · Monthly trajectory · 9:55–11:10
 
