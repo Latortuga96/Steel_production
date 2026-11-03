@@ -957,18 +957,27 @@ body {
 .reveal .mitigation-table { width: 100%; font-size: 28px; margin-top: 65px; }
 .reveal .mitigation-table td { padding: 28px 20px; vertical-align: top; width: 33%; line-height: 1.4; }
 .reveal .mitigation-table th { padding: 0 20px 20px; color: var(--heat); }
-.reveal .slides .transfer-protocol { font-size: 28px; margin: 35px 0 40px; }
-.reveal .transfer-phases { display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr; gap: 16px; align-items: stretch; margin: 0 0 35px; }
-.reveal .transfer-phase { display: flex; flex-direction: column; border-top: 3px solid var(--rule); padding: 20px 0 0; }
-.reveal .transfer-prepare { border-color: var(--cool); }
-.reveal .transfer-calibrate { border-color: var(--heat); }
-.reveal .transfer-evaluate { border-color: var(--ink); }
-.reveal .transfer-phase-number { font: 600 42px var(--serif); color: var(--heat); margin-bottom: 18px; }
-.reveal .transfer-phase h3 { font-size: 29px; line-height: 1.3; min-height: 78px; margin: 0 0 20px; }
-.reveal .transfer-phase ul { margin: 0 0 28px 21px; padding: 0; }
-.reveal .transfer-phase li { font-size: 25px; line-height: 1.4; margin-bottom: 18px; padding-left: 3px; }
-.reveal .transfer-phase-arrow { width: 60px; height: 24px; align-self: center; }
-.reveal .transfer-deliverable { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 18px; font-size: 24px; font-weight: 600; color: var(--ink); }
+.reveal .slides .transfer-protocol { font-size: 28px; margin: 25px 0 20px; }
+.reveal .transfer-diagram { position: relative; width: 100%; height: 540px; margin: 0 0 15px; }
+.reveal .transfer-connections { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reveal .transfer-box { position: absolute; box-sizing: border-box; padding: 20px 23px; border: 1px solid var(--rule); background: var(--paper, #f7f5f0); }
+.reveal .transfer-box > span { display: block; font-size: 17px; letter-spacing: .05em; color: var(--muted); margin-bottom: 12px; }
+.reveal .transfer-box h3 { font-size: 28px; line-height: 1.25; margin: 0 0 15px; }
+.reveal .transfer-box p { font-size: 24px; line-height: 1.45; margin: 0; }
+.reveal .transfer-data { left: 0; top: 150px; width: 20%; height: 210px; border-top: 3px solid var(--cool); }
+.reveal .transfer-training { left: 28%; top: 40px; width: 26%; height: 210px; border-top: 3px solid var(--heat); background: #f5ede5; }
+.reveal .transfer-freeze { left: 60%; top: 90px; width: 14%; height: 165px; padding: 17px 18px; background: #14213d; border-color: #14213d; }
+.reveal .transfer-freeze h3 { color: #fffdf8; font-size: 26px; margin-bottom: 12px; }
+.reveal .transfer-freeze p { color: #e0e3ea; font-size: 22px; line-height: 1.35; }
+.reveal .transfer-heldout { left: 28%; top: 365px; width: 26%; height: 145px; border-top: 3px solid var(--cool); background: #edf1f4; }
+.reveal .transfer-heldout > span { font-size: 16px; }
+.reveal .transfer-heldout h3 { margin-bottom: 9px; }
+.reveal .transfer-heldout p { font-size: 23px; }
+.reveal .transfer-test-input { position: absolute; left: 56%; top: 393px; font-size: 22px; color: var(--muted); }
+.reveal .transfer-results { left: 79.3333%; top: 210px; width: 20.6667%; height: 280px; border-top: 3px solid var(--heat); }
+.reveal .transfer-results > span { color: var(--heat); }
+.reveal .transfer-results h3 { font-size: 28px; }
+.reveal .transfer-results p { font-size: 24px; line-height: 1.6; }
 .reveal .conclusion-lines { margin-top: 55px; }
 .reveal .conclusion-lines p { font-size: 30px; line-height: 1.5; margin-bottom: 35px; }
 .reveal .final-insight { margin: 45px 0 0; padding: 24px 0 0; border-top: 3px solid var(--heat); border-left: 0; width: 96%; background: none; box-shadow: none; color: var(--ink); font: 36px/1.35 var(--serif); }

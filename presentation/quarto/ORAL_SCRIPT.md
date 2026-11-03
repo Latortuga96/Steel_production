@@ -126,9 +126,9 @@ Those three tests also define how I would evaluate the method at another plant.
 
 ## 15 · Transfer · 16:05–16:55
 
-Reserve the test plant before calibration, then read the workflow from left to right. First, prepare verified site inputs and a consistently screened activity series. Second, use training plants and their production/process records to calibrate the load mapping and detection rules, then freeze the method. Third, evaluate the reserved plant using monthly tonnage error, false alerts and event-detection delay, with missing-data coverage.
+Follow the two paths. Prepare comparable site inputs, then split by plant. The upper branch calibrates the load mapping and detection rules using training plants, then freezes the method. The lower branch keeps the reserved plant out of fitting.
 
-This is a proposed test protocol. The extraction and daily calculations are reusable; cross-site accuracy has not been measured. EAF and DRI need different indicators and production mappings.
+The frozen method and the reserved observations meet only at evaluation. Compare the predictions with independent production and event records: monthly tonnage error, false alerts, event recall and detection delay, with missing-data coverage. This is the proposed test protocol; cross-site performance has not been measured here. EAF and DRI require different indicators and production mappings.
 
 ## 16 · Closing · 16:55–17:40
 

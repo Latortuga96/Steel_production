@@ -114,13 +114,13 @@ Clouds remove observations, seasonal sun angles change reflected radiance, and 2
 
 ## 15. How to test the method at another BF–BOF plant {.final-main}
 
-Transfer test · 60 seconds. Read the proposed protocol from left to right. Reserve the evaluation plant before selecting thresholds, features or load mappings. Training and test plants need clearly matched production boundaries and comparable BF–BOF processes.
+Transfer test · 60 seconds. Follow the data paths. Comparable BF–BOF site inputs are prepared with dated assets, verified capacity units, consistent pixel QA and independent production/process records. Reserve the test plant before fitting any model settings.
 
-First, prepare dated footprints, capacities with verified units, process routes and consistently screened imagery. The output is a site configuration and activity series. Second, calibrate using training plants only: use production/process records for the load mapping, and industrial controls plus non-event periods for seasonality and detection rules. Freeze the method before looking at the held-out outcomes.
+The upper branch uses training plants to calibrate operating-load mappings and choose seasonal/control rules. Freeze thresholds, features and model settings before evaluation. The lower branch keeps the reserved plant out of that fitting. Its observations and outcome records enter only the final test.
 
-Third, evaluate the reserved plant: monthly production errors, false alerts, event recall and detection delay, with missing-data coverage and uncertainty. This phase would produce measured performance; it has not been completed in this study. Reusing extraction and daily accounting does not establish cross-site accuracy. EAF and DRI require different observables and industrial mappings.
+Both paths converge at evaluation: apply the frozen method to the unseen plant, then compare its scenarios and alerts with independent records. Report monthly tonnage errors, event recall, false alerts and detection delay, with missing-data coverage and uncertainty. This diagram describes a proposed protocol, not cross-site performance already established here. Reusable code still needs site-specific scientific checks. EAF and DRI require distinct observables and production mappings.
 
-Transition: return to the observed activity change and the conditional steel scenario.
+Transition: return to the observed BF1 change and the conditional steel scenario.
 
 ## 16. Satellite activity and a conditional 1.16 Mt steel scenario {.final-main}
 

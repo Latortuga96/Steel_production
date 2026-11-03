@@ -87,3 +87,7 @@ Rebuilt slide 8 around the actual date-inference question: one SWIR value per us
 ## Terminology and slide 15 workflow
 
 Replaced the requested English term in live slide prose and notes with specific references to observations, source records or cross-site evaluation. Internal CSS class names remain implementation details. Replaced slide 15’s six-step zigzag with three left-to-right phases: prepare site data, calibrate on training plants, then evaluate the reserved test plant. Each phase names its output. The slide marks this as a proposed protocol and reserves the test plant before calibration. Existing numerical results and scientific qualifications are unchanged.
+
+## Slide 15 data-flow redesign
+
+Replaced the three text columns with an editable diagram: site inputs split into training and reserved-test branches, training produces frozen settings, and both branches enter held-out evaluation. Orthogonal vector arrows terminate at their destination blocks. The slide explicitly describes a proposed protocol; none of its performance metrics are presented as measured results from this project. Updated presenter notes and oral script.

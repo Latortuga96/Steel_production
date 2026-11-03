@@ -424,26 +424,28 @@ Clouds remove observations, seasonal sun angles change reflected radiance, and 2
 add(
     "How to test the method at another BF–BOF plant",
     """
-<p class="transfer-protocol">Proposed protocol · <strong>reserve the test plant before calibration</strong>.</p>
-<div class="transfer-phases">
-<div class="transfer-phase transfer-prepare"><span class="transfer-phase-number">01</span><h3>Prepare the site data</h3><ul><li>Map furnaces and process route.</li><li>Verify footprints, capacity units and production boundaries.</li><li>Apply the same pixel QA and SWIR extraction.</li></ul><div class="transfer-deliverable">Site inputs + activity series</div></div>
-<svg class="transfer-phase-arrow" viewBox="0 0 60 24" aria-hidden="true"><path d="M4 12 H52 M43 3 L52 12 L43 21" fill="none" stroke="#14213d" stroke-width="2"/></svg>
-<div class="transfer-phase transfer-calibrate"><span class="transfer-phase-number">02</span><h3>Calibrate on training plants</h3><ul><li>Fit the load mapping using process and production records.</li><li>Test seasonality and matched industrial controls.</li><li>Freeze thresholds and model settings.</li></ul><div class="transfer-deliverable">Frozen method</div></div>
-<svg class="transfer-phase-arrow" viewBox="0 0 60 24" aria-hidden="true"><path d="M4 12 H52 M43 3 L52 12 L43 21" fill="none" stroke="#14213d" stroke-width="2"/></svg>
-<div class="transfer-phase transfer-evaluate"><span class="transfer-phase-number">03</span><h3>Evaluate on the held-out plant</h3><ul><li>Measure monthly tonnage error.</li><li>Measure false alerts and event-detection delay.</li><li>Report missing data and uncertainty.</li></ul><div class="transfer-deliverable">Measured test performance</div></div>
+<p class="transfer-protocol">Proposed test · <strong>keep one plant out of calibration</strong>.</p>
+<div class="transfer-diagram">
+<svg class="transfer-connections" viewBox="0 0 1500 540" preserveAspectRatio="none" role="img" aria-label="Site data are split by plant. Training plants calibrate a frozen method. The reserved test plant is used only for evaluation with that frozen method."><defs><marker id="transfer-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#14213d" stroke-width="1.3"/></marker></defs><g fill="none" stroke="#14213d" stroke-width="2" marker-end="url(#transfer-arrowhead)"><path d="M300 255 H350 V145 H420"/><path d="M350 255 V435 H420"/><path d="M810 145 H900"/><path d="M1110 155 H1150 V280 H1190"/><path d="M810 435 H1190"/></g></svg>
+<div class="transfer-box transfer-data"><span>01 · PREPARE</span><h3>BF–BOF site data</h3><p>Assets + capacity units<br>SWIR series + pixel QA<br>Production records</p></div>
+<div class="transfer-box transfer-training"><span>02 · CALIBRATE</span><h3>Training plants</h3><p>Fit the load mapping.<br>Set seasonal and control rules.</p></div>
+<div class="transfer-box transfer-freeze"><h3>Freeze method</h3><p>Thresholds +<br>model settings</p></div>
+<div class="transfer-box transfer-heldout"><span>EXCLUDED FROM CALIBRATION</span><h3>Reserved test plant</h3><p>Keep its outcomes out of fitting.</p></div>
+<div class="transfer-test-input">Held-out observations</div>
+<div class="transfer-box transfer-results"><span>03 · EVALUATE</span><h3>Test performance</h3><p>Monthly tonnage error<br>False alerts + delay<br>Event recall<br>Missing-data coverage</p></div>
 </div>
 """
     + caption(
-        "Reuse the extraction and daily accounting code. Test the load mapping and activity interpretation at each site. EAF and DRI require different indicators and production models.",
+        "Reuse the processing code; test the load mapping at each site. EAF and DRI need different indicators and production models.",
         "appendix-g",
     ),
-    """Transfer test · 60 seconds. Read the proposed protocol from left to right. Reserve the evaluation plant before selecting thresholds, features or load mappings. Training and test plants need clearly matched production boundaries and comparable BF–BOF processes.
+    """Transfer test · 60 seconds. Follow the data paths. Comparable BF–BOF site inputs are prepared with dated assets, verified capacity units, consistent pixel QA and independent production/process records. Reserve the test plant before fitting any model settings.
 
-First, prepare dated footprints, capacities with verified units, process routes and consistently screened imagery. The output is a site configuration and activity series. Second, calibrate using training plants only: use production/process records for the load mapping, and industrial controls plus non-event periods for seasonality and detection rules. Freeze the method before looking at the held-out outcomes.
+The upper branch uses training plants to calibrate operating-load mappings and choose seasonal/control rules. Freeze thresholds, features and model settings before evaluation. The lower branch keeps the reserved plant out of that fitting. Its observations and outcome records enter only the final test.
 
-Third, evaluate the reserved plant: monthly production errors, false alerts, event recall and detection delay, with missing-data coverage and uncertainty. This phase would produce measured performance; it has not been completed in this study. Reusing extraction and daily accounting does not establish cross-site accuracy. EAF and DRI require different observables and industrial mappings.
+Both paths converge at evaluation: apply the frozen method to the unseen plant, then compare its scenarios and alerts with independent records. Report monthly tonnage errors, event recall, false alerts and detection delay, with missing-data coverage and uncertainty. This diagram describes a proposed protocol, not cross-site performance already established here. Reusable code still needs site-specific scientific checks. EAF and DRI require distinct observables and production mappings.
 
-Transition: return to the observed activity change and the conditional steel scenario.""",
+Transition: return to the observed BF1 change and the conditional steel scenario.""",
 )
 
 add(
