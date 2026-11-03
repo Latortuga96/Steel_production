@@ -66,6 +66,7 @@ Fonts (Inter, Source Serif 4, JetBrains Mono) load from Google Fonts, so render 
 or install the fonts locally.
 
 The cover names the site and study period, with the presenter below. It does not display an event date.
+Its background is a real B12/B11/B8A composite of the supplied 8 July 2023 acquisition, rendered by `python presentation/quarto/scripts/make_cover_image.py --data data`. The PNG is a display asset with a fixed stretch on a 20 m UTM31N grid, not a temperature product. The source and processing are recorded in the first slide's notes.
 
 ## Correction and evidence scope
 

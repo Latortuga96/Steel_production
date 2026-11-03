@@ -12,6 +12,8 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Vigilance.** Annoncer dès le départ que 1,16 Mt est un scénario conditionnel, pas une mesure validée. Ne pas annoncer une précision que nous ne connaissons pas.
 
+**Image de fond.** Véritable acquisition Sentinel-2 L2A fournie, dossier data/20230708T102601. Composition B12/B11/B8A, affichée sur une grille UTM31N de 20 m avec étirement fixe ; ce sont des fausses couleurs, pas une carte de température. Source : données Sentinel-2 Copernicus fournies pour le test. La transparence et le dégradé servent uniquement à la lisibilité du titre.
+
 **Transition.** Présenter le besoin client et les consignes du test.
 
 ## Slide 2 — Le besoin client et les consignes · 60 s

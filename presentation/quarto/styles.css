@@ -806,7 +806,20 @@ body {
 .reveal .method-caption p { font-size: 24px; line-height: 1.35; }
 
 /* Cover: the subject, site and period carry the hierarchy. */
-.reveal .opening-cover { position: relative; }
+.reveal .opening-cover { position: relative; isolation: isolate; }
+.reveal .opening-cover::before {
+  content: "";
+  position: absolute;
+  inset: -70px -80px;
+  z-index: -1;
+  background: linear-gradient(90deg,
+    #f7f5f0 0%,
+    #f7f5f0 31%,
+    rgba(247,245,240,0.97) 43%,
+    rgba(247,245,240,0.82) 56%,
+    rgba(247,245,240,0.18) 76%,
+    rgba(247,245,240,0.02) 100%);
+}
 .reveal .opening-kicker {
   margin-top: 42px;
   font-size: 21px;
@@ -844,5 +857,9 @@ body {
   border-top: 1px solid var(--rule);
   padding-top: 22px;
   font-size: 24px;
+  color: var(--muted);
+}
+.reveal .opening-meta .opening-image-credit {
+  font-size: 20px;
   color: var(--muted);
 }

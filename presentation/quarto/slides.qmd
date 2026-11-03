@@ -21,13 +21,13 @@ format:
     preview-links: false
     footer: "Fos-sur-Mer · Sentinel-2 · July–December 2023"
 ---
-## {.opening-cover background-color="#F7F5F0"}
+## {.opening-cover background-color="#F7F5F0" background-image="figures/cover_swir.png" background-size="auto 100%" background-position="right center" background-repeat="no-repeat"}
 
 <div class="opening-kicker">QAIrbon · Geospatial data science</div>
 <div class="opening-title">Steel production<br>at Fos-sur-Mer</div>
 <div class="opening-subtitle">A Sentinel-2 feasibility study</div>
 <div class="opening-period">July–December 2023</div>
-<div class="opening-meta"><span>Florian Teste</span><span>Technical assessment</span></div>
+<div class="opening-meta"><span>Florian Teste</span><span class="opening-image-credit">Sentinel-2 L2A · 8 July 2023 · SWIR composite</span></div>
 
 ::: {.notes}
 **Ouverture · 20 s**
@@ -35,6 +35,8 @@ format:
 **À dire.** Je présente une étude de faisabilité sur Fos-sur-Mer, de juillet à décembre 2023. La question est de savoir ce que les images peuvent apporter au suivi industriel, puis ce qui reste nécessaire pour estimer des tonnes.
 
 **Vigilance.** Annoncer dès le départ que 1,16 Mt est un scénario conditionnel, pas une mesure validée. Ne pas annoncer une précision que nous ne connaissons pas.
+
+**Image de fond.** Véritable acquisition Sentinel-2 L2A fournie, dossier data/20230708T102601. Composition B12/B11/B8A, affichée sur une grille UTM31N de 20 m avec étirement fixe ; ce sont des fausses couleurs, pas une carte de température. Source : données Sentinel-2 Copernicus fournies pour le test. La transparence et le dégradé servent uniquement à la lisibilité du titre.
 
 **Transition.** Présenter le besoin client et les consignes du test.
 :::
