@@ -82,7 +82,7 @@ Combine the hot-metal streams, include scrap, apply yield, then cap daily site o
 
 ## 10 · Monthly trajectory · 9:55–11:10
 
-The stacked bars come from those daily calculations. Orange and blue allocate downstream steel equivalents to BF1 and BF2 under the same scrap and yield assumptions. The blast furnaces themselves make hot metal, so these are accounting contributions to the site’s modeled steel total.
+Sum the capped daily model within each calendar month. BF1 changes from its assumed 75% load to 3%; BF2 stays at 75%. The stacked bars come from those daily calculations. Orange and blue allocate downstream steel equivalents to BF1 and BF2 under the same scrap and yield assumptions. The blast furnaces themselves make hot metal, so these are accounting contributions to the site’s modeled steel total.
 
 July and August each give about 282 thousand tonnes. September includes days before and after the split, giving about 159 thousand. The later months are around 142 to 147 thousand tonnes. Summing the six months gives 1.16 million tonnes.
 
@@ -90,13 +90,13 @@ Month lengths explain the small changes in BF2’s contribution. The large decre
 
 ## 11 · Sensitivity · 11:10–12:50
 
-Each bar changes one input between its documented low and high scenario values while holding all other inputs central. The endpoints on the first three bars are totals in million tonnes.
+Start with the BF2 example: 55%, 75% and 90% assumed load give about 0.935, 1.158 and 1.316 Mt, with every other input held central. Then read the five largest spans below in the same way. Each bar joins the low/high-input production outcomes, and the vertical line is the central scenario. These are scenario comparisons, not confidence intervals. All ten factors remain in appendix E7.
 
 BF2 load produces the largest span in this comparison: about 0.935 to 1.316 million tonnes, a difference of roughly 381 thousand tonnes. The timing row gives 1.053 to 1.197 million tonnes, about 144 thousand tonnes apart. Its dates are the project’s exploratory profile endpoints, 12 August and 14 September.
 
 Over these tested ranges, the assumed BF2 load affects tonnage more than the chosen timing range. This comparison does not cover every possible operating scenario. No BF1 reduction throughout the period is a separate structural alternative.
 
-Why 75% for BF2? It is an analyst-chosen central load. The supplied data do not identify absolute utilization. The 55–90% range exposes sensitivity; it is not an observed range or a claim that those bounds contain the truth. Operator records would be needed to justify the central load for this period. None of these bars is a confidence interval.
+Why 75% for BF2? It is an analyst-chosen central load. The supplied data do not identify absolute utilization. The 55–90% range exposes sensitivity; it is not an observed range or a claim that those bounds contain the truth. Operator records would be needed to justify the central load for this period. None of these bars is a confidence interval. If asked about scrap: at fixed hot metal, a larger scrap share increases total metallic charge and hence modeled steel, until any daily site ceiling binds.
 
 The next comparison places this conditional result in its annual reporting context.
 

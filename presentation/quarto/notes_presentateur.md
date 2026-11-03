@@ -86,13 +86,13 @@ The equation combines both hot-metal streams, divides by one minus the scrap sha
 
 Transition: aggregate the capped daily values into monthly scenarios and the six-month total.
 
-## 10. The assumed BF1 load reduction roughly halves monthly output {.final-main}
+## 10. From daily load scenarios to monthly steel totals {.final-main}
 
 Production trajectory · 60 seconds. Read the total above each bar, then explain the split of the two colours. BF2 has slightly different monthly contributions because months have different lengths. September includes four days before the midpoint split and the remaining days at BF1's residual allowance; the continuous daily integration matches the existing model.
 
 The exact H2 result is 1,157,631.587 tonnes, rounded to 1.16 Mt. Orange and blue are steel-equivalent contributions by hot-metal source; the common scrap/yield is attributed pro rata. Where a daily site cap binds, both contributions are reduced by the same factor, preserving the total. No cap binds for central inputs. These components are not separately metered steel streams. Transition: test the assumptions driving this number.
 
-## 11. BF2 load matters most within the tested ranges {.final-main}
+## 11. BF2 load has the largest effect within the tested ranges {.final-main}
 
 Sensitivity · 65 seconds. Each horizontal span recomputes H2 production at documented low and high values of one parameter. The vertical line is the 1.16 Mt central result. BF2 load matters most in this particular one-at-a-time comparison because BF2 contributes throughout the period. Scrap share and capacity also matter. The site nominal ceiling has no effect within its own tested bounds while other inputs remain central; lower availability does bind.
 
@@ -248,54 +248,58 @@ Endpoint values come from the same daily engineering model, not linear scaling. 
 
 Endpoint values come from the same daily engineering model, not linear scaling. See the CSV for parameter IDs, source IDs, exact bounds and exact outputs. Low/high refers to the input value; the timing row can reverse the direction of production change. Unit tests independently recompute every row against engineering_months. The no-reduction structural stress is outside the timing row.
 
-## 45. F1 · Both runs select 5 September with the default mask {#appendix-f .final-appendix visibility="uncounted"}
+## 45. E7 · Sensitivity to all ten tested inputs {#appendix-e-tornado .final-appendix visibility="uncounted"}
+
+Full sensitivity chart retained. Main slide 11 shows its five largest spans; E5 and E6 list all endpoints. BF2 utilization has the largest span only within these tested bounds. Scrap increases modeled steel at fixed hot metal because metallic charge is hot metal divided by one minus the scrap share; a binding site cap can limit that effect.
+
+## 46. F1 · Both runs select 5 September with the default mask {#appendix-f .final-appendix visibility="uncounted"}
 
 Same best split under default masks is a reproducibility check across different grids/cloud masks, not independent validation. The fresh supplied-data pipeline is rerun; committed public observations are recounted. Public eight-block p 0.274 is retained from this prior comparison, as its detailed experiment table is absent.
 
-## 46. F2 · Pixel, sensitivity and reproduction checks {#appendix-f-qa .final-appendix visibility="uncounted"}
+## 47. F2 · Pixel, sensitivity and reproduction checks {#appendix-f-qa .final-appendix visibility="uncounted"}
 
 Full technical quality-assurance material retained. Passing pixel QA or code tests does not validate the production mapping. Numerical reproduction is distinct from observation physics, statistical specificity and external industrial accuracy.
 
-## 47. F3 · Limitations and tests to address them {#appendix-f-limitations .final-appendix visibility="uncounted"}
+## 48. F3 · Limitations and tests to address them {#appendix-f-limitations .final-appendix visibility="uncounted"}
 
 Full ranked limitation table retained, complementing the three priorities in the main narrative. In particular: no monthly labels, reflectance is not calibrated temperature, hot-state probability is not operation, and spatial/temporal confounding remains. Remedies are future work.
 
-## 48. F4 · Supported findings and remaining unknowns {#appendix-f-claims .final-appendix visibility="uncounted"}
+## 49. F4 · Supported findings and remaining unknowns {#appendix-f-claims .final-appendix visibility="uncounted"}
 
 A plausible retrospective change and an auditable conditional scenario are defensible. Exact shutdown day, validated monthly tonnes, known absolute error and reliable weekly alerts are not established.
 
-## 49. F5 · Reproducing the calculations {#appendix-f-reproduce .final-appendix visibility="uncounted"}
+## 50. F5 · Reproducing the calculations {#appendix-f-reproduce .final-appendix visibility="uncounted"}
 
 The pipeline and figure scripts use supplied local data and committed project/public summary tables. No monthly ground truth is fabricated. Full clean-copy reproduction is available through scripts/check_reproduction.py --data data. The final renderer needs installed Chrome and the existing Python Playwright tool; no presentation framework migration was introduced.
 
-## 50. G1 · Annual steel output for the Méditerranée reporting unit {#appendix-g .final-appendix visibility="uncounted"}
+## 51. G1 · Annual steel output for the Méditerranée reporting unit {#appendix-g .final-appendix visibility="uncounted"}
 
 Reporting-unit values are reported, not measured by this study, and unit boundaries may differ. The reference capacity is from 2025 and must not be presented as a verified 2023 BOF nameplate.
 
-## 51. G2 · Reported furnace stops and restarts {#appendix-g-events .final-appendix visibility="uncounted"}
+## 52. G2 · Reported furnace stops and restarts {#appendix-g-events .final-appendix visibility="uncounted"}
 
 December 2022 BF2 idling, April 2023 restart and September 2023 BF1 idling are reported at month precision. The analyst's prior knowledge prevents a blind-validation claim.
 
-## 52. G3 · Annual output and reporting boundaries {#appendix-g-plausibility .final-appendix visibility="uncounted"}
+## 53. G3 · Annual output and reporting boundaries {#appendix-g-plausibility .final-appendix visibility="uncounted"}
 
 The implied H1 quantity is a subtraction conditional on matching reporting boundaries. Its envelope comes from industrial scenarios, not a measured monthly error model.
 
-## 53. G4 · Methods tried and proposed follow-up tests {#appendix-g-alternatives .final-appendix visibility="uncounted"}
+## 54. G4 · Methods tried and proposed follow-up tests {#appendix-g-alternatives .final-appendix visibility="uncounted"}
 
 Additional thermal night observations, high-resolution imagery, SAR and atmospheric plumes are research options, not validated substitutes for site production labels. Steelmaking routes differ; sensor combinations require separate calibration.
 
-## 54. G5 · Regional context {#appendix-g-region .final-appendix visibility="uncounted"}
+## 55. G5 · Regional context {#appendix-g-region .final-appendix visibility="uncounted"}
 
 Original map_region.jpg generated by make_maps.py region(). The new main site view uses supplied data and correctly positioned BF1/BF2 callouts; this wider map preserves regional context.
 
-## 55. G6 · Mapped industrial assets {#appendix-g-site .final-appendix visibility="uncounted"}
+## 56. G6 · Mapped industrial assets {#appendix-g-site .final-appendix visibility="uncounted"}
 
 Original make_maps.py site_views() image retained, including mapped sinter plant and control areas. Sinter plant naming comes from dated OSM source records, not an independent inference from spectral behaviour. Process attribution remains uncertain.
 
-## 56. G7 · Furnace, plant and control polygons {#appendix-g-geometry .final-appendix visibility="uncounted"}
+## 57. G7 · Furnace, plant and control polygons {#appendix-g-geometry .final-appendix visibility="uncounted"}
 
 Generated by make_figures.py from the committed footprint/control geometries. Geometry validity is separate from validation of the activity signal or capacity mapping.
 
-## 57. G8 · References {#appendix-g-references .final-appendix visibility="uncounted"}
+## 58. G8 · References {#appendix-g-references .final-appendix visibility="uncounted"}
 
 Bibliography preserved from the original deck. Refer to metadata/sources.csv for exact dated source URLs and notes. Later references contextualize capacity but do not validate a 2023 monthly trajectory. Source numbers remain stable throughout the deck.

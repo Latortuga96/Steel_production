@@ -1,6 +1,6 @@
 # QAIrbon presentation
 
-English scientific presentation: **17 main slides and 40 technical appendix slides**, 16:9. The investigation runs from the industrial question to satellite evidence, candidate change, conditional tonnes, sensitivity, validation limits, monitoring and transferability.
+English scientific presentation: **17 main slides and 41 technical appendix slides**, 16:9. The investigation runs from the industrial question to satellite evidence, candidate change, conditional tonnes, sensitivity, validation limits, monitoring and transferability.
 
 ## Deliverables
 
@@ -18,7 +18,7 @@ English scientific presentation: **17 main slides and 40 technical appendix slid
 | `review/main-contact-sheet.png` | All 17 main slides |
 | `review/all-contact-*.jpg` | Complete presentation contact sheets |
 | `review/slides/` | Every page at 1600 x 900 |
-| `review/plots/` | Eight generated plot previews |
+| `review/plots/` | Nine generated plot previews |
 | `CHANGELOG.md` | Story and visualization changes |
 | `SCIENTIFIC_QA.md` | Numerical checks and remaining scientific limitations |
 | `FIGURE_INVENTORY.md` | Exact figure generators, inputs and final slide locations |
@@ -57,3 +57,5 @@ The primary model uses the imagery-only BF1 candidate date, then assumed capacit
 The historical BF2 backtest remains a reported result: detailed W1/W2 tables and historical input scenes are not committed. Public eight-block p = 0.274 and full prior public sensitivity endpoints are retained with this limitation stated explicitly. See SCIENTIFIC_QA.md.
 
 Original chart/map scripts remain in `scripts/`: `make_figures.py`, `make_main_activity.py`, `make_maps.py`, `make_cover_image.py`, `backtest_summary.py` and `fetch_public_s2.py`. Rebuilding these optional legacy assets can change historical figure files; the final build deliberately retains them unchanged. Historical fetching/backtest instructions are preserved in `archive/previous_readme.md`.
+
+Main slide 10 annotates September’s four pre-switch and 26 post-switch days. Main slide 11 shows the five largest one-input sensitivity spans; the complete ten-input tornado is retained in appendix E7. Total PDF length is 58 pages.

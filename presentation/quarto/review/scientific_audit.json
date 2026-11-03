@@ -1,10 +1,10 @@
 {
   "status": "passed",
   "original_figures_preserved_and_used": 21,
-  "new_python_figures": 8,
+  "new_python_figures": 9,
   "native_mass_balance": "page 9; quantities calculated from assumptions; screenshot preview supplied",
   "main_slides": 17,
-  "appendix_slides": 40,
+  "appendix_slides": 41,
   "daily_rows": 184,
   "oat_rows_independently_recomputed": 10,
   "central_tonnes": 1157631.5874294925,
@@ -66,7 +66,7 @@
       "generator": "scripts/make_figures.py:240\u2013261 (top-level figure block)",
       "inputs": "Reported 2019\u20132023 unit totals and 2025 reference capacity [1,5]",
       "pages": [
-        50
+        51
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "3d123161ca17988a4b367290376f1da34573a250a4a923a6fbd3fb816577156f"
@@ -146,7 +146,7 @@
       "generator": "scripts/make_figures.py:440\u2013463 (top-level figure block)",
       "inputs": "Project scenarios and reported annual 2.4 Mt; boundary-conditional subtraction",
       "pages": [
-        52
+        53
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "4c1423a955aa943cd1f7fdadb614eeedcbb7a1301c4ab8a3e57e1584616f91b8"
@@ -156,7 +156,7 @@
       "generator": "scripts/make_figures.py:185\u2013239 (top-level figure block)",
       "inputs": "metadata/facilities.geojson; projected facility/control geometry",
       "pages": [
-        56
+        57
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "d3aae5ccb560d3245241aa909ae7b9d0d70413b2f1e95b88e9c208ab2978c534"
@@ -166,7 +166,7 @@
       "generator": "scripts/make_figures.py:262\u2013292 (top-level figure block)",
       "inputs": "Reported industrial event months [3,4]",
       "pages": [
-        51
+        52
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "0ec694d3295736014c97bca5eda7c766d49359915b312c05a96677c537fc494a"
@@ -196,7 +196,7 @@
       "generator": "scripts/make_maps.py:113 (region)",
       "inputs": "Public L2A crops / dated OSM geometry; locator also uses Natural Earth",
       "pages": [
-        54
+        55
       ],
       "status": "retained original image; public pixels not reprocessed",
       "sha256": "1a6439f95fd0d48517b458f2bac4e3dfcc1322b57a64be75847dd322899c32af"
@@ -206,7 +206,7 @@
       "generator": "scripts/make_maps.py:204 (site_views)",
       "inputs": "Public L2A crops / dated OSM geometry; locator also uses Natural Earth",
       "pages": [
-        55
+        56
       ],
       "status": "retained original image; public pixels not reprocessed",
       "sha256": "54d6414b9c114002db5b89dc0a78a640177567e6031d2df4968d04c86e96c62e"
@@ -220,6 +220,16 @@
       ],
       "status": "retained original image; public pixels not reprocessed",
       "sha256": "8a6e4ee6b8bd81fcc540eaeb29dbc4bc0da210f44dea3c02125e76fd2ec0143e"
+    },
+    {
+      "figure": "figures/final/sensitivity_top_five.svg",
+      "generator": "scripts/build_final_figures.py:407 (tornado_main)",
+      "inputs": "Five largest rows from the unchanged one-at-a-time table; same Mt endpoints and central output",
+      "pages": [
+        11
+      ],
+      "status": "new deterministic calculation / plot",
+      "sha256": "2ff1b33c9e94b93859a6023c3f08f2e0bedfe9053bf91b178429f2181a86ed5b"
     },
     {
       "figure": "figures/final/bf1_change_scan.svg",
@@ -259,21 +269,21 @@
         10
       ],
       "status": "new deterministic calculation / plot",
-      "sha256": "d05e588b8105643b01fb26875b4867df31b66e4542399f4e9140c6e7ed4460f4"
+      "sha256": "bc978c15d7a69ba0bcf381784665b8d5c1be763ba9603151dfa1327acfff209e"
     },
     {
       "figure": "figures/final/sensitivity_tornado.svg",
-      "generator": "scripts/build_final_figures.py:339 (tornado)",
+      "generator": "scripts/build_final_figures.py:344 (tornado)",
       "inputs": "Assumption low/base/high bounds + project BF1 exploratory split profile; one input varied at a time",
       "pages": [
-        11
+        45
       ],
       "status": "new deterministic calculation / plot",
       "sha256": "ae8407fa9d22df02815a4bb466799e82326589e03fdffe3b33f625cacfd2a8fa"
     },
     {
       "figure": "figures/final/acquisition_qa_timeline.svg",
-      "generator": "scripts/build_final_figures.py:402 (qa_timeline)",
+      "generator": "scripts/build_final_figures.py:435 (qa_timeline)",
       "inputs": "Frozen supplied-run observations and scene_qa.csv; no public QA pooling",
       "pages": [
         13
@@ -283,7 +293,7 @@
     },
     {
       "figure": "figures/final/site_truecolour_swir.svg",
-      "generator": "scripts/build_final_figures.py:570 (scene_images)",
+      "generator": "scripts/build_final_figures.py:603 (scene_images)",
       "inputs": "Supplied 8 July bands; dated OSM footprints; projected metric display",
       "pages": [
         3
@@ -293,7 +303,7 @@
     },
     {
       "figure": "figures/final/spatial_extraction.svg",
-      "generator": "scripts/build_final_figures.py:570 (scene_images)",
+      "generator": "scripts/build_final_figures.py:603 (scene_images)",
       "inputs": "Actual supplied reference-grid masks and pixel QA; 8 July scene",
       "pages": [
         7
@@ -302,6 +312,6 @@
       "sha256": "912e3ec15ac1c3e098dc08958a3c3a2d51ab5e420724cc3dbdd1e64c8ecfc57b"
     }
   ],
-  "final_pdf_sha256": "7dd9884187dc136dabf95c80497677f2cf0cde2390c84f54a56fd6ae6e0574e2",
+  "final_pdf_sha256": "0066f65857bbc0fe1c3eafc306388ece248e798d816283195ea61246cb709ca4",
   "visual_review": "See SCIENTIFIC_QA.md; automated checks alone do not establish visual or scientific validity."
 }

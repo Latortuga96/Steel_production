@@ -329,19 +329,20 @@ Transition: aggregate the capped daily values into monthly scenarios and the six
 )
 
 add(
-    "The modeled BF1 reduction roughly halves monthly output",
+    "From daily load scenarios to monthly steel totals",
     labels("ASSUMED", "INFERRED")
+    + '<p class="aggregation-lead">Sum the daily model from slide 9: <strong>BF1 load 75% → 3%; BF2 held at 75%.</strong></p>'
     + """
 <div class="production-layout"><div>"""
     + image(
         "final/monthly_furnace_contributions.svg",
-        500,
+        445,
         "Daily-model monthly stacked crude-steel equivalents by furnace with totals 282, 282, 159, 147, 142 and 147 kt",
     )
-    + f"""</div><div class="production-total"><strong>{audit["central_h2_tonnes"] / 1e6:.2f} Mt</strong><span>July–December<br>conditional scenario</span><p>BF1: {audit["bf1_h2_steel_equivalent_tonnes"] / 1000:.0f} kt<br>BF2: {audit["bf2_h2_steel_equivalent_tonnes"] / 1000:.0f} kt</p></div></div>
+    + f"""</div><div class="production-total"><strong>{audit["central_h2_tonnes"] / 1e6:.2f} Mt</strong><span>July–December<br>conditional scenario</span><p>BF1: {audit["bf1_h2_steel_equivalent_tonnes"] / 1000:.0f} kt<br>BF2: {audit["bf2_h2_steel_equivalent_tonnes"] / 1000:.0f} kt</p><p class="month-length-note">BF2 varies with month length, not a changing load.</p></div></div>
 """
     + caption(
-        "Crude-steel equivalents allocated by hot-metal source under common scrap/yield. Site ceiling checked daily; none binds centrally. The bars show modeled steel equivalents; furnace-specific steel output was not measured.",
+        "Monthly output sums capped daily production. September mixes 4 days before and 26 after the candidate switch. Coloured components allocate steel equivalents by hot-metal source; they are not measured furnace-specific steel output.",
         "appendix-d",
     ),
     """Production trajectory · 60 seconds. Read the total above each bar, then explain the split of the two colours. BF2 has slightly different monthly contributions because months have different lengths. September includes four days before the midpoint split and the remaining days at BF1's residual allowance; the continuous daily integration matches the existing model.
@@ -350,16 +351,14 @@ The exact H2 result is 1,157,631.587 tonnes, rounded to 1.16 Mt. Orange and blue
 )
 
 add(
-    "BF2 load drives the largest tested production sensitivity",
-    labels("ASSUMED", "INFERRED")
-    + image(
-        "final/sensitivity_tornado.svg",
-        560,
-        "One-at-a-time production sensitivity using nine documented industrial parameter bounds and the exploratory split-profile timing bounds",
-    )
+    "BF2 load has the largest effect within the tested ranges",
+    '<p class="sensitivity-lead"><strong>Change one input at a time;</strong> keep all others at their central values.</p>'
+    + '<div class="sensitivity-example"><span>BF2 load example</span><div><strong>55%</strong> → 0.935 Mt</div><div><strong>75%</strong> → 1.158 Mt</div><div><strong>90%</strong> → 1.316 Mt</div><span>381 kt full span</span></div>'
+    + image("final/sensitivity_top_five.svg", 410,
+            "Five largest one-input sensitivity spans with production endpoints in Mt and a central 1.16 Mt line")
     + caption(
-        "One input varied at a time; all others fixed at central values. Timing bounds 12 Aug–14 Sep: exploratory project-run split profile, not a confidence interval. A no-reduction stress case is separate. Full endpoint calculations in Appendix E.",
-        "appendix-e",
+        "Bars join modeled outcomes at the tested low/high inputs; the vertical line is the central scenario. These are not confidence intervals. Ranking depends on the chosen bounds; timing uses an exploratory profile. All ten factors: Appendix E7.",
+        "appendix-e-tornado",
     ),
     """Sensitivity · 65 seconds. Each horizontal span recomputes H2 production at documented low and high values of one parameter. The vertical line is the 1.16 Mt central result. BF2 load matters most in this particular one-at-a-time comparison because BF2 contributes throughout the period. Scrap share and capacity also matter. The site nominal ceiling has no effect within its own tested bounds while other inputs remain central; lower availability does bind.
 
@@ -778,6 +777,15 @@ for k, subset in enumerate([sensitivities[:5], sensitivities[5:]]):
         "Endpoint values come from the same daily engineering model, not linear scaling. See the CSV for parameter IDs, source IDs, exact bounds and exact outputs. Low/high refers to the input value; the timing row can reverse the direction of production change. Unit tests independently recompute every row against engineering_months. The no-reduction structural stress is outside the timing row.",
         f"appendix-e-oat-{k + 1}",
     )
+
+appendix(
+    "E7 · Sensitivity to all ten tested inputs",
+    image("final/sensitivity_tornado.svg", 560,
+          "Complete ten-factor one-at-a-time tornado retained with low/high industrial inputs and timing profile")
+    + caption("All other inputs fixed at central values. Scenario spans have no assigned probability. Timing bounds are exploratory, not a confidence interval."),
+    "Full sensitivity chart retained. Main slide 11 shows its five largest spans; E5 and E6 list all endpoints. BF2 utilization has the largest span only within these tested bounds. Scrap increases modeled steel at fixed hot metal because metallic charge is hot metal divided by one minus the scrap share; a binding site cap can limit that effect.",
+    "appendix-e-tornado",
+)
 
 reuse(
     35,

@@ -83,3 +83,7 @@ Changed the headline to the general activity-change method and replaced date sel
 ## Slide 9 two-regime explanation
 
 Replaced the per-furnace formula chain with two explicit site configurations: BF1/BF2 at 75%/75%, then 3%/75%, yielding the unchanged 9,089 and 4,727 modeled t/day. The candidate-derived switch is shown above, while shared capacity/scrap/yield/site-ceiling assumptions appear below. The capacity basis is unverified, loads are not SWIR estimates, and the residual is a convention. A secondary site-level equation explains the calculation; the detailed per-furnace conversion remains in D2. No data, assumptions or model results changed.
+
+## Slides 10–11 reading aids
+
+Slide 10 now links explicitly to the daily loads on slide 9, annotates September’s 4 before/26 after days on its bar, and explains BF2’s month-length variation. Removed the misleading split line between monthly bars. Slide 11 starts with the BF2 low/central/high load example and shows the five largest OAT spans with their production endpoints and central line. The complete ten-factor chart is retained on new appendix E7, alongside existing endpoint tables E5/E6. The deck is now 58 pages: 17 main + 41 appendix. Nine deterministic plots are generated. Numerical inputs, all ten sensitivity rows, monthly totals and the 1.16 Mt scenario are unchanged.

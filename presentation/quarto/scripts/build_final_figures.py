@@ -325,8 +325,13 @@ def production(assumptions, change):
         if a > 20:
             ax.text(i, a / 2, f"{a:.0f}", color="white", ha="center", va="center", fontsize=19)
         ax.text(i, a + b / 2, f"{b:.0f}", color="white", ha="center", va="center", fontsize=19)
-    ax.axvline(1.65, color=MUTED, linestyle=(0, (3, 4)), linewidth=1.2)
-    ax.text(1.75, 322, "5 Sep candidate split", fontsize=17, color=MUTED)
+    september = daily[daily.month == "2023-09"]
+    before_days = int((pd.to_datetime(september.date) < pd.Timestamp(change["change_date"])).sum())
+    after_days = len(september) - before_days
+    ax.annotate(f"September: {before_days} days before\n+ {after_days} days after",
+                xy=(2.25, first[2] + second[2] + 3), xytext=(2.55, 288),
+                fontsize=18, color=INK, ha="left",
+                arrowprops={"arrowstyle": "->", "color": MUTED, "lw": 1.4})
     ax.set_xticks(x, MONTHS)
     ax.set_ylim(0, 345)
     ax.set_ylabel("Conditional crude-steel output (kt/month)")
@@ -397,6 +402,34 @@ def tornado(assumptions, change):
     style(ax, "x")
     save(fig, "sensitivity_tornado")
     return frame
+
+
+def tornado_main(frame):
+    """Five largest frozen OAT spans, retaining production endpoints and central line."""
+    selected = frame.head(5).copy()
+    assert selected.parameter.tolist() == ["bf2_utilization", "scrap_fraction_of_metallic_charge",
+        "bf2_hot_metal_capacity_tpy", "candidate_split_date", "bf1_utilization_before"]
+    names = ["BF2 load · 55–90%", "Scrap share · 10–25%", "BF2 capacity · 1.8–2.2 Mt/year",
+             "Candidate date · 12 Aug–14 Sep", "BF1 active load · 55–90%"]
+    fig, ax = plt.subplots(figsize=(13.3,4.8))
+    center = float(selected.central_output_tonnes.iloc[0]) / 1e6
+    for y, row in enumerate(selected.itertuples()):
+        color = TIMING if row.kind == "satellite_timing" else BF1
+        lo, hi = row.minimum_output_tonnes / 1e6, row.maximum_output_tonnes / 1e6
+        ax.barh(y,hi-lo,left=lo,color=color,alpha=.62,height=.5)
+        ax.plot([lo,hi],[y,y],"|",color=color,markersize=15,markeredgewidth=2)
+        ax.text(lo-.008,y,f"{lo:.3f}",ha="right",va="center",fontsize=18)
+        ax.text(hi+.008,y,f"{hi:.3f}",ha="left",va="center",fontsize=18)
+    ax.axvline(center,color=INK,lw=1.8)
+    ax.text(center+.006,-.65,f"central {center:.2f} Mt",fontsize=18)
+    ax.set_yticks(range(5),names,fontsize=19)
+    ax.invert_yaxis()
+    ax.set_xlim(.90,1.36)
+    ax.set_xlabel("July–December modeled steel (Mt)",fontsize=19)
+    ax.tick_params(labelsize=18)
+    style(ax,"x")
+    ax.tick_params(axis="y", pad=25)
+    save(fig,"sensitivity_top_five")
 
 
 def qa_timeline(observations, qa):
@@ -699,6 +732,7 @@ def main():
     contrast = hot_pixel_comparison(public, public_summary["changes"]["bf1"]["change_date"])
     daily, monthly = production(assumptions, changes["bf1"])
     sensitivity = tornado(assumptions, changes["bf1"])
+    tornado_main(sensitivity)
     coverage = qa_timeline(project, qa)
     masks = scene_images(args.data)
     tests = json.loads((ROOT / "outputs/test_summary.json").read_text())

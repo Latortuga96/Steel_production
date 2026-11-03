@@ -125,6 +125,7 @@
     "hot_pixel_contrast",
     "monthly_furnace_contributions",
     "sensitivity_tornado",
+    "sensitivity_top_five",
     "acquisition_qa_timeline",
     "site_truecolour_swir",
     "spatial_extraction"

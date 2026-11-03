@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "comparison": "Two consecutive builds on identical inputs; all eight SVGs and eight PNGs match byte for byte",
+  "comparison": "Two consecutive builds on identical inputs; all nine SVGs and nine PNGs match byte for byte",
   "command": [
     "C:\\Users\\flo28\\Downloads\\technical_test_DS_2\\.venv\\Scripts\\python.exe",
     "presentation\\quarto\\scripts\\build_final_figures.py",
@@ -12,7 +12,8 @@
     "presentation/quarto/figures/final/activity_timeseries.svg": "2dccfb228e19b05f4578324ab4a832b0436e9709a36d1456c5f8533a0c5fc052",
     "presentation/quarto/figures/final/bf1_change_scan.svg": "7de609593522babcf838a9784d75f2ad8b61b1a821163c572930e952b9627b48",
     "presentation/quarto/figures/final/hot_pixel_contrast.svg": "974862d7d498d19de48d5e773051a300a0f4ac9cf3852d81f5b6a20b057e222c",
-    "presentation/quarto/figures/final/monthly_furnace_contributions.svg": "d05e588b8105643b01fb26875b4867df31b66e4542399f4e9140c6e7ed4460f4",
+    "presentation/quarto/figures/final/monthly_furnace_contributions.svg": "bc978c15d7a69ba0bcf381784665b8d5c1be763ba9603151dfa1327acfff209e",
+    "presentation/quarto/figures/final/sensitivity_top_five.svg": "2ff1b33c9e94b93859a6023c3f08f2e0bedfe9053bf91b178429f2181a86ed5b",
     "presentation/quarto/figures/final/sensitivity_tornado.svg": "ae8407fa9d22df02815a4bb466799e82326589e03fdffe3b33f625cacfd2a8fa",
     "presentation/quarto/figures/final/site_truecolour_swir.svg": "d6367b0262b93410c3551f4f6ddff57e085439d7b1c67957bf7449733fcbeae5",
     "presentation/quarto/figures/final/spatial_extraction.svg": "912e3ec15ac1c3e098dc08958a3c3a2d51ab5e420724cc3dbdd1e64c8ecfc57b",
@@ -20,7 +21,8 @@
     "presentation/quarto/review/plots/activity_timeseries.png": "34004d893894ac04fb95ed64a4c88581a5c1d8296d036435a854cfd96d67b18f",
     "presentation/quarto/review/plots/bf1_change_scan.png": "52162783c083bf209332457a429c0ec4e2d1ce12d91634562be8209ff9bb05a2",
     "presentation/quarto/review/plots/hot_pixel_contrast.png": "a205187e0688fee8d4ef30c4a8fa086a6f7f4e86820d8a36eddd01630ccf5b01",
-    "presentation/quarto/review/plots/monthly_furnace_contributions.png": "0251aaac63efa742a0407ba08e00d3296fe15ee19f68721f631fe6e04168455e",
+    "presentation/quarto/review/plots/monthly_furnace_contributions.png": "c8a628853cac89caff6e2b2226c3b07f7bb3a76e65481cf5c1b2fbd418baef1e",
+    "presentation/quarto/review/plots/sensitivity_top_five.png": "656bdbb44f6fd6c00621367da0dd34c040e8a235b35a7ca8ca280ede46a5c396",
     "presentation/quarto/review/plots/sensitivity_tornado.png": "c2aa7efcb9c06fdda6181f9413ad592fdf4152a968d053995fd665558d7bf7db",
     "presentation/quarto/review/plots/site_truecolour_swir.png": "37d4bbf3cedce5d9537bc4175552e56b82b66ab13a6796318720503e98b25fd1",
     "presentation/quarto/review/plots/spatial_extraction.png": "c1906b8f50201782f039854aa1838093aef696ab377ba71102cce1b469985853"

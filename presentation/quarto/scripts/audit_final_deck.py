@@ -102,6 +102,7 @@ for relative, expected in baseline.items():
     )
 
 new = {
+    "sensitivity_top_five": ("tornado_main", "Five largest rows from the unchanged one-at-a-time table; same Mt endpoints and central output"),
     "bf1_change_scan": ("change_explanation", "Frozen supplied-image BF1 contrasts, average ranks / n, existing candidate date and fitted mean ranks"),
     "activity_timeseries": (
         "time_series",
@@ -182,7 +183,7 @@ for relative, expected_hash in reproduction["source_code_sha256"].items():
     )
 shutil.copyfile(ROOT / "outputs/clean_reproduction.json", HERE / "review/clean_reproduction.json")
 layout = json.loads((HERE / "review/layout_qa.json").read_text())
-assert layout["pdf_pages"] == len(slides) == 57 and layout["main_slides"] == 17
+assert layout["pdf_pages"] == len(slides) == 58 and layout["main_slides"] == 17
 for key in [
     "missing_images",
     "broken_internal_links",
@@ -192,7 +193,7 @@ for key in [
 ]:
     assert not layout[key], key
 with fitz.open(HERE / "slides-preview.pdf") as pdf:
-    assert len(pdf) == 57
+    assert len(pdf) == 58
     assert "Watching a Steel Plant" in pdf[0].get_text()
     assert "1.16 Mt" in pdf[9].get_text()
     assert "0.056" in pdf[7].get_text()
@@ -200,7 +201,7 @@ with fitz.open(HERE / "slides-preview.pdf") as pdf:
     assert "1.07" in pdf[38].get_text()
     # Chrome emits named internal destinations, not necessarily LINK_GOTO.
     links = pdf[16].get_links()
-    assert {x.get("page") for x in links} >= {17, 48, 56}
+    assert {x.get("page") for x in links} >= {17, 49, 57}
 
 assert sum(".final-main" in p.split("\n")[0] for p in slides) == 17
 assert all('visibility="uncounted"' in p.split("\n")[0] for p in slides[17:])
@@ -210,7 +211,7 @@ assert (
     in source
 )
 assert "**À dire" not in source and "**Vigilance" not in source
-for n in range(1, 58):
+for n in range(1, 59):
     assert (HERE / f"review/slides/slide-{n:02}.png").is_file()
 shutil.copyfile(
     HERE / "review/slides/slide-09.png", HERE / "review/plots/industrial_mass_balance.png"
@@ -244,7 +245,7 @@ result = {
     "new_python_figures": len(new),
     "native_mass_balance": "page 9; quantities calculated from assumptions; screenshot preview supplied",
     "main_slides": 17,
-    "appendix_slides": 40,
+    "appendix_slides": 41,
     "daily_rows": len(daily),
     "oat_rows_independently_recomputed": len(oat),
     "central_tonnes": float(expected.sum()),
@@ -258,5 +259,5 @@ result = {
     json.dumps(result, indent=2) + "\n", encoding="utf-8"
 )
 print(
-    f"Audit passed: {len(baseline)} original figures preserved/used, {len(new)} new charts, 17+40 slides, 184 daily rows, {len(oat)} sensitivity rows, 45 tests and 11 reproduced tables."
+    f"Audit passed: {len(baseline)} original figures preserved/used, {len(new)} new charts, 17+41 slides, 184 daily rows, {len(oat)} sensitivity rows, 45 tests and 11 reproduced tables."
 )
