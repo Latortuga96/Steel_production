@@ -1066,3 +1066,17 @@ body {
 
 .reveal .qa-appendix-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin: 25px 0; }
 .reveal .qa-appendix-facts p { font-size: 25px; line-height: 1.5; margin: 0; }
+
+/* Acquisition calendar and plain-language validation questions. */
+.reveal .slides .cadence-summary { font-size: 28px; margin: 25px 0 22px; }
+.reveal .cadence-summary strong { color: var(--cool); }
+.reveal .cadence-reading { display: grid; grid-template-columns: 360px 1fr; gap: 35px; border-top: 1px solid var(--rule); padding-top: 20px; margin: 15px 0 20px; font-size: 27px; }
+.reveal .cadence-reading p { font-size: 26px; line-height: 1.45; margin: 0; }
+.reveal .slides .validation-lead { font-size: 30px; margin: 30px 0; }
+.reveal .validation-questions { width: 100%; font-size: 27px; table-layout: fixed; margin: 0 0 30px; }
+.reveal .validation-questions thead th { color: var(--muted); font-size: 22px; padding: 15px 18px; font-weight: 500; }
+.reveal .validation-questions th:first-child { width: 32%; }
+.reveal .slides .validation-questions tbody th { color: var(--ink); font-size: 29px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.reveal .slides .validation-questions td { font-size: 27px; }
+.reveal .slides .validation-questions td, .reveal .slides .validation-questions tbody th { padding: 27px 18px; line-height: 1.45; vertical-align: middle; border-bottom: 1px solid var(--rule); }
+.reveal .slides .validation-bottom { border-left: 4px solid var(--heat); padding: 15px 22px; font-size: 29px; line-height: 1.4; margin: 28px 0; }

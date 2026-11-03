@@ -1,0 +1,289 @@
+{
+  "language": "en",
+  "description": "Canonical speaker notes. Main speech is timed; optional answers are outside the main schedule. Appendix answers are for questions only.",
+  "main": [
+    {
+      "slide": 1,
+      "seconds": 30,
+      "say": "This study asks what Sentinel-2 can tell us about steel production at Fos-sur-Mer from July to December 2023. I use satellite observations to examine activity changes, then combine candidate timing with stated industrial assumptions to calculate production scenarios. The imagery does not directly measure steel tonnage.",
+      "point_to": "The site and study period on the cover.",
+      "if_asked": "The background is the supplied 8 July 2023 B12/B11/B8A composite on a 20 m display grid. It is not a temperature map.",
+      "transition": "The industrial question starts with the missing monthly production records."
+    },
+    {
+      "slide": 2,
+      "seconds": 60,
+      "say": "QAIrbon needs production estimates when monthly operator figures are unavailable. The site has two blast furnaces feeding an integrated steelworks. BF means blast furnace; BOF is the downstream basic oxygen steelmaking route. The target here is crude steel, although the satellite observes activity around upstream furnaces.\n\nThe timeline gives the reported context: BF2 idled in December 2022 and restarted in April 2023; BF1 was reportedly idled in September 2023. These reports give months, not exact event days. I knew that history, but did not supply event dates to the primary image-based fit. This remains a retrospective study. No monthly site production records are available to measure tonnage error.",
+      "point_to": "Read the timeline in date order; distinguish the July–December target window from earlier context.",
+      "if_asked": "Do not describe the annual 2.4 Mt reporting-unit total as monthly site ground truth. Reported dates enter historical search-window context and the separate annual-constrained exercise, so those are not blind validation either.",
+      "transition": "First, locate the two assets and compare what the satellite sees."
+    },
+    {
+      "slide": 3,
+      "seconds": 55,
+      "say": "Fos-sur-Mer is on the Mediterranean coast of France. These panels show the same supplied acquisition on 8 July: true colour on the left, and a shortwave-infrared false-colour composite on the right. The furnace outlines come from dated OpenStreetMap records.\n\nVery hot materials can stand out in SWIR, which makes these bands useful for inspecting industrial activity. Reflected sunlight and surface properties also affect brightness. The bright features near the mapped furnaces may include hot-material handling. Their presence does not by itself establish furnace operation, temperature or production.",
+      "point_to": "Point to BF1 and BF2 in both panels, then the Why SWIR inset.",
+      "if_asked": "The SWIR display channels are red B12, green B11 and blue B8A. The imagery and footprints are projected for display with metric scale bars. OSM provides asset labels, not operating-state measurements.",
+      "transition": "Now compare the same neighbourhoods across acquisition dates."
+    },
+    {
+      "slide": 4,
+      "seconds": 55,
+      "say": "Read each row across the dates: BF1 above, BF2 below. The displayed channels are red B12, green B11 and blue B8A, with fixed scaling across dates. This is a three-band colour composite; the B12 minus B11 indicator is calculated separately.\n\nBright BF1 detections become less frequent after early September. BF2 remains intermittently bright. The strong BF1 observation on 14 October is retained: BF1 is not permanently optically dark after the candidate change. These eight images illustrate the pattern; they are not the complete observation series.",
+      "point_to": "Show the dates and the October BF1 exception; distinguish the mapped outlines from nearby bright pixels.",
+      "if_asked": "These chips come from the retained public-archive rendering. Fixed channel upper stretches are 0.55/0.45/0.40; each chip spans 380 m. A bright feature can lie near or outside the extraction zone.",
+      "transition": "The next chart includes all usable observations from that public rerun."
+    },
+    {
+      "slide": 5,
+      "seconds": 70,
+      "say": "Both furnace panels use the same scale. Each point is a usable view from the public rerun. Filled points contain at least one threshold-defined hot pixel; hollow points do not. The dashed line is the selected candidate date, while the shaded September month comes from the reported event history.\n\nAt this split, BF1's median contrast falls from 0.096 to 0.014. BF2 remains variable, and its own scan prefers no single change. Its median also falls at the BF1 split, so I am not claiming that BF2 is unchanged in every respect. The horizontal segments are sample medians, not a continuous reconstruction.\n\nThe supplied-image run has different medians and usable counts. I keep the runs separate; both cover the same acquisition period.",
+      "point_to": "Read the shared scale, marker key and October BF1 point before discussing the medians.",
+      "if_asked": "Public BF1/BF2 usable counts are 51/50, with 50 joint dates. Supplied counts are 57/58, with 57 joint dates; BF1 medians are 0.055/0.013. Default masks select the same candidate date, but this is not independent industrial validation.",
+      "transition": "The workflow connects those satellite observations with the industrial assumptions needed for tonnes."
+    },
+    {
+      "slide": 6,
+      "seconds": 55,
+      "say": "There are two inputs on the left. The upper block contains satellite observations and inferred candidate timing. The lower block contains assumed capacities, loads, scrap, yield and the site ceiling.\n\nBoth enter the daily industrial calculation. The date selects which assumed BF1 load regime applies; it does not estimate the load percentage. The model converts hot metal to steel, combines the furnaces and applies the daily site cap. Monthly aggregation gives the 1.16 Mt six-month scenario at the right. Both the timing and the industrial assumptions affect that total. Its monthly accuracy is unknown.",
+      "point_to": "Trace both left inputs into the dark central block, then follow the monthly-aggregation arrow.",
+      "if_asked": "BF2 stays at its assumed central load throughout the primary scenario. The optical-state HMM is a separate diagnostic and does not generate the primary load values.",
+      "transition": "The first calculation is the local SWIR indicator."
+    },
+    {
+      "slide": 7,
+      "seconds": 70,
+      "say": "The white polygon is the mapped furnace building. The orange target extends 40 metres beyond it. The blue local-background ring runs from 80 to 180 metres, excluding nearby buildings, water and invalid pixels.\n\nFor each accepted date, I average the three largest target B12 minus B11 values and subtract the ring median of that same difference. A target needs at least 80% clear pixels after cloud and pixel-quality screening.\n\nThe difference identifies B12 contrast relative to B11; the ring subtraction adjusts for the local background. This is an exploratory radiometric indicator, not a calibrated temperature, operating probability or load measurement. Solar reflection, seasonality, processing effects and nearby hot material can still affect it.",
+      "point_to": "Trace target, ring and exclusions, then the formula and 80% acceptance rule.",
+      "if_asked": "The displayed supplied-grid counts are 40/40 and 43/43. The retained public masks have 44/46 target pixels because their grid differs. B12−B11 has not been shown superior to TOA-radiance alternatives; do not claim that differencing removes all solar/background effects.",
+      "transition": "Repeating this extraction produces the series used by the change scan."
+    },
+    {
+      "slide": 8,
+      "seconds": 105,
+      "say": "This slide explains the change-detection method; the BF1 date is its case-study output. First, rank the SWIR values to reduce the influence of extreme magnitudes. The chart shows the 57 supplied-run ranks divided by 57, not the original SWIR amplitude. The earlier raw-value plot used the separate public rerun.\n\nSecond, scan possible before/after splits, requiring at least eight usable observations on each side. Fit the two mean rank levels and choose the split with the lowest within-segment squared loss. Third, compare that model with no change using BIC, run block permutations and examine mask/feature sensitivity.\n\nFor BF1, the leading split lies between the 4 and 6 September acquisitions. The graph marks 5 September as a representative midpoint, not an observed shutdown time. The BIC gain is 9.2; p-values are 0.056 and 0.122 with four- and eight-view blocks. Statistical significance is not established, and controls also show changes. No event date entered this fit, but the known history prevents a blind-validation claim.",
+      "point_to": "Follow steps 1–3; identify the dots, fitted mean-rank lines and candidate annotation. Then read the smaller case-study and interpretation panels.",
+      "if_asked": "Average ranks preserve ties, not amplitudes. Each of 499 block permutations repeats the full admissible date scan; this addresses the scan under an approximate block-exchangeable null, not all mask/feature selection or seasonal confounding. Public hot-pixel and control results remain in C7. Controls have their own November split dates.",
+      "transition": "The next model uses the candidate calendar date to select between assumed loads."
+    },
+    {
+      "slide": 9,
+      "seconds": 100,
+      "say": "The date from the previous analysis selects a model regime; it does not supply the load percentages. The model uses 5 September as its representative switch date.\n\nBefore it, BF1 and BF2 are both assigned 75% load, giving about 9,089 tonnes of modeled crude steel per day. After it, BF1 receives a 3% residual allowance and BF2 remains at 75%, giving about 4,727 tonnes per day. The residual is a scenario convention, not observed shutdown production.\n\nBoth cases use 2.0 Mt of hot-metal capacity per furnace per year, 15% scrap in total metallic charge and 94% yield. The exact 2023 capacity basis is unverified. Loads and conversion factors are analyst assumptions, not values calibrated from SWIR.\n\nCombine the hot-metal streams, include scrap, apply yield, then cap daily site steel output. The effective ceiling is 3.6 Mt/year, about 9,863 tonnes per day; neither displayed central rate reaches it.",
+      "point_to": "Compare BF1 and BF2 across the two panels before reading their shared assumptions and the secondary equation.",
+      "if_asked": "The ceiling is 4.0 Mt/year × 90% assumed availability. Scrap is a fraction of metallic charge, so divide hot metal by 0.85; do not add 15% of hot metal. D2 retains the per-active-BF 4,110 → 4,835 → 4,545 t/day example.",
+      "transition": "Sum those capped daily rates within each calendar month."
+    },
+    {
+      "slide": 10,
+      "seconds": 85,
+      "say": "These monthly bars sum the daily model from slide 9. Orange and blue allocate downstream steel equivalents to the two hot-metal sources; blast furnaces themselves make hot metal, not separate streams of crude steel.\n\nJuly and August each give about 282 kt. September is a mixed month: four days use the before-switch regime and 26 use the residual BF1 regime, giving about 159 kt. October to December are about 142–147 kt.\n\nBF2 remains at the assumed 75% load throughout. Its contribution changes between 136 and 141 kt because the months have 30 or 31 days, not because imagery estimated different loads. Summing the six months gives 1.16 Mt, with about 321 kt attributed to BF1 and 836 kt to BF2. These are conditional model outputs.",
+      "point_to": "Read the September annotation, monthly totals and the six-month total. Keep the contribution colours consistent with slide 9.",
+      "if_asked": "The central calendar-date scenario has 66 days before the switch and 118 after, totaling 184. The precise H2 result is 1,157,631.587 t. Rounded BF1/BF2 contributions need not add exactly to the rounded total. No daily central cap binds; binding cases allocate capped equivalents pro rata.",
+      "transition": "Now vary the assumptions to see which inputs change that total most."
+    },
+    {
+      "slide": 11,
+      "seconds": 105,
+      "say": "Start with the BF2 example. Holding all other inputs central, changing assumed load from 55% to 75% to 90% gives about 0.935, 1.158 and 1.316 Mt. The full low-to-high span is 381 kt.\n\nRead the five bars below the same way: vary one input between its documented bounds and keep all others fixed. Endpoints are modeled production totals; the vertical line is the central 1.16 Mt scenario. These are not confidence intervals.\n\nBF2 load has the largest effect within these tested ranges. Varying the candidate date between 12 August and 14 September gives 1.053–1.197 Mt, a span of about 144 kt. Those dates are an exploratory profile, not validated event-date bounds. The ranking depends on the selected ranges.\n\nThe remaining factors and complete tornado are in E7, with exact endpoint tables in E5/E6. A scenario with no BF1 reduction at all is a separate structural stress, outside this timing row.",
+      "point_to": "Read one example before comparing bar lengths; distinguish low/high input values from their production endpoints.",
+      "if_asked": "381 kt is a full span, not ±381 kt, ±33% or a prediction error. More scrap increases modeled metallic charge at fixed hot metal, until a site cap binds. The 75% BF2 load is an analyst choice; operator records are needed to calibrate it.",
+      "transition": "The annual report provides an external comparison, with an important boundary qualification."
+    },
+    {
+      "slide": 12,
+      "seconds": 60,
+      "say": "The two large numbers have different roles: 2.40 Mt is a published full-year reporting-unit total, while 1.16 Mt is our July–December site scenario. Their boundaries have not been shown to match.\n\nThe smaller 1.24 Mt is just 2.40 minus 1.16, conditional on common boundaries. It is not an independent estimate for January–June. The annual report supplies context, but even an exact annual match could hide monthly errors. The primary scenario was not fitted to the annual total.",
+      "point_to": "Read reported versus modeled labels first, then the smaller conditional subtraction.",
+      "if_asked": "The published Méditerranée reporting unit may not match the modeled site boundary; equivalence has not been established. The separate annual-constrained experiment is not the primary scenario. The later 4.0 Mt/year capacity reference comes from 2025, not a confirmed exact 2023 rating.",
+      "transition": "Monitoring also depends on when usable observations arrive."
+    },
+    {
+      "slide": 13,
+      "seconds": 75,
+      "say": "The calendar shows why acquisition frequency alone is not enough. Each vertical tick is an acquired image. Coloured dots pass the pixel quality checks for each furnace; the bottom row keeps dates usable for both. Crosses and squares are rejected or missing observations, not inactive furnaces.\n\nOf 73 supplied acquisitions, 57 are jointly usable. Their median gap is three days, but the October gap reaches ten days. Monthly usable counts also fall from thirteen in July to seven in November. These describe this collection, not guaranteed future coverage.\n\nThe retrospective scan needs eight usable observations on each side. Collecting eight future views takes a median 24.4 days at eligible starts, about 3.5 weeks. That is collection time, not measured alert delay. Weekly review remains a proposal.",
+      "point_to": "Read acquired ticks, the two furnace QA rows and the joint-pass row. Point to the ten-day October gap, then the collection-time statement below.",
+      "if_asked": "The usable-gap 90th percentile is five days. Historical reported gaps reached 22 days; those inputs were not fully reproduced here. A causal replay with independent event/non-event labels is needed to measure delays, misses and false alerts.",
+      "transition": "To judge performance, we need independent records for three separate questions."
+    },
+    {
+      "slide": 14,
+      "seconds": 70,
+      "say": "The table asks what would make each part of this study testable.\n\nFirst: did activity really change? Compare detected changes with dated furnace events and periods when nothing happened. Count missed events and false alerts, and measure delay using a causal replay. Matched industrial controls help check specificity.\n\nSecond: are our assumed loads realistic? Compare them with measured furnace output, scrap and yield. Any calibrated activity-to-load mapping must then work on separate data. SWIR may not identify every industrial input.\n\nThird: how far are the tonnes from reality? Compare estimated and independently reported monthly steel for the same site boundary. Calculate absolute errors and signed bias against simple baselines. Without those monthly records, the error on our 1.16 Mt scenario remains unknown. These checks are proposed work.",
+      "point_to": "Read one row at a time from question to records to check. Finish with the sentence stating that tonnage error is unknown.",
+      "if_asked": "MAE is mean absolute error, RMSE is root mean squared error, and bias is the mean signed prediction error. Monthly totals cannot supply exact shutdown labels. More sensors are useful only if they improve these independent tests.",
+      "transition": "The next diagram reserves a whole plant for that evaluation."
+    },
+    {
+      "slide": 15,
+      "seconds": 80,
+      "say": "Follow the two paths. Prepare comparable BF–BOF site inputs, then reserve the evaluation plant before fitting anything. The upper branch uses training plants to calibrate loads and seasonal/control rules, then freezes thresholds, features and model settings. The lower branch keeps the reserved plant's outcomes out of calibration.\n\nThe frozen method and the held-out observations meet at evaluation. Compare scenarios and alerts with independent records: monthly tonnage error, false alerts, event recall, delay and missing-data coverage.\n\nThe required production records are not currently available. Without them, evaluate documented events and labeled non-event periods, but do not report monthly tonnage error. With enough plants, repeat the procedure leaving one plant out each time, fitting settings only on the other plants. This diagram is a proposed protocol, not measured cross-site performance.",
+      "point_to": "Trace training through the freeze block, then the independent lower test branch into evaluation.",
+      "if_asked": "Seek site-level monthly steel/hot-metal production, scrap/process records and dated event logs, with verified boundaries and units. Labels are held back from model selection as well as fitting. EAF/DRI need different observables and mappings; the proposed transfer test is BF–BOF-specific.",
+      "transition": "The conclusion brings together the work completed and the next test."
+    },
+    {
+      "slide": 16,
+      "seconds": 50,
+      "say": "This study produced a quality-screened satellite activity indicator, an analyzed BF1 change candidate and a daily industrial model with traceable assumptions. Under those inputs, the six-month scenario totals about 1.16 Mt. Sensitivity tests identify BF2 load as the largest driver within the tested ranges.\n\nThe activity change is consistent with the reported September month. Monthly site records and independent event tests are needed to measure quantity and alert performance. The closing line refers to a candidate date, not a confirmed shutdown day.\n\n“Heat can roughly date a furnace change. The tonnes came from assumed loads; the imagery only set the date.”",
+      "point_to": "Read the three contribution/validation lines; retain the user-requested closing quotation with its qualification.",
+      "if_asked": "Timing also changes the total because it determines the number of days in each assumed regime. The imagery does not calibrate load magnitude.",
+      "transition": "I can open the technical appendix for questions."
+    },
+    {
+      "slide": 17,
+      "seconds": 10,
+      "say": "Thank you. I can go into the radiometry, change scan, industrial assumptions, sensitivity analysis or validation plan.",
+      "point_to": "Use the appendix, references and reproducibility links as needed.",
+      "if_asked": "The defense guide covers the six likely scientific objections; the wider question sheet has 27 questions.",
+      "transition": ""
+    }
+  ],
+  "appendix": {
+    "appendix-index": {
+      "answer": "Choose the appendix by the question: A data/QA, B SWIR extraction, C temporal inference, D industrial accounting, E sensitivity, F reproduction and validation limits, G industrial context. The main talk ends after 17 slides; this index is PDF page 18. E7 holds the complete tornado; A4 holds the full acquisition timeline."
+    },
+    "appendix-a": {
+      "answer": "Sources. Supplied imagery anchors the original run. Public L2A reprocessing and source documents provide separate observations and reported context. OSM identifies mapped buildings, not process activity or annual capacity. Preserve distinctions between reported values and analyst assumptions."
+    },
+    "appendix-a-acquisitions": {
+      "answer": "This chart describes scene-wide cloud cover across the 73 acquisitions, not target-level acceptance. Pixel QA decides whether each furnace is usable. Main slide 13 shows the restored per-furnace acquisition timeline; A3 gives coverage totals and A4 adds collection-time details."
+    },
+    "appendix-a-coverage": {
+      "answer": "Joint usable dates are 57 of 73, distributed 13/10/10/9/7/8 across months. A rejected target observation does not imply the furnace was off."
+    },
+    "appendix-a-frequency": {
+      "answer": "Acquisitions average about 2.5 days apart across 73 scenes in 184 days; joint usable views have a median gap about three days. The original weekly indicator and monthly scenario proposals remain unvalidated. Extra Landsat SWIR views and causal detectors are future tests, not demonstrated latency improvements. Eight future views take a median 24.4 days among eligible uncensored starts. Historical gaps up to 22 days are retained reported results."
+    },
+    "appendix-b": {
+      "answer": "The curves illustrate blackbody radiance, while the pipeline features use L2A reflectance. They do not retrieve site temperatures. Emissivity, subpixel hot area, sunlight, atmosphere and saturation remain unresolved. Do not apply a radiance-band crossing temperature as a cutoff to the reflectance proxy. TransitionZero supplies prior motivation, not validation of this site."
+    },
+    "appendix-b-masks": {
+      "answer": "Original mask visual retained on its original public display grid, with BF1 44 and BF2 46 target pixels. The supplied reference grid used by the fresh main-slide visual has 40 and 43 pixels. Do not swap counts across grids. Footprints are dated OSM; target extension is 40 m and background is 80–180 m with exclusions."
+    },
+    "appendix-b-extraction": {
+      "answer": "Continuous bands are aligned to B12; categorical masks use nearest-neighbour resampling. Screen target pixels and local background before extracting the top-three contrast. The acceptance threshold applies to clear target coverage, not just scene metadata."
+    },
+    "appendix-c": {
+      "answer": "Original public-rerun optical diagnostics retained, including vegetated controls and the HMM diagnostic. The near-one hot-state probability does not track known production regimes and must not be relabeled as calibrated furnace operation. Control shifts constrain specificity."
+    },
+    "appendix-c-original-series": {
+      "answer": "Original simplified BF1/BF2 public-rerun series retained unchanged for provenance. The new main plot adds consistent scales, explicit run identifiers, before/after medians and the October exception. Neither plot is an independently calibrated production measurement."
+    },
+    "appendix-c-statistics": {
+      "answer": "Supplied BF1 has 57 usable observations, medians 0.055 before and 0.013 after, ΔBIC 9.2 and block p-values 0.056/0.122. The best split lies between the 4 and 6 September views; 5 September is the reported midpoint convention. These results do not establish statistical significance or an exact shutdown day. Mask/feature choices and control changes limit specificity."
+    },
+    "appendix-c-rank-scan": {
+      "answer": "The scan minimizes within-segment squared loss on average ranks divided by n, requiring eight usable observations per side. Compare one change with no change using the implemented BIC score. Every block permutation repeats the full date scan. This preserves some within-block dependence but does not account for all feature/mask selection or establish a stationary seasonal null."
+    },
+    "appendix-c-temporal": {
+      "answer": "The change scan and HMM answer different questions. The HMM uses a clipped continuous background-normalized score with fixed N(0,1)/N(3,1) emissions and retrospective forward/backward smoothing. A score can remain positive without threshold-defined hot pixels. Its high-state probability is not calibrated to furnace operation. The primary production scenario uses the candidate date plus assumed loads, not HMM probabilities."
+    },
+    "appendix-c-backtest": {
+      "answer": "Reported historical backtest retained, not independently rerun: detailed W1/W2 result tables and full historical inputs are absent. BF2 decline candidate 14 December 2022 has delta BIC 21, p 0.014; restart candidate 5 April 2023 has delta BIC 5.6, p 0.19. Reports establish months, not exact days; search windows constrain dates. Controls also flag changes (3/4 vegetated, 3/8 all non-event controls). This is neither blind validation nor tonnage validation."
+    },
+    "appendix-c-sensitivity": {
+      "answer": "The table compares mask/feature sensitivity; the lower public-rerun chart counts dates with at least one hot pixel, not numbers of hot pixels or percent operating time. BF1 changes from 11/22 to 2/29 dates; BF2 from 14/22 to 16/28. The public control table scans each area's own best date: W on 4 November, E on 12 November. Small orderly shifts can rank-separate strongly. Public p=.274 is a retained eight-view result whose detailed experiment table is absent. No calibrated false-alarm rate follows."
+    },
+    "appendix-d": {
+      "answer": "The workflow combines inferred timing with independent assumed capacities, loads, scrap, yield and site availability. Timing selects the number of days in each assumed regime and therefore also affects the total. No monthly labels calibrate the 1.16 Mt scenario, and the imagery does not estimate load magnitude."
+    },
+    "appendix-d-daily": {
+      "answer": "For one assumed active furnace: 2,000,000 × 0.75 / 365 gives 4,109.589 t hot metal/day. Divide by 0.85 because hot metal supplies 85% of metallic charge, then multiply by 0.94 for 4,544.722 t crude-steel equivalent/day. Combine both furnaces before the daily site cap. The 3% residual BF1 load is a scenario convention, not measured shutdown production."
+    },
+    "appendix-d-monthly": {
+      "answer": "The central model uses the calendar date 5 September as the switch: four September days before it and 26 after it, giving 159,247.059 t. Across July–December there are 66 before-switch days and 118 after-switch days, totaling 184. Sum capped daily output into months. The central 9,863.014 t/day cap does not bind. These day counts are exact for this calendar-date scenario, not observed furnace-state durations."
+    },
+    "appendix-d-original-production": {
+      "answer": "The 0.56–2.32 Mt span combines parameter and structural choices and has no probability interpretation. Do not call its envelope a confidence interval."
+    },
+    "appendix-d-assumptions": {
+      "answer": "Source: metadata/assumptions.yaml. These bounds are documented scenario choices, not empirical distributions. A01 cites S03/S04 as context, not as confirmation of exact hot-metal rating. A02 assumes a hot-metal interpretation of the reported 2 Mt/year unit figure. Read the provenance notes before interpreting precision."
+    },
+    "appendix-d-ceiling": {
+      "answer": "The current model's 4 Mt/year site reference is contextualized by a 2025 dossier; exact 2023 BOF capacity is unverified. Higher scenario capacity is a different ceiling, not overproduction beyond its own nameplate. A10 no-change is a structural stress, not equivalent to changing the split date inside the profile. The code checks a binding-cap case as well as the nonbinding central case."
+    },
+    "appendix-e": {
+      "answer": "These ranges answer different scenario questions. Combined extremes span 0.56–2.32 Mt; the retained all-feature timing range is 1.06–1.45 Mt with detailed public experiment tables missing; the separate annual-constrained exercise spans about 1.07–1.37 Mt. None is a confidence interval, prediction-error interval or common probability distribution. Do not pool them into one uncertainty estimate."
+    },
+    "appendix-e-models": {
+      "answer": "M1 treating optical probability as operation gives about 1.63 Mt and is a diagnostic failure of state interpretation, not an alternative validated estimate. M0 gives about 1.51 Mt without imagery. M1_split gives about 1.16 Mt, conditional on the change-to-load mapping."
+    },
+    "appendix-e-original-totals": {
+      "answer": "The graph compares model totals, not measured accuracy. M0 is about 1.51 Mt without imagery, M1 about 1.63 Mt if optical state is treated as operation, and M1_split about 1.16 Mt using the candidate date and assumed loads. The 41% difference compares M1 with the primary scenario; it is not an error against real production."
+    },
+    "appendix-e-monthly-swir": {
+      "answer": "Monthly medians are descriptive aggregation of usable satellite views, not utilization fractions or monthly throughput measurements."
+    },
+    "appendix-e-oat-1": {
+      "answer": "Each row changes one input to its low/high bounds while holding the rest central. Production endpoints are independently checked against engineering_months by the scenario test and delivery audit. Low/high refers to input values, not a probability quantile. Timing bounds are the exploratory 12 August–14 September profile. A no-BF1-reduction stress is a separate structural case. The top-five chart is on main slide 11 and the full chart in E7."
+    },
+    "appendix-e-oat-2": {
+      "answer": "These are the remaining one-input endpoints under central settings for all other parameters. A zero span for nominal site capacity occurs because that tested range does not constrain the central daily output; it does not show that capacity is irrelevant under every scenario. Reduced availability can make the cap bind. The scenario test checks all 20 endpoints against the engineering model."
+    },
+    "appendix-e-tornado": {
+      "answer": "The full chart retains all ten tested spans; main slide 11 shows the five largest. BF2 load dominates only within these chosen bounds and this one-at-a-time comparison. The purple date range is an exploratory profile. Bars do not give variance contributions or confidence intervals. More scrap raises modeled charge at fixed hot metal until any site cap binds. E5/E6 retain exact endpoints."
+    },
+    "appendix-f": {
+      "answer": "Same best split under default masks is a reproducibility check across different grids/cloud masks, not independent validation. The fresh supplied-data pipeline is rerun; committed public observations are recounted. Public eight-block p 0.274 is retained from this prior comparison, as its detailed experiment table is absent."
+    },
+    "appendix-f-qa": {
+      "answer": "Pixel QA, sensitivity checks and software reproduction have been checked. The 45 passing tests include accounting/cap tests; the isolated source-copy reproduction matches 11 tables in the same dependency environment. Neither result validates the physical heat source, operating-load mapping, monthly tonnage accuracy or prospective alert performance. The historical backtest and incomplete public experiments retain their reported status."
+    },
+    "appendix-f-limitations": {
+      "answer": "Full ranked limitation table retained, complementing the three priorities in the main narrative. In particular: no monthly labels, reflectance is not calibrated temperature, hot-state probability is not operation, and spatial/temporal confounding remains. Remedies are future work."
+    },
+    "appendix-f-claims": {
+      "answer": "A plausible retrospective change and an auditable conditional scenario are defensible. Exact shutdown day, validated monthly tonnes, known absolute error and reliable weekly alerts are not established."
+    },
+    "appendix-f-reproduce": {
+      "answer": "The supplied-image pipeline was rerun, and the presentation freezes its derived tables and source hashes. The clean source-copy comparison covers 11 tables, not a numerical JSON change-point comparison, and uses the same dependency environment. Public raw-pixel processing, detailed historical windows and full prior public sensitivity experiments were not freshly reproduced. The Quarto renderer uses installed Chrome/Playwright; the editable generators remain in the repository."
+    },
+    "appendix-g": {
+      "answer": "The bars are reported annual totals for the Méditerranée unit, not site monthly ground truth. The 2023 2.4 Mt figure comes from the company report. Earlier values use indexed company extracts; 2021 remains an unverified GEM-only figure. The 4.0 Mt/year capacity reference is from 2025 and has an unconfirmed relationship to the exact 2023 capacity and modeled site boundary."
+    },
+    "appendix-g-events": {
+      "answer": "December 2022 BF2 idling, April 2023 restart and September 2023 BF1 idling are reported at month precision. The analyst's prior knowledge prevents a blind-validation claim."
+    },
+    "appendix-g-plausibility": {
+      "answer": "The 1.24 Mt implied first half is subtraction conditional on matching reporting boundaries. The secondary H1 scenario envelope uses assumptions about the BF2 restart and load; it is not an independent measurement or monthly error model. This comparison did not fit the primary 1.16 Mt result. Keep the annual-constrained fit separate from external validation."
+    },
+    "appendix-g-alternatives": {
+      "answer": "Separate work actually run on supplied data from retained reports and future sensor ideas. Feature/mask checks and the supplied pipeline were rerun; public tables and historical backtest material are retained with incomplete experiment archives. Night thermal, higher-resolution imagery, Landsat, SAR, arrivals and plumes require their own sampling, process-attribution and held-out tests. EAF/DRI use different industrial mappings. More inputs alone do not validate tonnes."
+    },
+    "appendix-g-region": {
+      "answer": "Original map_region.jpg generated by make_maps.py region(). The new main site view uses supplied data and correctly positioned BF1/BF2 callouts; this wider map preserves regional context."
+    },
+    "appendix-g-site": {
+      "answer": "Original make_maps.py site_views() image retained, including mapped sinter plant and control areas. Sinter plant naming comes from dated OSM source records, not an independent inference from spectral behaviour. Process attribution remains uncertain."
+    },
+    "appendix-g-geometry": {
+      "answer": "Generated by make_figures.py from the committed footprint/control geometries. Geometry validity is separate from validation of the activity signal or capacity mapping."
+    },
+    "appendix-g-references": {
+      "answer": "Reference numbers are fixed across the deck. Use metadata/sources.csv for dated URLs and reporting-boundary notes. The annual report supplies context, OSM supplies dated geometry/names, and the later industrial dossier supplies a capacity reference. None is a monthly site production label or a validation of the satellite-to-load mapping. The 2021 contextual value remains unverified."
+    }
+  },
+  "short_answers": [
+    {
+      "question": "Why 75% BF2 load?",
+      "answer": "It is an analyst scenario input, not a value calibrated from SWIR. The 55–90% range tests sensitivity. Operator records are needed to estimate actual utilization."
+    },
+    {
+      "question": "Is the BF1 change statistically established?",
+      "answer": "No. Supplied-run p-values are 0.056/0.122 for four/eight-view blocks; masks, features and changing controls remain unresolved."
+    },
+    {
+      "question": "What is the 5 September date?",
+      "answer": "A representative midpoint of the 4–6 September acquisition bracket, used as the model calendar switch; not a confirmed shutdown day."
+    },
+    {
+      "question": "What does 1.16 Mt measure?",
+      "answer": "It is the conditional output of the daily industrial scenario. Monthly accuracy cannot be measured without independent site production records."
+    },
+    {
+      "question": "What would you do next?",
+      "answer": "Obtain production/process records and dated event/non-event labels, freeze calibration on training plants, and evaluate quantity errors and causal alerts on held-out sites."
+    }
+  ]
+}

@@ -13,7 +13,9 @@ English scientific presentation: **17 main slides and 41 technical appendix slid
 | `questions_jury.md` | 27 interview questions and suggested answers |
 | `DEFENSE_GUIDE.md` | Six scientific objections: spoken English answers, technical follow-ups, source/code references and reproduction scope |
 | `DEFENSE_CHEAT_SHEET.md` | French memory sheet with numbers, limits and short answers |
-| `ORAL_SCRIPT.md` | English rehearsal script with a 17-minute schedule and focused answers for slides 7–10 |
+| `ORAL_SCRIPT.md` | English rehearsal script with a suggested 18:55 allocation, generated from the reviewed notes |
+| `speaker_notes.json` | Single source for integrated notes, both Markdown note files and the rehearsal script |
+| `SPEAKER_NOTES_REVIEW.md` | Scope, corrections and checks from the complete speaker-note review |
 | `EDITORIAL_REVIEW.md` | No-ai-slop copy edits and the five targeted feedback corrections |
 | `review/main-contact-sheet.png` | All 17 main slides |
 | `review/all-contact-*.jpg` | Complete presentation contact sheets |
@@ -43,6 +45,8 @@ python presentation/quarto/scripts/audit_final_deck.py
 ```
 
 Open `slides.html` for the editable-source browser presentation; press S for notes. PDF contains the main presentation followed by appendices A–G. Main slides link to their corresponding appendix sections.
+
+For note edits, update `speaker_notes.json` and run the assembler before rendering. Main notes separate speech, visual cues, optional answers and transitions. Suggested timing includes pauses and pointing; it has not been measured in a live rehearsal. Check consistency with `python presentation/quarto/scripts/audit_speaker_notes.py`.
 
 The assembler reuses the archived source for retained supporting slides and writes the current deck and notes. Make lasting main-deck changes in `scripts/assemble_final_deck.py`; chart changes belong in `scripts/build_final_figures.py`. `slides.qmd` is the resulting editable source and may also be edited directly for a one-off revision.
 

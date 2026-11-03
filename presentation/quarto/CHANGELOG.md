@@ -1,5 +1,11 @@
 # Final presentation changes
 
+## Speaker-note review and restored acquisition calendar — 4 November 2026
+
+Read all 58 speaker-note blocks against the current deck and rewrote all 17 main speeches, separating delivery, pointing cues, optional answers and transitions. A single JSON source now generates the integrated notes, both Markdown note files and rehearsal script, with a consistent suggested 18:55 allocation (not measured delivery time). Corrected obsolete transitions, the sensitivity example, supplied/public-run distinctions and exact scenario day counts. Review details: `SPEAKER_NOTES_REVIEW.md`.
+
+Restored the acquisition QA calendar to main slide 13 at the user's request. It retains the distinction between usable gaps, collection time and unmeasured alert delay. Slide 14 now reads across three concrete questions, required plant records and checks; technical metrics remain in the notes. Only those two visible slide bodies changed. Re-rendered all 58 pages, inspected the changed slides, and checked note consistency, deterministic assembly and the presentation audit. No scientific inputs or production calculations changed.
+
 ## Copy edit and final feedback
 
 Applied the no-ai-slop skill to slide copy, speaker notes and interview answers. Shortened abstract titles, cut filler and repeated production notes, and kept the user-requested closing sentence and scientific caveats. Separated the study window from dated events on slide 2; added numerical control comparisons to slide 7; labeled the first three tornado spans on slide 10; enlarged slide 12's markers; and made slide 14 a numbered workflow. Added an English rehearsal script with a 17-minute schedule. See EDITORIAL_REVIEW.md and ORAL_SCRIPT.md.

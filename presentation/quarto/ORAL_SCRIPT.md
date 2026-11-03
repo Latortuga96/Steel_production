@@ -1,159 +1,217 @@
-# Oral rehearsal — about 18 minutes
+# Rehearsal script
 
-English speaking draft for the 17 main slides. The checkpoints allow time to point at figures and answer a brief clarification. Rehearse aloud once; shorten the site description or appendix references if you run past 20 minutes. Spend the most time on slides 8–11.
+Suggested main-talk allocation: **18:55** for 17 slides. This is a rehearsal plan, not a measured delivery time. It includes pointing and pauses; optional answers and appendix discussion are outside this allocation. Edit `speaker_notes.json`, then run `scripts/assemble_final_deck.py` to regenerate all note files.
 
-## 1 · Opening · 0:00–0:30
+Technical follow-ups: [Defense guide](DEFENSE_GUIDE.md). Full slide-by-slide backups: [Presenter notes](presenter_notes.md).
 
-This study asks what Sentinel-2 can tell us about steel production at Fos-sur-Mer between July and December 2023. I will start with the images, explain the activity change they suggest, and then show how I converted that date into a production scenario.
+## 1. Opening
 
-The images constrain activity and timing. The tonnage also requires industrial assumptions.
+*0:00–0:30 (30 s). Visual cue: The site and study period on the cover.*
 
-## 2 · Industrial question · 0:30–1:30
+This study asks what Sentinel-2 can tell us about steel production at Fos-sur-Mer from July to December 2023. I use satellite observations to examine activity changes, then combine candidate timing with stated industrial assumptions to calculate production scenarios. The imagery does not directly measure steel tonnage.
 
-QAIrbon’s customers need production estimates when operators do not publish monthly figures. Here, the plant has two blast furnaces feeding an integrated steelworks.
+The industrial question starts with the missing monthly production records.
 
-The study covers July to December 2023. The timeline shows three reported events in order: BF2 was idled in December 2022, restarted in April 2023, and BF1 was idled in September 2023. The reports identify the month of that last event, but not its exact day.
+## 2. Estimating steel production without monthly records
 
-I knew this history. I kept the reported dates out of the primary imagery-only fitting, then used them to assess whether the result was consistent with the reported month. That remains a retrospective comparison. Without monthly site records, I cannot calculate a tonnage error.
+*0:30–1:30 (60 s). Visual cue: Read the timeline in date order; distinguish the July–December target window from earlier context.*
 
-## 3 · Site · 1:30–2:15
+QAIrbon needs production estimates when monthly operator figures are unavailable. The site has two blast furnaces feeding an integrated steelworks. BF means blast furnace; BOF is the downstream basic oxygen steelmaking route. The target here is crude steel, although the satellite observes activity around upstream furnaces.
 
-Fos-sur-Mer is on the Mediterranean coast of southern France. These are two views of the same supplied acquisition: true colour on the left and shortwave infrared on the right.
+The timeline gives the reported context: BF2 idled in December 2022 and restarted in April 2023; BF1 was reportedly idled in September 2023. These reports give months, not exact event days. I knew that history, but did not supply event dates to the primary image-based fit. This remains a retrospective study. No monthly site production records are available to measure tonnage error.
 
-Very hot materials can stand out in shortwave infrared, which helps us inspect changes around industrial assets. Reflected sunlight and surface properties also affect brightness. We do not directly measure temperature, operating state or tonnage.
+First, locate the two assets and compare what the satellite sees.
 
-Point to BF1 and BF2 in both panels. Their locations come from dated OSM footprints. The SWIR image contains bright features near industrial assets, but a bright pixel can also come from hot material being handled nearby. That is why the extraction zone and local background matter.
+## 3. Two blast furnaces at Fos-sur-Mer
 
-## 4 · Image sequence · 2:15–3:10
+*1:30–2:25 (55 s). Visual cue: Point to BF1 and BF2 in both panels, then the Why SWIR inset.*
 
-These are false-colour images: B12 is displayed in red, B11 in green and B8A in blue. The same display scaling applies across dates. These images show three bands; the B12 minus B11 indicator is calculated separately.
+Fos-sur-Mer is on the Mediterranean coast of France. These panels show the same supplied acquisition on 8 July: true colour on the left, and a shortwave-infrared false-colour composite on the right. The furnace outlines come from dated OpenStreetMap records.
 
-Compare the BF1 row with the BF2 row. BF1 has bright features early in the period and is usually darker after early September. BF2 remains intermittently bright.
+Very hot materials can stand out in SWIR, which makes these bands useful for inspecting industrial activity. Reflected sunlight and surface properties also affect brightness. The bright features near the mapped furnaces may include hot-material handling. Their presence does not by itself establish furnace operation, temperature or production.
 
-Point to 14 October. BF1 has a strong event after the candidate change. I kept that observation because it prevents an interpretation in which BF1 becomes permanently optically dark.
+Now compare the same neighbourhoods across acquisition dates.
 
-These eight dates illustrate the behaviour. The next slide includes every usable observation from the public rerun, so the interpretation does not depend on these examples alone.
+## 4. Bright SWIR detections at BF1 become rare after early September
 
-## 5 · Full time series · 3:10–4:20
+*2:25–3:20 (55 s). Visual cue: Show the dates and the October BF1 exception; distinguish the mapped outlines from nearby bright pixels.*
 
-Both panels share the same scale. Each point is a usable satellite view. Filled points contain at least one threshold-defined hot pixel; hollow points do not. I have not connected them because we do not observe what happens between acquisitions.
+Read each row across the dates: BF1 above, BF2 below. The displayed channels are red B12, green B11 and blue B8A, with fixed scaling across dates. This is a three-band colour composite; the B12 minus B11 indicator is calculated separately.
 
-In this public rerun, BF1’s median falls from 0.096 to 0.014 at the selected split. BF2 remains variable, and its own scan does not prefer an equivalent one-change regime. The shaded month is the reported September event; the dashed line is the candidate fitted from imagery.
+Bright BF1 detections become less frequent after early September. BF2 remains intermittently bright. The strong BF1 observation on 14 October is retained: BF1 is not permanently optically dark after the candidate change. These eight images illustrate the pattern; they are not the complete observation series.
 
-The supplied-image run gives different medians, 0.055 and 0.013, and has more usable dates. I keep those runs separate. The isolated October BF1 event remains visible on the full scale.
+The next chart includes all usable observations from that public rerun.
 
-## 6 · Methodology overview · 4:20–5:00
+## 5. BF1’s SWIR indicator drops; BF2 remains variable
 
-The workflow combines two information streams. The upper-left block contains the quality-screened Sentinel-2 indicator and its inferred candidate change date. The lower-left block contains assumed capacities, operating loads, scrap, yield and the site ceiling. Both feed the daily calculation in the centre.
+*3:20–4:30 (70 s). Visual cue: Read the shared scale, marker key and October BF1 point before discussing the medians.*
 
-They converge in a daily mass balance. The candidate date selects which assumed BF1 load applies each day; it does not estimate the load magnitude. BF2 load stays constant in the central scenario. We cap the combined daily output and aggregate it by month. The six-month total is the 1.16 Mt conditional scenario. Both timing and industrial assumptions affect that total.
+Both furnace panels use the same scale. Each point is a usable view from the public rerun. Filled points contain at least one threshold-defined hot pixel; hollow points do not. The dashed line is the selected candidate date, while the shaded September month comes from the reported event history.
 
-I will now explain the indicator, before returning to the temporal test and the industrial calculation.
+At this split, BF1's median contrast falls from 0.096 to 0.014. BF2 remains variable, and its own scan prefers no single change. Its median also falls at the BF1 split, so I am not claiming that BF2 is unchanged in every respect. The horizontal segments are sample medians, not a continuous reconstruction.
 
-## 7 · Indicator · 5:00–6:15
+The supplied-image run has different medians and usable counts. I keep the runs separate; both cover the same acquisition period.
 
-Start with the white building footprint. The target extends 40 metres around it. The blue local-background ring extends from 80 to 180 metres, with mapped industrial buildings, water and invalid pixels excluded.
+The workflow connects those satellite observations with the industrial assumptions needed for tonnes.
 
-For each accepted view, I average the three largest B12 minus B11 values in the target and subtract the background median. A view needs at least 80% clear target pixels after cloud and pixel-quality screening.
+## 6. Combine satellite timing with industrial assumptions
 
-This gives a local radiometric contrast. L2A values can contain reflected sunlight and contributions from hot targets, with atmospheric-processing and seasonal effects. The indicator has no calibration to temperature, operating probability or production rate. Those limits remain even when the extraction code passes its checks.
+*4:30–5:25 (55 s). Visual cue: Trace both left inputs into the dark central block, then follow the monthly-aggregation arrow.*
 
-## 8 · Change detection and controls · 6:15–8:05
+There are two inputs on the left. The upper block contains satellite observations and inferred candidate timing. The lower block contains assumed capacities, loads, scrap, yield and the site ceiling.
 
-The previous slide gives one background-adjusted SWIR contrast per usable acquisition. This slide explains the method for finding an activity change, before looking at the BF1 case study.
+Both enter the daily industrial calculation. The date selects which assumed BF1 load regime applies; it does not estimate the load percentage. The model converts hot metal to steel, combines the furnaces and applies the daily site cap. Monthly aggregation gives the 1.16 Mt six-month scenario at the right. Both the timing and the industrial assumptions affect that total. Its monthly accuracy is unknown.
 
-First, rank observations to reduce the influence of extreme magnitudes. The graph uses normalized ranks, not the original SWIR amplitude: each of the 57 supplied-run ranks is divided by 57. The earlier raw-value chart uses the separate public rerun.
+The first calculation is the local SWIR indicator.
 
-Second, scan possible before/after splits with at least eight usable observations on each side. Fit the two segment levels on ranks and select the split with the lowest within-segment loss. Third, compare the one-change model with no change using BIC, evaluate block permutations and examine mask/feature sensitivity. Choosing a date is an output of that procedure, not a substitute for these checks.
+## 7. Extracting a local SWIR contrast
 
-On BF1, the best-scoring split lies between the 4 and 6 September views. The chart marks their approximate midpoint as 5 September. The BIC gain is 9.2; p-values are 0.056 and 0.122, so significance is not established. Controls also shift. The output is an early-September activity-change candidate, not a confirmed shutdown day.
+*5:25–6:35 (70 s). Visual cue: Trace target, ring and exclusions, then the formula and 80% acceptance rule.*
 
-No event date enters this primary fit, but I knew the reported history, so this is not blind validation. Appendix C7 retains the public hot-pixel and control diagnostics. The next slide uses the candidate date to select between assumed industrial loads.
+The white polygon is the mapped furnace building. The orange target extends 40 metres beyond it. The blue local-background ring runs from 80 to 180 metres, excluding nearby buildings, water and invalid pixels.
 
-## 9 · Daily steel calculation · 8:05–9:55
+For each accepted date, I average the three largest target B12 minus B11 values and subtract the ring median of that same difference. A target needs at least 80% clear pixels after cloud and pixel-quality screening.
 
-The satellite contributes the early-September candidate timing. The model uses 5 September as a representative switch date; it does not derive the displayed load percentages from the imagery.
+The difference identifies B12 contrast relative to B11; the ring subtraction adjusts for the local background. This is an exploratory radiometric indicator, not a calibrated temperature, operating probability or load measurement. Solar reflection, seasonality, processing effects and nearby hot material can still affect it.
 
-Compare the two configurations. Before the switch, BF1 and BF2 are both assigned 75% load, giving about 9,089 tonnes of modeled crude steel per day. After the switch, BF1 is assigned a 3% residual load and BF2 remains at 75%, giving about 4,727 tonnes per day. The residual is a scenario allowance, not a measurement of shutdown production.
+Repeating this extraction produces the series used by the change scan.
 
-Both configurations use the same industrial assumptions: 2 million tonnes of hot-metal capacity per furnace per year, 15% scrap in the total metallic charge, 94% yield and a 3.6-million-tonne annual effective steelshop ceiling. The capacity basis for 2023 is unverified. Loads, scrap and yield are analyst choices; none was calibrated from SWIR.
+## 8. Detecting changes in satellite-derived activity
 
-Combine the hot-metal streams, include scrap, apply yield, then cap daily site output. The central ceiling is about 9,863 tonnes per day, so neither displayed rate binds. Appendix D2 retains the detailed per-furnace conversion. The next slide sums the capped daily values into monthly production scenarios.
+*6:35–8:20 (105 s). Visual cue: Follow steps 1–3; identify the dots, fitted mean-rank lines and candidate annotation. Then read the smaller case-study and interpretation panels.*
 
-## 10 · Monthly trajectory · 9:55–11:10
+This slide explains the change-detection method; the BF1 date is its case-study output. First, rank the SWIR values to reduce the influence of extreme magnitudes. The chart shows the 57 supplied-run ranks divided by 57, not the original SWIR amplitude. The earlier raw-value plot used the separate public rerun.
 
-Sum the capped daily model within each calendar month. BF1 changes from its assumed 75% load to 3%; BF2 stays at 75%. The stacked bars come from those daily calculations. Orange and blue allocate downstream steel equivalents to BF1 and BF2 under the same scrap and yield assumptions. The blast furnaces themselves make hot metal, so these are accounting contributions to the site’s modeled steel total.
+Second, scan possible before/after splits, requiring at least eight usable observations on each side. Fit the two mean rank levels and choose the split with the lowest within-segment squared loss. Third, compare that model with no change using BIC, run block permutations and examine mask/feature sensitivity.
 
-July and August each give about 282 thousand tonnes. September includes days before and after the split, giving about 159 thousand. The later months are around 142 to 147 thousand tonnes. Summing the six months gives 1.16 million tonnes.
+For BF1, the leading split lies between the 4 and 6 September acquisitions. The graph marks 5 September as a representative midpoint, not an observed shutdown time. The BIC gain is 9.2; p-values are 0.056 and 0.122 with four- and eight-view blocks. Statistical significance is not established, and controls also show changes. No event date entered this fit, but the known history prevents a blind-validation claim.
 
-Month lengths explain the small changes in BF2’s contribution. The large decrease follows from the assumed BF1 load reduction. We still need production records to determine whether that load mapping resembles what happened at the plant.
+The next model uses the candidate calendar date to select between assumed loads.
 
-## 11 · Sensitivity · 11:10–12:50
+## 9. From a candidate change to two assumed production regimes
 
-Start with the BF2 example: 55%, 75% and 90% assumed load give about 0.935, 1.158 and 1.316 Mt, with every other input held central. Then read the five largest spans below in the same way. Each bar joins the low/high-input production outcomes, and the vertical line is the central scenario. These are scenario comparisons, not confidence intervals. All ten factors remain in appendix E7.
+*8:20–10:00 (100 s). Visual cue: Compare BF1 and BF2 across the two panels before reading their shared assumptions and the secondary equation.*
 
-BF2 load produces the largest span in this comparison: about 0.935 to 1.316 million tonnes, a difference of roughly 381 thousand tonnes. The timing row gives 1.053 to 1.197 million tonnes, about 144 thousand tonnes apart. Its dates are the project’s exploratory profile endpoints, 12 August and 14 September.
+The date from the previous analysis selects a model regime; it does not supply the load percentages. The model uses 5 September as its representative switch date.
 
-Over these tested ranges, the assumed BF2 load affects tonnage more than the chosen timing range. This comparison does not cover every possible operating scenario. No BF1 reduction throughout the period is a separate structural alternative.
+Before it, BF1 and BF2 are both assigned 75% load, giving about 9,089 tonnes of modeled crude steel per day. After it, BF1 receives a 3% residual allowance and BF2 remains at 75%, giving about 4,727 tonnes per day. The residual is a scenario convention, not observed shutdown production.
 
-Why 75% for BF2? It is an analyst-chosen central load. The supplied data do not identify absolute utilization. The 55–90% range exposes sensitivity; it is not an observed range or a claim that those bounds contain the truth. Operator records would be needed to justify the central load for this period. None of these bars is a confidence interval. If asked about scrap: at fixed hot metal, a larger scrap share increases total metallic charge and hence modeled steel, until any daily site ceiling binds.
+Both cases use 2.0 Mt of hot-metal capacity per furnace per year, 15% scrap in total metallic charge and 94% yield. The exact 2023 capacity basis is unverified. Loads and conversion factors are analyst assumptions, not values calibrated from SWIR.
 
-The next comparison places this conditional result in its annual reporting context.
+Combine the hot-metal streams, include scrap, apply yield, then cap daily site steel output. The effective ceiling is 3.6 Mt/year, about 9,863 tonnes per day; neither displayed central rate reaches it.
 
-## 12 · Annual context · 12:50–13:50
+Sum those capped daily rates within each calendar month.
 
-The two large numbers have different roles. The 2.40 Mt is a published full-year total for the Méditerranée reporting unit. The 1.16 Mt is our modeled July–December site scenario. We have not shown that their boundaries match.
+## 10. From daily load scenarios to monthly steel totals
 
-The smaller 1.24 Mt is simply 2.40 minus 1.16, conditional on matching boundaries. It is not an independent first-half estimate. The annual report supplies context, but even exact annual agreement would leave monthly errors unknown. The primary model was not fitted to that annual figure.
+*10:00–11:25 (85 s). Visual cue: Read the September annotation, monthly totals and the six-month total. Keep the contribution colours consistent with slide 9.*
 
-Quantity accuracy is one requirement. Monitoring also depends on when usable observations arrive.
+These monthly bars sum the daily model from slide 9. Orange and blue allocate downstream steel equivalents to the two hot-metal sources; blast furnaces themselves make hot metal, not separate streams of crude steel.
 
-## 13 · Observation cadence and detection delay · 13:50–15:05
+July and August each give about 282 kt. September is a mixed month: four days use the before-switch regime and 26 use the residual BF1 regime, giving about 159 kt. October to December are about 142–147 kt.
 
-In the supplied collection, 57 of 73 acquisitions pass QA for both furnaces. The median gap between usable dates is about three days; the maximum is about ten days. The full acquisition timeline remains in appendix A4.
+BF2 remains at the assumed 75% load throughout. Its contribution changes between 136 and 141 kt because the months have 30 or 31 days, not because imagery estimated different loads. Summing the six months gives 1.16 Mt, with about 321 kt attributed to BF1 and 836 kt to BF2. These are conditional model outputs.
 
-These numbers describe observation availability. Our current retrospective scan separately requires eight usable observations on each side of a change. Collecting eight future views takes about 24.4 days at the observed median. This is collection time, not a measured alert delay, and a different detector could have different requirements.
+Now vary the assumptions to see which inputs change that total most.
 
-Weekly indicator review is a proposal with data-age and QA flags. Reliable shutdown-alert latency remains untested. That distinction, together with the missing monthly production records, leads to three validation tasks.
+## 11. BF2 load has the largest effect within the tested ranges
 
-## 14 · Three validation tests · 15:05–16:05
+*11:25–13:10 (105 s). Visual cue: Read one example before comparing bar lengths; distinguish low/high input values from their production endpoints.*
 
-First, test the activity-change detector. The observed BF1 decline and candidate date need independent event logs, non-event periods and matched industrial controls. Measure event recall, false alerts and causal detection delay, accounting for date-label uncertainty.
+Start with the BF2 example. Holding all other inputs central, changing assumed load from 55% to 75% to 90% gives about 0.935, 1.158 and 1.316 Mt. The full low-to-high span is 381 kt.
 
-Second, test the activity-to-load mapping. We currently assume loads, scrap and yield; process measurements are needed to calibrate and test those inputs on held-out data.
+Read the five bars below the same way: vary one input between its documented bounds and keep all others fixed. Endpoints are modeled production totals; the vertical line is the central 1.16 Mt scenario. These are not confidence intervals.
 
-Third, measure monthly tonnage error. The 1.16 Mt scenario needs independent monthly site records with matching boundaries. Compare held-out MAE, RMSE and bias against simple baselines.
+BF2 load has the largest effect within these tested ranges. Varying the candidate date between 12 August and 14 September gives 1.053–1.197 Mt, a span of about 144 kt. Those dates are an exploratory profile, not validated event-date bounds. The ranking depends on the selected ranges.
 
-These are proposed tests. The next slide shows how to keep an entire plant out of calibration and use it for evaluation.
+The remaining factors and complete tornado are in E7, with exact endpoint tables in E5/E6. A scenario with no BF1 reduction at all is a separate structural stress, outside this timing row.
 
-## 15 · Transfer · 16:05–16:55
+The annual report provides an external comparison, with an important boundary qualification.
 
-Follow the two paths. Prepare comparable site inputs, then split by plant. The upper branch calibrates the load mapping and detection rules using training plants, then freezes the method. The lower branch keeps the reserved plant out of fitting.
+## 12. Comparing the scenario with annual reporting
 
-The production records in this proposed diagram are a requirement, not data we currently have. I would seek independent monthly site production and process records, plus dated event and non-event logs. Without monthly production, I can evaluate documented activity events but cannot measure monthly tonnage errors.
+*13:10–14:10 (60 s). Visual cue: Read reported versus modeled labels first, then the smaller conditional subtraction.*
 
-The frozen method and the reserved observations meet only at evaluation. Compare the predictions with independent production and event records: monthly tonnage error, false alerts, event recall and detection delay, with missing-data coverage. With enough plants, repeat the evaluation by leaving one entire plant out each time; every fitted setting stays within that fold’s training plants. This is the proposed test protocol; cross-site performance has not been measured here. EAF and DRI require different indicators and production mappings.
+The two large numbers have different roles: 2.40 Mt is a published full-year reporting-unit total, while 1.16 Mt is our July–December site scenario. Their boundaries have not been shown to match.
 
-## 16 · Closing · 16:55–17:40
+The smaller 1.24 Mt is just 2.40 minus 1.16, conditional on common boundaries. It is not an independent estimate for January–June. The annual report supplies context, but even an exact annual match could hide monthly errors. The primary scenario was not fitted to the annual total.
 
-This study produced a quality-screened satellite activity indicator, an analyzed candidate change near BF1, and an auditable daily production model. Under the stated industrial inputs, its July–December scenario totals about 1.16 million tonnes. The sensitivity analysis identifies BF2 load as the largest driver within the tested bounds.
+Monitoring also depends on when usable observations arrive.
 
-The imagery shows an activity change consistent with the reported September event. Monthly site records are needed to measure tonnage accuracy; event and non-event tests are needed to evaluate alerts.
+## 13. Usable satellite views arrive unevenly
+
+*14:10–15:25 (75 s). Visual cue: Read acquired ticks, the two furnace QA rows and the joint-pass row. Point to the ten-day October gap, then the collection-time statement below.*
+
+The calendar shows why acquisition frequency alone is not enough. Each vertical tick is an acquired image. Coloured dots pass the pixel quality checks for each furnace; the bottom row keeps dates usable for both. Crosses and squares are rejected or missing observations, not inactive furnaces.
+
+Of 73 supplied acquisitions, 57 are jointly usable. Their median gap is three days, but the October gap reaches ten days. Monthly usable counts also fall from thirteen in July to seven in November. These describe this collection, not guaranteed future coverage.
+
+The retrospective scan needs eight usable observations on each side. Collecting eight future views takes a median 24.4 days at eligible starts, about 3.5 weeks. That is collection time, not measured alert delay. Weekly review remains a proposal.
+
+To judge performance, we need independent records for three separate questions.
+
+## 14. What would tell us whether the estimates are right?
+
+*15:25–16:35 (70 s). Visual cue: Read one row at a time from question to records to check. Finish with the sentence stating that tonnage error is unknown.*
+
+The table asks what would make each part of this study testable.
+
+First: did activity really change? Compare detected changes with dated furnace events and periods when nothing happened. Count missed events and false alerts, and measure delay using a causal replay. Matched industrial controls help check specificity.
+
+Second: are our assumed loads realistic? Compare them with measured furnace output, scrap and yield. Any calibrated activity-to-load mapping must then work on separate data. SWIR may not identify every industrial input.
+
+Third: how far are the tonnes from reality? Compare estimated and independently reported monthly steel for the same site boundary. Calculate absolute errors and signed bias against simple baselines. Without those monthly records, the error on our 1.16 Mt scenario remains unknown. These checks are proposed work.
+
+The next diagram reserves a whole plant for that evaluation.
+
+## 15. How to test the method at another BF–BOF plant
+
+*16:35–17:55 (80 s). Visual cue: Trace training through the freeze block, then the independent lower test branch into evaluation.*
+
+Follow the two paths. Prepare comparable BF–BOF site inputs, then reserve the evaluation plant before fitting anything. The upper branch uses training plants to calibrate loads and seasonal/control rules, then freezes thresholds, features and model settings. The lower branch keeps the reserved plant's outcomes out of calibration.
+
+The frozen method and the held-out observations meet at evaluation. Compare scenarios and alerts with independent records: monthly tonnage error, false alerts, event recall, delay and missing-data coverage.
+
+The required production records are not currently available. Without them, evaluate documented events and labeled non-event periods, but do not report monthly tonnage error. With enough plants, repeat the procedure leaving one plant out each time, fitting settings only on the other plants. This diagram is a proposed protocol, not measured cross-site performance.
+
+The conclusion brings together the work completed and the next test.
+
+## 16. Satellite activity and a conditional 1.16 Mt steel scenario
+
+*17:55–18:45 (50 s). Visual cue: Read the three contribution/validation lines; retain the user-requested closing quotation with its qualification.*
+
+This study produced a quality-screened satellite activity indicator, an analyzed BF1 change candidate and a daily industrial model with traceable assumptions. Under those inputs, the six-month scenario totals about 1.16 Mt. Sensitivity tests identify BF2 load as the largest driver within the tested ranges.
+
+The activity change is consistent with the reported September month. Monthly site records and independent event tests are needed to measure quantity and alert performance. The closing line refers to a candidate date, not a confirmed shutdown day.
 
 “Heat can roughly date a furnace change. The tonnes came from assumed loads; the imagery only set the date.”
 
-## 17 · Discussion · 17:40–17:50
+I can open the technical appendix for questions.
 
-Thank you. I can go into the extraction masks, control results, daily calculation or sensitivity assumptions in the appendix.
+## 17. Discussion
 
-## Short answers to rehearse
+*18:45–18:55 (10 s). Visual cue: Use the appendix, references and reproducibility links as needed.*
 
-Use the [scientific defense guide](DEFENSE_GUIDE.md) for the six likely objections and follow-up questions. The [French memory sheet](DEFENSE_CHEAT_SHEET.md) summarizes the numbers and limits. Rehearse the ten-minute interview after the main talk.
+Thank you. I can go into the radiometry, change scan, industrial assumptions, sensitivity analysis or validation plan.
 
-**Why 75%?** “It is a scenario assumption. The image intensity does not identify absolute load. I vary it between the documented 55% and 90% inputs, and I would use operator records to calibrate it.”
+## Short answers
 
-**Is the change significant?** “Not established: the project p-values are 0.056 and 0.122 for the two block lengths, and the controls also change.”
+### Why 75% BF2 load?
 
-**What does 1.16 Mt measure?** “It is the output of a daily industrial scenario using a satellite-derived candidate date. Its monthly accuracy is unknown.”
+It is an analyst scenario input, not a value calibrated from SWIR. The 55–90% range tests sensitivity. Operator records are needed to estimate actual utilization.
 
-**What would you improve first?** “Obtain production and process records, plus event and non-event labels, then measure quantity errors and alert performance on held-out periods and sites.”
+### Is the BF1 change statistically established?
+
+No. Supplied-run p-values are 0.056/0.122 for four/eight-view blocks; masks, features and changing controls remain unresolved.
+
+### What is the 5 September date?
+
+A representative midpoint of the 4–6 September acquisition bracket, used as the model calendar switch; not a confirmed shutdown day.
+
+### What does 1.16 Mt measure?
+
+It is the conditional output of the daily industrial scenario. Monthly accuracy cannot be measured without independent site production records.
+
+### What would you do next?
+
+Obtain production/process records and dated event/non-event labels, freeze calibration on training plants, and evaluate quantity errors and causal alerts on held-out sites.

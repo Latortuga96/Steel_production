@@ -31,7 +31,7 @@ Original figures are byte-for-byte unchanged and each remains in the live presen
 | `figures/final/hot_pixel_contrast.svg` | `scripts/build_final_figures.py:251 (hot_pixel_comparison)` | 32 | Committed public-rerun observations; hot-pixel presence recounted with explicit denominators. new deterministic calculation / plot. |
 | `figures/final/monthly_furnace_contributions.svg` | `scripts/build_final_figures.py:299 (production)` | 10 | Supplied-run candidate date + metadata/assumptions.yaml + authoritative daily engineering balance. new deterministic calculation / plot. |
 | `figures/final/sensitivity_tornado.svg` | `scripts/build_final_figures.py:344 (tornado)` | 45 | Assumption low/base/high bounds + project BF1 exploratory split profile; one input varied at a time. new deterministic calculation / plot. |
-| `figures/final/acquisition_qa_timeline.svg` | `scripts/build_final_figures.py:435 (qa_timeline)` | 22 | Frozen supplied-run observations and scene_qa.csv; no public QA pooling. new deterministic calculation / plot. |
+| `figures/final/acquisition_qa_timeline.svg` | `scripts/build_final_figures.py:435 (qa_timeline)` | 13, 22 | Frozen supplied-run observations and scene_qa.csv; no public QA pooling. new deterministic calculation / plot. |
 | `figures/final/site_truecolour_swir.svg` | `scripts/build_final_figures.py:603 (scene_images)` | 3 | Supplied 8 July bands; dated OSM footprints; projected metric display. new deterministic calculation / plot. |
 | `figures/final/spatial_extraction.svg` | `scripts/build_final_figures.py:603 (scene_images)` | 7 | Actual supplied reference-grid masks and pixel QA; 8 July scene. new deterministic calculation / plot. |
 

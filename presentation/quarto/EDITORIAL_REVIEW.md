@@ -1,5 +1,11 @@
 # Copy edit and targeted feedback
 
+## Current speaker-note and readability review — 4 November 2026
+
+The current deck contains 17 main slides and 41 appendix slides. All 58 note blocks have been reviewed. Main speeches now distinguish what to say from visual cues and optional technical answers; titles, transitions and suggested timing agree with the rehearsal script through a common JSON source. The script uses concrete descriptions of the rank scan, assumed loads, calendar aggregation and missing validation data. The user's requested closing line remains, with a candidate-date qualification. Earlier sections below describe prior revisions.
+
+The acquisition calendar is restored on main slide 13. Slide 14 replaces abstract validation columns with three questions, the records each requires and the comparison to make. Jargon-heavy metrics move to speaker backups. Full review and checks: `SPEAKER_NOTES_REVIEW.md`.
+
 Applied the user's no-ai-slop skill to the live deck, speaker notes and interview answers. The editing pass preserves the 16-slide main sequence and 40 appendices.
 
 ## What changed

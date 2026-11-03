@@ -1,0 +1,127 @@
+{
+  "main_slides": 17,
+  "appendix_answers": 41,
+  "suggested_seconds": 1135,
+  "timing_measured": false,
+  "schedule": [
+    {
+      "slide": 1,
+      "title": "Opening",
+      "seconds": 30,
+      "words": 56,
+      "words_per_minute": 112.0
+    },
+    {
+      "slide": 2,
+      "title": "Estimating steel production without monthly records",
+      "seconds": 60,
+      "words": 119,
+      "words_per_minute": 119.0
+    },
+    {
+      "slide": 3,
+      "title": "Two blast furnaces at Fos-sur-Mer",
+      "seconds": 55,
+      "words": 95,
+      "words_per_minute": 103.6
+    },
+    {
+      "slide": 4,
+      "title": "Bright SWIR detections at BF1 become rare after early September",
+      "seconds": 55,
+      "words": 96,
+      "words_per_minute": 104.7
+    },
+    {
+      "slide": 5,
+      "title": "BF1\u2019s SWIR indicator drops; BF2 remains variable",
+      "seconds": 70,
+      "words": 134,
+      "words_per_minute": 114.9
+    },
+    {
+      "slide": 6,
+      "title": "Combine satellite timing with industrial assumptions",
+      "seconds": 55,
+      "words": 102,
+      "words_per_minute": 111.3
+    },
+    {
+      "slide": 7,
+      "title": "Extracting a local SWIR contrast",
+      "seconds": 70,
+      "words": 124,
+      "words_per_minute": 106.3
+    },
+    {
+      "slide": 8,
+      "title": "Detecting changes in satellite-derived activity",
+      "seconds": 105,
+      "words": 174,
+      "words_per_minute": 99.4
+    },
+    {
+      "slide": 9,
+      "title": "From a candidate change to two assumed production regimes",
+      "seconds": 100,
+      "words": 156,
+      "words_per_minute": 93.6
+    },
+    {
+      "slide": 10,
+      "title": "From daily load scenarios to monthly steel totals",
+      "seconds": 85,
+      "words": 137,
+      "words_per_minute": 96.7
+    },
+    {
+      "slide": 11,
+      "title": "BF2 load has the largest effect within the tested ranges",
+      "seconds": 105,
+      "words": 162,
+      "words_per_minute": 92.6
+    },
+    {
+      "slide": 12,
+      "title": "Comparing the scenario with annual reporting",
+      "seconds": 60,
+      "words": 85,
+      "words_per_minute": 85.0
+    },
+    {
+      "slide": 13,
+      "title": "Usable satellite views arrive unevenly",
+      "seconds": 75,
+      "words": 137,
+      "words_per_minute": 109.6
+    },
+    {
+      "slide": 14,
+      "title": "What would tell us whether the estimates are right?",
+      "seconds": 70,
+      "words": 137,
+      "words_per_minute": 117.4
+    },
+    {
+      "slide": 15,
+      "title": "How to test the method at another BF\u2013BOF plant",
+      "seconds": 80,
+      "words": 139,
+      "words_per_minute": 104.2
+    },
+    {
+      "slide": 16,
+      "title": "Satellite activity and a conditional 1.16 Mt steel scenario",
+      "seconds": 50,
+      "words": 109,
+      "words_per_minute": 130.8
+    },
+    {
+      "slide": 17,
+      "title": "Discussion",
+      "seconds": 10,
+      "words": 17,
+      "words_per_minute": 102.0
+    }
+  ]
+}
