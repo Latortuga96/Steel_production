@@ -91,3 +91,7 @@ Replaced the requested English term in live slide prose and notes with specific 
 ## Slide 15 data-flow redesign
 
 Replaced the three text columns with an editable diagram: site inputs split into training and reserved-test branches, training produces frozen settings, and both branches enter held-out evaluation. Orthogonal vector arrows terminate at their destination blocks. The slide explicitly describes a proposed protocol; none of its performance metrics are presented as measured results from this project. Updated presenter notes and oral script.
+
+## V8 review clarifications
+
+Slide 8 now names the rank/57 scale change and displays the unvalidated-detector qualification prominently. Slide 15 states that independent monthly production records are required and currently unavailable, with event/non-event evaluation as the fallback without them. Notes and defense material identify records to seek and describe training-only calibration in a repeated leave-one-plant-out experiment. No new analysis, result, figure or dataset was introduced.

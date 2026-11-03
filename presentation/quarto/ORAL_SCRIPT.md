@@ -62,7 +62,7 @@ This gives a local radiometric contrast. L2A values can contain reflected sunlig
 
 The previous slide gives one background-adjusted SWIR value per usable acquisition. Here we ask when that series changed. This chart uses the 57 usable BF1 observations from the supplied images; the earlier full-series plot used the separate public rerun.
 
-First, rank the indicator values from low to high. Each dot is one observation's rank, not its temperature or production. The model scans possible dates and compares a before/after split with no change, requiring at least eight observations on each side. The horizontal lines show the fitted mean ranks before and after the leading candidate.
+Slide 5 uses the original SWIR contrast; this plot uses normalized ranks. First, rank the 57 indicator values from low to high and divide the ranks by 57. The ranking limits the influence of extremes, but does not preserve their physical amplitude. Each dot is one observation's rank, not its temperature or production. The model scans possible dates and compares a before/after split with no change, requiring at least eight observations on each side. The horizontal lines show the fitted mean ranks before and after the leading candidate.
 
 The leading candidate is near 5 September, between the 4 and 6 September views. The BIC gain is 9.2. Block-permutation p-values are 0.056 and 0.122, so significance is not established. Controls also show changes, and masks and features move the candidate date.
 
@@ -128,7 +128,9 @@ Those three tests also define how I would evaluate the method at another plant.
 
 Follow the two paths. Prepare comparable site inputs, then split by plant. The upper branch calibrates the load mapping and detection rules using training plants, then freezes the method. The lower branch keeps the reserved plant out of fitting.
 
-The frozen method and the reserved observations meet only at evaluation. Compare the predictions with independent production and event records: monthly tonnage error, false alerts, event recall and detection delay, with missing-data coverage. This is the proposed test protocol; cross-site performance has not been measured here. EAF and DRI require different indicators and production mappings.
+The production records in this proposed diagram are a requirement, not data we currently have. I would seek independent monthly site production and process records, plus dated event and non-event logs. Without monthly production, I can evaluate documented activity events but cannot measure monthly tonnage errors.
+
+The frozen method and the reserved observations meet only at evaluation. Compare the predictions with independent production and event records: monthly tonnage error, false alerts, event recall and detection delay, with missing-data coverage. With enough plants, repeat the evaluation by leaving one entire plant out each time; every fitted setting stays within that fold’s training plants. This is the proposed test protocol; cross-site performance has not been measured here. EAF and DRI require different indicators and production mappings.
 
 ## 16 · Closing · 16:55–17:40
 

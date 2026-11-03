@@ -32,6 +32,8 @@ These are each area's own best split, not a comparison at one common event date.
 
 **What the permutation test does cover:** The code scans all admissible split dates again within each of 499 block permutations, requiring eight usable observations on each side. It compares the maximum split statistic under an approximate block-exchangeable null. Thus the date search is repeated in the null procedure. It does not account for all analyst choices across masks/features or establish that a seasonal time series satisfies that null. Four views also span different calendar durations when observations are missing.
 
+The slide-8 chart divides the 57 supplied-run average ranks by 57. It preserves order and ties, not original SWIR amplitude; the earlier raw-value chart uses the separate public run.
+
 The implementation reports G = n log(SSE₀/SSE₁) and ΔBIC = G − 2 log(n), on ranked observations. Read ΔBIC as the implemented model-comparison score, not an effect size or calibrated industrial specificity.
 
 **Next experiment:** Select industrial controls and no-event periods independently of the observed split. Learn seasonal adjustments and choose amplitude/persistence rules using training periods only. Freeze the entire procedure, including mask/feature selection, before testing held-out sites and periods. Report false alerts per site-month, event recall and precision, with uncertainty and missing-data coverage. A few selected controls cannot calibrate a false-alarm rate.
@@ -79,6 +81,12 @@ References: main slide 13; [acquisition QA](data/final/acquisition_qa_timeline.c
 ## 6. What is validated, and what would you test on a second plant?
 
 **Answer, about 40 seconds:** “The repository checks numerical accounting and reproduces the supplied-data pipeline. The satellite observations show a local signal change. We have not measured monthly production error, established its physical attribution or calibrated prospective event detection. On a second BF–BOF plant, I would freeze the method before testing and obtain independent production records, dated process events and no-event periods. I would evaluate both tonnage error and event detection against simple baselines.”
+
+### Required records and a fallback
+
+Monthly site production and process records have not been obtained. Request operator-provided monthly crude-steel/hot-metal totals, scrap and process records, and dated event logs with labeled non-event periods. Independently documented site-level monthly reports could also serve if dates, units and reporting boundaries match. These are proposed sources to obtain, not datasets already available to this project.
+
+Without monthly production, evaluate only the documented event and non-event task, with date-label uncertainty and observation coverage. Retain conditional tonnage scenarios but do not report monthly prediction error. Keep the reserved site's outcomes out of threshold, feature and load calibration. If enough plants are available, repeat the experiment with one whole plant held out in each fold; fit and select settings using only that fold's training plants.
 
 ### What was recalculated?
 

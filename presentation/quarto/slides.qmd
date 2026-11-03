@@ -150,17 +150,17 @@ L2A products express surface reflectance; hot-target emission can contaminate re
 
 ## Locating BF1’s activity change in the SWIR series {.final-main}
 
-<div class="evidence-labels"><span class="evidence-label inferred">INFERRED</span></div><p class="change-input">From slide 7: <strong>one background-adjusted SWIR value per usable date</strong>.</p>
+<div class="evidence-labels"><span class="evidence-label inferred">INFERRED</span></div><p class="change-input">From slide 7: SWIR contrasts → <strong>normalized ranks (rank / 57)</strong>.</p>
 <div class="change-explanation"><div class="change-steps">
-<h3>1 · Rank the SWIR values</h3><p>Rank the SWIR values from low to high to limit the influence of extremes.</p>
+<h3>1 · Rank the SWIR values</h3><p>Rank values from low to high, then divide by 57. This removes amplitude information.</p>
 <h3>2 · Scan possible dates</h3><p>Compare a before / after split with no change. Require ≥8 views per side.</p>
 <h3>3 · Keep the leading candidate</h3><strong class="change-date">≈5 September</strong><p>Between the 4 and 6 September views.</p>
-</div><div><img class="evidence-figure" src="figures/final/bf1_change_scan.svg" alt="Ranked supplied-image BF1 SWIR contrasts across July–December; the 5 September candidate separates the two fitted mean ranks" style="height:435px"></div></div><p class="change-next">This candidate date selects BF1’s assumed load regime in the next slide.</p><div class="evidence-caption">Supplied run only · ΔBIC = 9.2; block-permutation p = 0.056 / 0.122 (4 / 8 views). Significance is not established; controls also show changes. This is an activity-change candidate, not a confirmed shutdown date. Public hot-pixel and control comparisons: Appendix C7. <a href="#appendix-c-sensitivity">Technical detail ↗</a></div>
+</div><div><img class="evidence-figure" src="figures/final/bf1_change_scan.svg" alt="Ranked supplied-image BF1 SWIR contrasts across July–December; the 5 September candidate separates the two fitted mean ranks" style="height:435px"></div></div><p class="change-next"><strong>Exploratory candidate; the shutdown detector is not validated.</strong></p><div class="evidence-caption">Next: the date selects an assumed BF1 load regime. Supplied run · ΔBIC = 9.2; block-permutation p = 0.056 / 0.122 (4 / 8 views). Significance is not established; controls also change. Public diagnostics: Appendix C7. <a href="#appendix-c-sensitivity">Technical detail ↗</a></div>
 
 ::: {.notes}
 Change timing · 75 seconds. Connect this slide to the previous extraction: each usable acquisition supplies one background-adjusted SWIR contrast. The chart uses the supplied-image BF1 series only, 57 observations. Slide 5 showed the public-run radiometric series; the two runs and their values remain separate.
 
-The temporal model ranks these contrasts from low to high, reducing the effect of extreme magnitudes. Each dot shows the rank of one observation, not its temperature or production. Horizontal lines are the fitted mean ranks on each side of the candidate. The model scans admissible dates, with at least eight usable observations per side, and compares one split with no change. It does not infer an operating load.
+Slide 5 displays the original radiometric contrast; this chart displays normalized ranks. The temporal model ranks the 57 supplied-run contrasts from low to high, then divides the average ranks by 57. Values range from 1/57 to 1 when ranks are untied. This limits the influence of extreme magnitudes, but removes information about absolute SWIR amplitude. Each dot shows the rank of one observation, not its temperature or production. Horizontal lines are the fitted mean ranks on each side of the candidate. The model scans admissible dates, with at least eight usable observations per side, and compares one split with no change. It does not infer an operating load.
 
 The leading BF1 candidate is near 5 September, the midpoint of the 4 and 6 September acquisitions. Delta BIC is 9.2, while block-permutation p-values .056 and .122 do not establish significance. Controls also change, and feature/mask choices move the candidate. All public hot-pixel counts and control statistics remain in Appendix C7; these descriptive comparisons are not independent validation.
 
@@ -267,14 +267,14 @@ Clouds remove observations, seasonal sun angles change reflected radiance, and 2
 <div class="transfer-test-input">Held-out observations</div>
 <div class="transfer-box transfer-results"><span>03 · EVALUATE</span><h3>Test performance</h3><p>Monthly tonnage error<br>False alerts + delay<br>Event recall<br>Missing-data coverage</p></div>
 </div>
-<div class="evidence-caption">Reuse the processing code; test the load mapping at each site. EAF and DRI need different indicators and production models. <a href="#appendix-g">Technical detail ↗</a></div>
+<div class="evidence-caption">Monthly site production records are required and are not available here. Without them, test documented events and labeled non-event periods; monthly tonnage error remains unknown. <a href="#appendix-g">Technical detail ↗</a></div>
 
 ::: {.notes}
 Transfer test · 60 seconds. Follow the data paths. Comparable BF–BOF site inputs are prepared with dated assets, verified capacity units, consistent pixel QA and independent production/process records. Reserve the test plant before fitting any model settings.
 
 The upper branch uses training plants to calibrate operating-load mappings and choose seasonal/control rules. Freeze thresholds, features and model settings before evaluation. The lower branch keeps the reserved plant out of that fitting. Its observations and outcome records enter only the final test.
 
-Both paths converge at evaluation: apply the frozen method to the unseen plant, then compare its scenarios and alerts with independent records. Report monthly tonnage errors, event recall, false alerts and detection delay, with missing-data coverage and uncertainty. This diagram describes a proposed protocol, not cross-site performance already established here. Reusable code still needs site-specific scientific checks. EAF and DRI require distinct observables and production mappings.
+Both paths converge at evaluation: apply the frozen method to the unseen plant, then compare its scenarios and alerts with independent records. Access to such site-level production records is a prerequisite, not an available asset in this study. Seek monthly crude-steel and hot-metal totals, scrap/process records and dated event/non-event logs from operators or independently documented site-level reports with matching boundaries. Without monthly production, restrict the evaluation to documented events and labeled non-event periods; no monthly tonnage-error claim is possible. With enough plants, repeat the procedure leaving one entire plant out each time, fitting all settings only on the other plants. Report monthly tonnage errors, event recall, false alerts and detection delay, with missing-data coverage and uncertainty. This diagram describes a proposed protocol, not cross-site performance already established here. Reusable code still needs site-specific scientific checks. EAF and DRI require distinct observables and production mappings.
 
 Transition: return to the observed BF1 change and the conditional steel scenario.
 :::
