@@ -3,7 +3,7 @@
   "original_figures_preserved_and_used": 21,
   "new_python_figures": 9,
   "native_mass_balance": "page 9; quantities calculated from assumptions; screenshot preview supplied",
-  "native_annual_comparison": "page 12; reported annual actual versus post-hoc H1 engineering extension plus unchanged H2; 365 daily and 12 monthly rows; no annual benchmark numeric input; common zero-based Mt scale",
+  "native_annual_comparison": "page 12; annual reported total / H1 unknown / H2 conditional scenario; no annual estimate, residual or validation implied",
   "main_slides": 17,
   "appendix_slides": 41,
   "daily_rows": 184,
@@ -314,6 +314,6 @@
       "sha256": "912e3ec15ac1c3e098dc08958a3c3a2d51ab5e420724cc3dbdd1e64c8ecfc57b"
     }
   ],
-  "final_pdf_sha256": "4e41a5dfaaa4fa57ae9ab5514079d3a44e508afb83222fe94c58c6bf1f43ec5d",
+  "final_pdf_sha256": "2006b19403046e11c3b55724c40fef0fefb8f99d127ee047ab91ddce7608be4c",
   "visual_review": "See SCIENTIFIC_QA.md; automated checks alone do not establish visual or scientific validity."
 }

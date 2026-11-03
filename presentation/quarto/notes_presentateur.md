@@ -258,25 +258,27 @@ Read one example before comparing bar lengths; distinguish low/high input values
 
 The annual report provides an external comparison, with an important boundary qualification.
 
-## 12. 2023: estimated and reported annual steel output
+## 12. Annual reporting cannot validate the H2 estimate
 
 **Suggested time: 13:10–14:10 (60 s).**
 
 **Say**
 
-Both bars now cover the full year 2023. The company reports 2.40 million tonnes for Méditerranée. Our conditional annual scenario gives about 2.39 million tonnes. The reporting unit includes Fos and Saint-Chély; matching boundaries remain unverified.
+The company reports 2.40 million tonnes for the full year 2023, at Méditerranée reporting-unit level. Our modeled site and that reporting unit have not been shown to have identical boundaries.
 
-The annual scenario adds two separately calculated halves. January–June contributes 1.236 million tonnes, assuming BF1 at 75%, BF2 off until 1 April and then at 75%. April is reported; the first day and loads are assumed. This half has no satellite timing. July–December retains the original six-month model: 1.158 million tonnes. Their sum is 2.394.
+The lower panels show the scope of this study. January–June has no independent satellite production estimate in the main analysis. July–December has six monthly model scenarios totaling about 1.16 million tonnes.
 
-Moving the assumed BF2 restart within April gives 2.26–2.39 million tonnes. The annual reported total was not a numeric input, but this extension is retrospective. Close annual totals do not establish monthly accuracy.
+Subtracting that scenario from the annual total only creates a residual; it cannot tell us whether the second-half scenario is correct. An assumed first-half load scenario would also depend on unverified industrial inputs.
+
+A useful next step is to analyze the January–June archive with assumptions fixed before annual comparison. Even agreement over a full year would not establish monthly accuracy.
 
 **Point to**
 
-Compare the two full-year bars, then read H1 plus H2 equals the annual total. Emphasize that H1 is assumed, not the old subtraction residual. Show the April-date sensitivity.
+Read the full-year reported total first. Then point to the question mark for Jan–Jun and the explicitly six-month modeled total for Jul–Dec. These panels show time coverage, not a production allocation.
 
 **If asked — outside the main schedule**
 
-This is a newly added post-hoc engineering extension, not the original satellite prediction period and not blind validation. H1 uses 181 BF1 active-load days and 91 BF2 active-load days for an assumed 1 April restart, with BF2 at zero beforehand. Existing capacities, metallic-charge scrap share, yield and daily cap are retained. H2 is unchanged byte-for-byte as an input table. The annual 2.4 Mt is used only for external display, never to calculate H1. The full 1–30 April timing range is not a confidence interval. Reported annual output is rounded to 0.1 Mt, so no precise percentage-accuracy claim follows. The separate annual-constrained experiment fits to annual output and is not this extension. Details: data/annual_extension_summary.json and scripts/annual_extension.py.
+Sentinel-2 archives before July exist; they have not been incorporated into an independent H1 production estimate in the main analysis. The historical BF2 backtest is a separate retained exercise with incomplete reproducibility. The former 1.24 Mt residual was subtraction. A later 1.236 Mt H1 assumption-only extension yielded a 2.394 Mt annual scenario; it has been withdrawn from the main comparison because it supplied no independent satellite H1 and could imply validation. Its calculation is retained only as a superseded experiment, not a current result. The reported annual total is rounded and covers Fos plus Saint-Chély finishing.
 
 **Transition**
 
@@ -610,7 +612,7 @@ December 2022 BF2 idling, April 2023 restart and September 2023 BF1 idling are r
 
 **Answer — for questions only**
 
-This retained appendix chart shows the old annual-minus-H2 residual, not the new H1 extension. Its 1.24 Mt remains subtraction conditional on matching reporting boundaries; it is not measured H1. Main slide 12 now independently calculates H1 from explicit assumed loads and an April restart day, then adds unchanged H2 to obtain the annual scenario. That calculation does not take the annual reported value as a numeric input, but was added retrospectively with the annual result known. Do not confuse it with the separate annual-constrained fit. All comparisons remain conditional and cannot validate monthly errors.
+This retained appendix illustrates annual-minus-H2 subtraction only. The 1.24 Mt residual is conditional on common reporting boundaries and is neither measured H1 nor an independent H1 estimate. Any H2 choice can be reconciled arithmetically with the annual total by changing this residual, so the diagram cannot validate H2. Main slide 12 shows H1 as not independently estimated. The later assumption-only annual extension has been withdrawn from the main comparison. An imagery-based Jan–Jun extension remains future work; the separate annual-constrained fit is not external validation either.
 
 ## 54. G4 · Methods tried and proposed follow-up tests
 

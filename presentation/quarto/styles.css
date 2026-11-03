@@ -24,6 +24,7 @@
   --panel-inferred: #eee7f7;
   --panel-total: #f4dac9;
   --panel-edge: #bcc8d5;
+  --panel-unknown: #edf0f4;
   --serif: "Source Serif 4", Georgia, serif;
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --mono: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -1151,3 +1152,20 @@ body {
 .reveal .annual-extension-breakdown > b { font-size: 35px; text-align: center; align-self: center; }
 .reveal .slides .annual-extension-assumptions { font-size: 24px; line-height: 1.45; margin: 20px 0 15px; }
 .reveal .slides .annual-extension-sensitivity { font-size: 26px; line-height: 1.4; margin: 0 0 20px; }
+
+/* Scope of the annual report and the six-month scenario, without reconciliation. */
+.reveal .annual-known-total { display: flex; gap: 80px; align-items: center; background: var(--ink); color: #fffdf8; padding: 22px 30px; margin: 25px 0; }
+.reveal .annual-known-total span { display: block; font-size: 20px; color: #e1e5ec; margin-bottom: 10px; }
+.reveal .annual-known-total strong { display: block; font-size: 64px; color: #fffdf8; white-space: nowrap; }
+.reveal .annual-known-total p { font-size: 27px; line-height: 1.5; color: #fffdf8; margin: 0; }
+.reveal .annual-coverage-heading { font-size: 28px; margin: 25px 0 18px; }
+.reveal .annual-coverage { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 35px; }
+.reveal .annual-coverage > div { padding: 22px 28px; border: 1px solid var(--panel-edge); border-top: 3px solid var(--muted); }
+.reveal .annual-unknown { background: var(--panel-unknown); }
+.reveal .annual-coverage > .annual-h2 { background: var(--panel-observed); border-top-color: var(--cool); }
+.reveal .annual-coverage span { display: block; font-size: 21px; color: var(--muted); margin-bottom: 8px; }
+.reveal .annual-coverage strong { display: block; font-size: 54px; color: var(--ink); margin-bottom: 12px; white-space: nowrap; }
+.reveal .annual-coverage h3 { font-size: 28px; margin: 0 0 12px; }
+.reveal .annual-coverage p { font-size: 24px; line-height: 1.4; margin: 0; }
+.reveal .slides .annual-limit { font-size: 28px; line-height: 1.4; font-weight: 600; margin: 25px 0 18px; }
+.reveal .slides .annual-next { font-size: 25px; line-height: 1.4; margin: 0 0 18px; }

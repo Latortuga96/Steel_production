@@ -35,18 +35,16 @@ with sync_playwright() as p:
         state = page.evaluate("""() => {
           const style=e=>getComputedStyle(e);
           const body=style(document.body);
-          const panels=[...document.querySelectorAll('.annual-extension-breakdown > div')].map(e=>({
+          const panels=[...document.querySelectorAll('.annual-coverage > div')].map(e=>({
             role:e.className,background:style(e).backgroundColor,
             text:style(e.querySelector('p')).color,label:style(e.querySelector('span')).color,
             value:style(e.querySelector('strong')).color,valueSize:parseFloat(style(e.querySelector('strong')).fontSize)
           }));
-          const bars=[...document.querySelectorAll('.annual-compare-track > div')].map(e=>({background:style(e).backgroundColor,text:style(e.querySelector('strong')).color}));
-          const axis=document.querySelector('.annual-compare-axis span:last-child');
-          return {scheme:body.colorScheme,body:body.backgroundColor,panels,bars,axis:{text:axis.textContent,whiteSpace:style(axis).whiteSpace,height:axis.getBoundingClientRect().height,fontSize:parseFloat(style(axis).fontSize)}};
+          const bars=[...document.querySelectorAll('.annual-known-total')].map(e=>({background:style(e).backgroundColor,text:style(e.querySelector('strong')).color}));
+          return {scheme:body.colorScheme,body:body.backgroundColor,panels,bars};
         }""")
         assert state["scheme"] == "light" and state["body"] == "rgb(247, 245, 240)"
-        assert state["axis"]["whiteSpace"] == "nowrap" and state["axis"]["height"] < 1.6 * state["axis"]["fontSize"]
-        assert len({row["background"] for row in state["panels"]}) == 3
+        assert len(state["panels"]) == 2 and len({row["background"] for row in state["panels"]}) == 2
         for panel in state["panels"]:
             panel["text_contrast"] = round(contrast(panel["text"], panel["background"]), 2)
             panel["label_contrast"] = round(contrast(panel["label"], panel["background"]), 2)

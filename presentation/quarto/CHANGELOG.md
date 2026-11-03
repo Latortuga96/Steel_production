@@ -1,5 +1,11 @@
 # Final presentation changes
 
+## Withdraw unsupported annual comparison — 4 November 2026
+
+Slide 12 now separates the reported 2023 annual total (2.40 Mt), H1 not independently estimated, and the unchanged H2 conditional scenario (1.16 Mt). The assumed 2.394 Mt annual extension has been withdrawn from the main presentation and active build. Annual reporting cannot validate H2 without independent H1 information and matching industrial boundaries. Notes and audits follow this scope. See `ANNUAL_COMPARISON.md`.
+
+The main slide uses a navy reported-total block, a neutral unknown-H1 panel and a blue conditional-H2 panel. No annual prediction bar or subtraction is shown. Earlier entries below record superseded revisions.
+
 ## Copy cleanup and consistent panel colours — 4 November 2026
 
 Simplified the annual comparison's title, heading, labels and caveat with the no-ai-slop skill. Replaced the single grey annual-calculation strip with separate assumption, original-model and total panels. Shared pale-blue/peach/violet colour variables now apply to the methodology, regimes, candidate and transfer panels. Declared light colour-scheme and exact print colours, and kept the Mt axis unit unbroken. HTML/PDF regenerated and Chromium light/dark-preference contrasts checked; native Firefox inspection remains unavailable through the current computer-use tool.

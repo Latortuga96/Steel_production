@@ -17,7 +17,7 @@ English scientific presentation: **17 main slides and 41 technical appendix slid
 | `speaker_notes.json` | Single source for integrated notes, both Markdown note files and the rehearsal script |
 | `SPEAKER_NOTES_REVIEW.md` | Scope, corrections and checks from the complete speaker-note review |
 | `FINAL_PROOFREAD.md` | Final 58-page visual and text checklist, corrections and verification scope |
-| `ANNUAL_COMPARISON.md` | New annual scenario: assumed H1 extension + unchanged original H2, assumptions and sensitivity |
+| `ANNUAL_COMPARISON.md` | Annual reporting context, missing independent H1 estimate and H2 validation limits |
 | `review/color_rendering_qa.json` | Chromium HTML palette/contrast checks with light and dark system preferences; Firefox is not claimed as tested |
 | `EDITORIAL_REVIEW.md` | No-ai-slop copy edits and the five targeted feedback corrections |
 | `review/main-contact-sheet.png` | All 17 main slides |
@@ -51,7 +51,7 @@ Open `slides.html` for the editable-source browser presentation; press S for not
 
 For note edits, update `speaker_notes.json` and run the assembler before rendering. Main notes separate speech, visual cues, optional answers and transitions. Suggested timing includes pauses and pointing; it has not been measured in a live rehearsal. Check consistency with `python presentation/quarto/scripts/audit_speaker_notes.py`.
 
-Slide 12 compares two full-year 2023 totals. The annual model extends H1 with explicit assumed loads and an April restart, then adds original H2. The assembler regenerates its 365-day/12-month tables through `scripts/annual_extension.py`. This is a post-hoc engineering scenario, not a new full-year satellite prediction; see `ANNUAL_COMPARISON.md`.
+Slide 12 now separates the reported 2023 annual total (2.40 Mt), H1 not independently estimated, and the unchanged H2 conditional scenario (1.16 Mt). The assumed 2.394 Mt annual extension has been withdrawn from the main presentation and active build. Annual reporting cannot validate H2 without independent H1 information and matching industrial boundaries. Notes and audits follow this scope. See `ANNUAL_COMPARISON.md`.
 
 The assembler reuses the archived source for retained supporting slides and writes the current deck and notes. Make lasting main-deck changes in `scripts/assemble_final_deck.py`; chart changes belong in `scripts/build_final_figures.py`. `slides.qmd` is the resulting editable source and may also be edited directly for a one-off revision.
 

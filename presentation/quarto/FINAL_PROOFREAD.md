@@ -1,6 +1,6 @@
 # Final slide-by-slide proofread — 4 November 2026
 
-Subsequent annual-comparison revision: slides 10, 12 and appendix G3 were updated and visually rechecked. Slide 12 now compares a full-year assumed H1 + original H2 scenario with annual reported output, replacing the residual graphic. Its new daily/monthly accounting is checked separately; see `ANNUAL_COMPARISON.md`. Checklist rows below record the preceding complete proofread.
+Current scope correction — 4 November 2026: Slide 12 now separates the reported 2023 annual total (2.40 Mt), H1 not independently estimated, and the unchanged H2 conditional scenario (1.16 Mt). The assumed 2.394 Mt annual extension has been withdrawn from the main presentation and active build. Annual reporting cannot validate H2 without independent H1 information and matching industrial boundaries. Notes and audits follow this scope. See `ANNUAL_COMPARISON.md`.
 
 All 58 rendered pages were inspected individually at 1600×900, including the 17 main slides and 41 appendix slides. Changed pages were re-inspected after regeneration. The review covers spelling, wording, line breaks, labels, units, alignment, text/image placement, chart readability, source distinctions and consistency of reported versus modeled quantities. The original scientific figures remain byte-for-byte unchanged.
 

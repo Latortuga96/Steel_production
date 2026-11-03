@@ -1,5 +1,11 @@
 # Copy edit and targeted feedback
 
+## Withdraw unsupported annual comparison — 4 November 2026
+
+Slide 12 now separates the reported 2023 annual total (2.40 Mt), H1 not independently estimated, and the unchanged H2 conditional scenario (1.16 Mt). The assumed 2.394 Mt annual extension has been withdrawn from the main presentation and active build. Annual reporting cannot validate H2 without independent H1 information and matching industrial boundaries. Notes and audits follow this scope. See `ANNUAL_COMPARISON.md`.
+
+The main slide uses a navy reported-total block, a neutral unknown-H1 panel and a blue conditional-H2 panel. No annual prediction bar or subtraction is shown. Earlier entries below record superseded revisions.
+
 ## Annual comparison copy and panel colours — 4 November 2026
 
 Applied the no-ai-slop skill to the revised annual comparison. Removed the repeated explanation that both bars cover a full year, shortened the calculation heading, replaced “assumed extension” with “assumed loads”, and replaced the on-slide “post-hoc” / “annual-minus-H2” wording with a plain description of the retrospective H1 addition. Retained the numerical assumptions, source boundary, timing sensitivity and monthly-accuracy limit. The requested closing quotation remains unchanged. The edit preserves the scientific meaning, uses direct labels, removes redundant metacommentary and adds no numerical claim.

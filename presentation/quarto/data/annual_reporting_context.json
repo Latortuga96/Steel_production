@@ -3,12 +3,33 @@
   "quantity": "Reported annual crude-steel production",
   "unit": "million tonnes",
   "entity": "ArcelorMittal Mediterranee reporting unit",
-  "locations": ["Fos-sur-Mer", "Saint-Chely"],
+  "locations": [
+    "Fos-sur-Mer",
+    "Saint-Chely"
+  ],
   "boundary_note": "Reports describe Saint-Chely as a finishing facility. Equivalence of the reporting unit to the modeled Fos-sur-Mer site has not been independently established.",
   "annual": [
-    {"year": 2022, "mt": 3.1, "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342923000005/mt-20221231.htm", "locator": "Europe crude-steel table, printed page 111", "verification": "Company-authored SEC filing table inspected through web search; corroborated by indexed company PDF"},
-    {"year": 2023, "mt": 2.4, "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342924000005/mt-20231231.htm", "locator": "Europe crude-steel table, printed page 95; site description pp.97-98", "verification": "Company-authored SEC filing table and site description inspected"},
-    {"year": 2024, "mt": 1.9, "url": "https://corporate.arcelormittal.com/media/if0baqyg/annual-report-2024.pdf", "locator": "Europe crude-steel table, printed page 65, PDF index 64; site description pp.66-67", "verification": "Company PDF table, text and page screenshot inspected"}
+    {
+      "year": 2022,
+      "mt": 3.1,
+      "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342923000005/mt-20221231.htm",
+      "locator": "Europe crude-steel table, printed page 111",
+      "verification": "Company-authored SEC filing table inspected through web search; corroborated by indexed company PDF"
+    },
+    {
+      "year": 2023,
+      "mt": 2.4,
+      "url": "https://www.sec.gov/Archives/edgar/data/1243429/000124342924000005/mt-20231231.htm",
+      "locator": "Europe crude-steel table, printed page 95; site description pp.97-98",
+      "verification": "Company-authored SEC filing table and site description inspected"
+    },
+    {
+      "year": 2024,
+      "mt": 1.9,
+      "url": "https://corporate.arcelormittal.com/media/if0baqyg/annual-report-2024.pdf",
+      "locator": "Europe crude-steel table, printed page 65, PDF index 64; site description pp.66-67",
+      "verification": "Company PDF table, text and page screenshot inspected"
+    }
   ],
-  "comparison": "2023 annual total minus the unchanged H2 model gives a conditional H1 residual, not measured H1 production. No annual fit or monthly accuracy claim follows. 2024 is later contextual information, not a model input."
+  "comparison": "Main slide: reported annual output, H1 not independently estimated, and unchanged conditional H2 scenario. Annual reporting cannot validate H2 alone. Subtraction is retained only as an appendix diagnostic, not an independent H1 estimate. 2024 is contextual information, not a model input."
 }

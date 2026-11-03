@@ -1,33 +1,29 @@
-# Annual comparison added on 4 November 2026
+# Annual reporting and the H2 model
 
-The original satellite-timed model covers **July–December 2023**, with six monthly estimates totaling **1,157,631.587 t**. It does not cover three quarters or a full year. Slide 10 now names the six-month period explicitly.
+The original analysis covers July–December 2023: six monthly conditional estimates totaling **1,157,631.587 t** (1.16 Mt). It does not independently estimate January–June production.
 
-The previous main-slide residual was annual reported output minus modeled H2. That arithmetic did not create an independent H1 estimate. It has been removed from the main slide. The original figure remains in appendix G3, explicitly labeled as a separate subtraction diagnostic.
+Slide 12 separates three quantities and statuses:
 
-## New full-year scenario
+| Period | Value | Status |
+|---|---:|---|
+| January–December 2023 | 2.40 Mt | Published annual crude-steel output, Méditerranée reporting unit |
+| January–June 2023 | ? | Not independently estimated in the main analysis |
+| July–December 2023 | 1.16 Mt | Conditional model scenario from supplied imagery and industrial assumptions |
 
-`scripts/annual_extension.py` calculates H1 daily from explicit industrial assumptions, then adds the unchanged original H2 daily series. The **2.4 Mt annual reported total is not an input to this calculation**. The extension is nevertheless post hoc: it was added with the annual report already known. It is not blind validation or a new full-year satellite prediction.
+The two half-year panels show time coverage, not a measured allocation of the annual total. Annual output alone cannot establish whether the H2 estimate is correct. The reporting unit includes Fos and Saint-Chély finishing; equivalence to the modeled Fos boundary remains unverified. The published total is rounded.
 
-For the central extension:
+Subtracting modeled H2 from annual reporting produces an implied residual, not an independent H1 estimate. Any H2 choice can be reconciled by changing that residual. The original subtraction figure remains in appendix G3 only as a qualified diagnostic, not validation.
 
-- BF1 stays at the existing 75% assumed load throughout January–June: 181 days.
-- BF2 has zero assumed load in January–March and 75% from **1 April**: 91 active-load days. The report supplies April as the restart month; the first day, immediate return to full assumed load and zero preceding production are conventions.
-- Per-furnace hot-metal capacity, scrap share of metallic charge, metallic yield and daily site ceiling are unchanged from `metadata/assumptions.yaml`. Apply the cap daily before summing.
-- No satellite timing is used for H1 in this extension. No load, capacity or restart day is fitted numerically to annual output.
+## What would improve the comparison
 
-| Component | Period | Tonnes | Basis |
-|---|---|---:|---|
-| H1 extension | January–June | 1,236,164.384 | Assumed loads and reported restart month; day assumed |
-| Original H2 | July–December | 1,157,631.587 | Existing satellite candidate timing + industrial assumptions |
-| Full-year scenario | January–December | **2,393,795.971** | Sum of the two components |
-| Published annual total | January–December | **2,400,000** | Rounded Méditerranée reporting-unit output |
+Sentinel-2 archives exist before July. The main analysis has not processed them into an independent H1 production scenario. The separate historical BF2 backtest is not a full-year production estimate and is not fully reproduced in this repository.
 
-At fixed other inputs, placing the BF2 restart on any date from 1–30 April gives **2,261,999.033–2,393,795.971 t** annually. This is sensitivity to that date alone, not a confidence interval or a complete uncertainty range. The chosen central date is the earliest date in the reported month and therefore the highest total in this date-only range.
+A future extension should analyze January–June imagery with industrial assumptions fixed before comparing annual output, then sum the twelve monthly scenarios. Matching reporting boundaries must also be established. Even a close annual total would not prove monthly accuracy or calibrate loads from SWIR.
 
-The report rounds production to 0.1 Mt. Its unit includes Fos and Saint-Chély finishing; equivalence to the modeled site boundary remains unverified. A close annual total cannot establish monthly accuracy, satellite-to-load calibration or reliable event detection. No precise percentage-accuracy claim is justified.
+## Withdrawn experiment
 
-## Reproduce and check
+The previous revision added an assumption-only H1 extension (1.236 Mt) to H2, producing 2.394 Mt. It was post hoc, used no H1 satellite timing, and did not establish independent H1 accuracy. Its near match to 2.40 Mt should not be presented as validation. It has been removed from the main slide and active build/audit. Historical outputs are retained in `archive/withdrawn_annual_extension/`; its generator is available in Git history at commit `832e165`.
 
-Run `python presentation/quarto/scripts/annual_extension.py`, or run the slide assembler, which calls that generator. Outputs: `data/annual_extension_daily.csv` (365 days), `data/annual_extension_monthly.csv` (12 months), and `data/annual_extension_summary.json` (assumptions, hashes and all 30 restart-date totals).
+## Verification
 
-The generator checks the central H1 sum against a closed-form furnace-day calculation. The deck audit verifies daily/monthly/full-year sums, all annual graph values/scale widths, and equality of every H2 daily output with the original frozen table. The primary scenario, original scientific inputs and original figures remain unchanged. The separate annual-constrained fit is a different experiment that does use annual output and is not the annual estimate shown here.
+The deck audit checks the reported source link, H1 unknown label, H2 total and absence of the withdrawn annual totals on slide 12. Original H2 daily/monthly accounting, original figures and scientific inputs remain unchanged. Speaker notes, PDF layout and HTML contrast are checked separately.

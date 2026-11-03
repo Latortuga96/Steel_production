@@ -128,15 +128,17 @@ The remaining factors and complete tornado are in E7, with exact endpoint tables
 
 The annual report provides an external comparison, with an important boundary qualification.
 
-## 12. 2023: estimated and reported annual steel output
+## 12. Annual reporting cannot validate the H2 estimate
 
-*13:10–14:10 (60 s). Visual cue: Compare the two full-year bars, then read H1 plus H2 equals the annual total. Emphasize that H1 is assumed, not the old subtraction residual. Show the April-date sensitivity.*
+*13:10–14:10 (60 s). Visual cue: Read the full-year reported total first. Then point to the question mark for Jan–Jun and the explicitly six-month modeled total for Jul–Dec. These panels show time coverage, not a production allocation.*
 
-Both bars now cover the full year 2023. The company reports 2.40 million tonnes for Méditerranée. Our conditional annual scenario gives about 2.39 million tonnes. The reporting unit includes Fos and Saint-Chély; matching boundaries remain unverified.
+The company reports 2.40 million tonnes for the full year 2023, at Méditerranée reporting-unit level. Our modeled site and that reporting unit have not been shown to have identical boundaries.
 
-The annual scenario adds two separately calculated halves. January–June contributes 1.236 million tonnes, assuming BF1 at 75%, BF2 off until 1 April and then at 75%. April is reported; the first day and loads are assumed. This half has no satellite timing. July–December retains the original six-month model: 1.158 million tonnes. Their sum is 2.394.
+The lower panels show the scope of this study. January–June has no independent satellite production estimate in the main analysis. July–December has six monthly model scenarios totaling about 1.16 million tonnes.
 
-Moving the assumed BF2 restart within April gives 2.26–2.39 million tonnes. The annual reported total was not a numeric input, but this extension is retrospective. Close annual totals do not establish monthly accuracy.
+Subtracting that scenario from the annual total only creates a residual; it cannot tell us whether the second-half scenario is correct. An assumed first-half load scenario would also depend on unverified industrial inputs.
+
+A useful next step is to analyze the January–June archive with assumptions fixed before annual comparison. Even agreement over a full year would not establish monthly accuracy.
 
 Monitoring also depends on when usable observations arrive.
 

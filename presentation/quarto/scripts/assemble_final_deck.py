@@ -40,33 +40,18 @@ def controls_table():
 
 
 def annual_reporting_chart():
-    """Compare full-year quantities; H1 is calculated from loads, not a residual."""
-    from annual_extension import build_annual_extension
-
-    extension = build_annual_extension()
+    """Distinguish an annual reported total from the six-month modeled scope."""
     context = json.loads((HERE / "data/annual_reporting_context.json").read_text(encoding="utf-8"))
     reported = next(row for row in context["annual"] if row["year"] == 2023)
-    modeled = extension["annual_tonnes"] / 1e6
-    h1 = extension["h1_tonnes"] / 1e6
-    h2 = extension["h2_tonnes_unchanged"] / 1e6
-    low = extension["april_restart_timing_min_tonnes"] / 1e6
-    high = extension["april_restart_timing_max_tonnes"] / 1e6
-    rows = []
-    for label, detail, value, cls in [
-        ("REPORTED ACTUAL", "Méditerranée reporting unit", reported["mt"], "annual-actual"),
-        ("MODEL ESTIMATE · 2023", "Fos model + assumed Jan–Jun", modeled, "annual-estimate"),
-    ]:
-        rows.append(f'<div class="annual-compare-row {cls}"><div><strong>{label}</strong><span>{detail}</span></div><div class="annual-compare-track"><div style="width:{value / 3 * 100:.6f}%"><strong>{value:.2f} Mt</strong></div></div></div>')
+    h2 = audit["central_h2_tonnes"] / 1e6
     return (
-        '<p class="annual-compare-lead">Both totals cover <strong>January–December 2023</strong>.</p>'
-        '<div class="annual-compare-chart" role="img" aria-label="Full year 2023: reported actual production 2.40 million tonnes; conditional annual engineering scenario 2.39 million tonnes. Both bars use the same zero-based scale.">'
-        + "".join(rows)
-        + '<div class="annual-compare-axis"><span style="left:0">0</span><span style="left:33.333333%">1</span><span style="left:66.666667%">2</span><span style="left:100%">3 Mt</span></div></div>'
-        + '<h3 class="annual-extension-heading">Annual calculation</h3>'
-        + f'<div class="annual-extension-breakdown"><div class="annual-part-assumed"><span>JAN–JUN · ASSUMED LOADS</span><strong>{h1:.3f} Mt</strong><p>No satellite timing used</p></div><b>+</b><div class="annual-part-satellite"><span>JUL–DEC · ORIGINAL MODEL</span><strong>{h2:.3f} Mt</strong><p>Six monthly estimates</p></div><b>=</b><div class="annual-part-total"><span>JAN–DEC · MODEL TOTAL</span><strong>{modeled:.3f} Mt</strong><p>Sum of twelve months</p></div></div>'
-        + '<p class="annual-extension-assumptions"><strong>H1 assumptions:</strong> BF1 at 75%; BF2 off Jan–Mar, then 75% from <strong>1 April (assumed day)</strong>.<br>Same capacities, scrap, yield and daily site cap as the original model.</p>'
-        + f'<p class="annual-extension-sensitivity">An assumed BF2 restart between 1 and 30 April gives <strong>{low:.2f}–{high:.2f} Mt for the year</strong>.</p>'
-        + caption(f'<a href="{reported["url"]}">ArcelorMittal 2023 report</a>: rounded total for Fos + Saint-Chély; site boundaries may differ. Jan–Jun was added retrospectively from assumed loads. Agreement on an annual total does not establish monthly accuracy.', "appendix-g-plausibility")
+        f'<div class="annual-known-total"><div><span>REPORTED · JANUARY–DECEMBER 2023</span><strong>{reported["mt"]:.2f} Mt</strong></div><p>Annual crude steel<br>ArcelorMittal Méditerranée reporting unit</p></div>'
+        '<h3 class="annual-coverage-heading">Coverage within 2023</h3>'
+        '<div class="annual-coverage"><div class="annual-unknown"><span>JAN–JUN 2023</span><strong>?</strong><h3>Not independently estimated</h3><p>No H1 satellite estimate in the main analysis.</p></div>'
+        + f'<div class="annual-h2"><span>JUL–DEC 2023</span><strong>{h2:.2f} Mt</strong><h3>Conditional model scenario</h3><p>Six monthly estimates from the supplied images.</p></div></div>'
+        + '<p class="annual-limit">Without independent H1 output, the annual total cannot establish whether the H2 estimate is correct.</p>'
+        + '<p class="annual-next">Next test: analyze Jan–Jun imagery with assumptions fixed before comparing annual totals.</p>'
+        + caption(f'<a href="{reported["url"]}">ArcelorMittal 2023 report</a>: annual total for Fos + Saint-Chély finishing; matching the modeled site boundary remains unverified. Historical backtest results are separate and not fully reproduced.', "appendix-g-plausibility")
     )
 
 
@@ -345,7 +330,7 @@ add(
 )
 
 add(
-    "2023: estimated and reported annual steel output",
+    "Annual reporting cannot validate the H2 estimate",
     annual_reporting_chart(),
     "",
 )
@@ -532,7 +517,7 @@ def reuse(index, prefix, anchor, notes, extra=""):
         },
         "appendix-g-plausibility": {
             "if the boundaries matched": "if reporting boundaries match",
-            "Not used to fit the central case.": "This residual is subtraction, not reported H1 or the annual extension on slide 12.",
+            "Not used to fit the central case.": "This residual is subtraction, not reported or independently estimated H1. It cannot validate the H2 scenario.",
         },
         "appendix-g-alternatives": {
             "Rerun on the public archive; pre-registered 2022–23 backtest": "Public-archive rerun; reported 2022–23 backtest (incomplete experiment archive)",
