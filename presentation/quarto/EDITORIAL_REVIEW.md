@@ -1,5 +1,13 @@
 # Copy edit and targeted feedback
 
+## Annual comparison copy and panel colours — 4 November 2026
+
+Applied the no-ai-slop skill to the revised annual comparison. Removed the repeated explanation that both bars cover a full year, shortened the calculation heading, replaced “assumed extension” with “assumed loads”, and replaced the on-slide “post-hoc” / “annual-minus-H2” wording with a plain description of the retrospective H1 addition. Retained the numerical assumptions, source boundary, timing sensitivity and monthly-accuracy limit. The requested closing quotation remains unchanged. The edit preserves the scientific meaning, uses direct labels, removes redundant metacommentary and adds no numerical claim.
+
+Panels now use named shared colour variables: blue for observations/original satellite model, pale peach for assumptions, violet for candidate inference, and stronger peach for the annual total. Labels remain explicit so meaning does not depend on colour alone. The stylesheet declares a light colour scheme and exact print colours. The annual axis unit stays on one line.
+
+`review/color_rendering_qa.json` checks the generated HTML in Chromium with light and dark system preferences; screenshots are `review/annual-html-light.png` and `review/annual-html-dark.png`. Text/bar contrast and panel separation are checked numerically. Direct native Firefox inspection was stopped by the computer-use tool because URL-policy enforcement is unsupported for that browser. No Firefox rendering verification is claimed.
+
 ## Current speaker-note and readability review — 4 November 2026
 
 The current deck contains 17 main slides and 41 appendix slides. All 58 note blocks have been reviewed. Main speeches now distinguish what to say from visual cues and optional technical answers; titles, transitions and suggested timing agree with the rehearsal script through a common JSON source. The script uses concrete descriptions of the rank scan, assumed loads, calendar aggregation and missing validation data. The user's requested closing line remains, with a candidate-date qualification. Earlier sections below describe prior revisions.

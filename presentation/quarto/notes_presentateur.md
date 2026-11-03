@@ -208,7 +208,7 @@ The ceiling is 4.0 Mt/year × 90% assumed availability. Scrap is a fraction of m
 
 Sum those capped daily rates within each calendar month.
 
-## 10. From daily load scenarios to monthly steel totals
+## 10. July–December 2023: six monthly steel estimates
 
 **Suggested time: 10:00–11:25 (85 s).**
 
@@ -258,25 +258,25 @@ Read one example before comparing bar lengths; distinguish low/high input values
 
 The annual report provides an external comparison, with an important boundary qualification.
 
-## 12. Reported annual output and our six-month estimate
+## 12. 2023: estimated and reported annual steel output
 
 **Suggested time: 13:10–14:10 (60 s).**
 
 **Say**
 
-The blue bars show company-reported annual crude steel: 3.10 million tonnes in 2022, 2.40 in 2023 and 1.90 in 2024. Their reporting unit includes Fos and Saint-Chély finishing. The 2024 figure is later context, not a model input.
+Both bars now cover the full year 2023. The company reports 2.40 million tonnes for Méditerranée. Our conditional annual scenario gives about 2.39 million tonnes. The reporting unit includes Fos and Saint-Chély; matching boundaries remain unverified.
 
-Below, orange is our conditional July–December model estimate: 1.16 million tonnes. The hatched 1.24 million tonnes is the remainder after subtracting it from the reported 2023 annual total, only if reporting boundaries match. It is not observed first-half production.
+The annual scenario adds two separately calculated halves. January–June contributes 1.236 million tonnes, assuming BF1 at 75%, BF2 off until 1 April and then at 75%. April is reported; the first day and loads are assumed. This half has no satellite timing. July–December retains the original six-month model: 1.158 million tonnes. Their sum is 2.394.
 
-The label on the right identifies the missing comparison: reported July–December output is unavailable. We therefore cannot calculate prediction error. The annual chart gives context; the model was not fitted to that annual total.
+Moving the assumed BF2 restart within April gives 2.26–2.39 million tonnes. The annual reported total was not a numeric input, but this extension is retrospective. Close annual totals do not establish monthly accuracy.
 
 **Point to**
 
-Read the reported labels on the annual bars. Then point to the orange model estimate, the hatched calculated residual, and the separate Not available label for reported July-December output.
+Compare the two full-year bars, then read H1 plus H2 equals the annual total. Emphasize that H1 is assumed, not the old subtraction residual. Show the April-date sensitivity.
 
 **If asked — outside the main schedule**
 
-Company-authored annual reports give 3.1/2.4/1.9 Mt for the Méditerranée reporting unit. The SEC 2022/2023 Europe crude-steel tables and 2024 report p.65 were inspected. Saint-Chély is described as a finishing facility, but site/reporting-unit equivalence has not been independently established. The residual is calculated from the unchanged precise 1.157631587 Mt H2 scenario and rounded for display, about 1.242368413 Mt. No monthly error, agreement percentage or independent H1 measurement follows. Annual-constrained experiments are separate. Exact sources and verification details are in data/annual_reporting_context.json.
+This is a newly added post-hoc engineering extension, not the original satellite prediction period and not blind validation. H1 uses 181 BF1 active-load days and 91 BF2 active-load days for an assumed 1 April restart, with BF2 at zero beforehand. Existing capacities, metallic-charge scrap share, yield and daily cap are retained. H2 is unchanged byte-for-byte as an input table. The annual 2.4 Mt is used only for external display, never to calculate H1. The full 1–30 April timing range is not a confidence interval. Reported annual output is rounded to 0.1 Mt, so no precise percentage-accuracy claim follows. The separate annual-constrained experiment fits to annual output and is not this extension. Details: data/annual_extension_summary.json and scripts/annual_extension.py.
 
 **Transition**
 
@@ -606,11 +606,11 @@ The bars are reported annual totals for the Méditerranée unit, not site monthl
 
 December 2022 BF2 idling, April 2023 restart and September 2023 BF1 idling are reported at month precision. The analyst's prior knowledge prevents a blind-validation claim.
 
-## 53. G3 · Annual output and reporting boundaries
+## 53. G3 · Annual subtraction: a separate diagnostic
 
 **Answer — for questions only**
 
-The 1.24 Mt implied first half is subtraction conditional on matching reporting boundaries. The secondary H1 scenario envelope uses assumptions about the BF2 restart and load; it is not an independent measurement or monthly error model. This comparison did not fit the primary 1.16 Mt result. Keep the annual-constrained fit separate from external validation. Main slide 12 now adds a 2022–2024 reported annual chart with sources linked directly. Its hatched 2023 H1 segment is conditional subtraction; orange H2 is modeled. The later 2024 figure is context, not a 2023 input.
+This retained appendix chart shows the old annual-minus-H2 residual, not the new H1 extension. Its 1.24 Mt remains subtraction conditional on matching reporting boundaries; it is not measured H1. Main slide 12 now independently calculates H1 from explicit assumed loads and an April restart day, then adds unchanged H2 to obtain the annual scenario. That calculation does not take the annual reported value as a numeric input, but was added retrospectively with the annual result known. Do not confuse it with the separate annual-constrained fit. All comparisons remain conditional and cannot validate monthly errors.
 
 ## 54. G4 · Methods tried and proposed follow-up tests
 

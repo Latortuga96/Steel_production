@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "browser": "installed Chrome / Chromium",
+  "firefox_tested": false,
+  "firefox_limit": "Computer-use tool stopped native browser inspection because URL-policy enforcement is unsupported for Firefox",
+  "checks": [
+    {
+      "system_preference": "light",
+      "scheme": "light",
+      "body": "rgb(247, 245, 240)",
+      "panels": [
+        {
+          "role": "annual-part-assumed",
+          "background": "rgb(250, 234, 223)",
+          "text": "rgb(59, 68, 86)",
+          "label": "rgb(91, 99, 114)",
+          "value": "rgb(20, 27, 45)",
+          "valueSize": 39,
+          "text_contrast": 8.34,
+          "label_contrast": 5.15,
+          "value_contrast": 14.62
+        },
+        {
+          "role": "annual-part-satellite",
+          "background": "rgb(229, 238, 248)",
+          "text": "rgb(59, 68, 86)",
+          "label": "rgb(91, 99, 114)",
+          "value": "rgb(20, 27, 45)",
+          "valueSize": 39,
+          "text_contrast": 8.34,
+          "label_contrast": 5.16,
+          "value_contrast": 14.63
+        },
+        {
+          "role": "annual-part-total",
+          "background": "rgb(244, 218, 201)",
+          "text": "rgb(59, 68, 86)",
+          "label": "rgb(113, 67, 45)",
+          "value": "rgb(157, 53, 14)",
+          "valueSize": 39,
+          "text_contrast": 7.32,
+          "label_contrast": 6.18,
+          "value_contrast": 5.33
+        }
+      ],
+      "bars": [
+        {
+          "background": "rgb(20, 27, 45)",
+          "text": "rgb(255, 253, 248)",
+          "text_contrast": 16.87
+        },
+        {
+          "background": "rgb(194, 65, 12)",
+          "text": "rgb(255, 253, 248)",
+          "text_contrast": 5.09
+        }
+      ],
+      "axis": {
+        "text": "3 Mt",
+        "whiteSpace": "nowrap",
+        "height": 25.6590576171875,
+        "fontSize": 21
+      }
+    },
+    {
+      "system_preference": "dark",
+      "scheme": "light",
+      "body": "rgb(247, 245, 240)",
+      "panels": [
+        {
+          "role": "annual-part-assumed",
+          "background": "rgb(250, 234, 223)",
+          "text": "rgb(59, 68, 86)",
+          "label": "rgb(91, 99, 114)",
+          "value": "rgb(20, 27, 45)",
+          "valueSize": 39,
+          "text_contrast": 8.34,
+          "label_contrast": 5.15,
+          "value_contrast": 14.62
+        },
+        {
+          "role": "annual-part-satellite",
+          "background": "rgb(229, 238, 248)",
+          "text": "rgb(59, 68, 86)",
+          "label": "rgb(91, 99, 114)",
+          "value": "rgb(20, 27, 45)",
+          "valueSize": 39,
+          "text_contrast": 8.34,
+          "label_contrast": 5.16,
+          "value_contrast": 14.63
+        },
+        {
+          "role": "annual-part-total",
+          "background": "rgb(244, 218, 201)",
+          "text": "rgb(59, 68, 86)",
+          "label": "rgb(113, 67, 45)",
+          "value": "rgb(157, 53, 14)",
+          "valueSize": 39,
+          "text_contrast": 7.32,
+          "label_contrast": 6.18,
+          "value_contrast": 5.33
+        }
+      ],
+      "bars": [
+        {
+          "background": "rgb(20, 27, 45)",
+          "text": "rgb(255, 253, 248)",
+          "text_contrast": 16.87
+        },
+        {
+          "background": "rgb(194, 65, 12)",
+          "text": "rgb(255, 253, 248)",
+          "text_contrast": 5.09
+        }
+      ],
+      "axis": {
+        "text": "3 Mt",
+        "whiteSpace": "nowrap",
+        "height": 25.6590576171875,
+        "fontSize": 21
+      }
+    }
+  ]
+}

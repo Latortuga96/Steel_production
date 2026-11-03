@@ -1,5 +1,7 @@
 # Final slide-by-slide proofread — 4 November 2026
 
+Subsequent annual-comparison revision: slides 10, 12 and appendix G3 were updated and visually rechecked. Slide 12 now compares a full-year assumed H1 + original H2 scenario with annual reported output, replacing the residual graphic. Its new daily/monthly accounting is checked separately; see `ANNUAL_COMPARISON.md`. Checklist rows below record the preceding complete proofread.
+
 All 58 rendered pages were inspected individually at 1600×900, including the 17 main slides and 41 appendix slides. Changed pages were re-inspected after regeneration. The review covers spelling, wording, line breaks, labels, units, alignment, text/image placement, chart readability, source distinctions and consistency of reported versus modeled quantities. The original scientific figures remain byte-for-byte unchanged.
 
 ## Checks and limits

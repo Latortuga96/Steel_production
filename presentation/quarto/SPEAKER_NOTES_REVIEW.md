@@ -1,5 +1,7 @@
 # Speaker-note review — 4 November 2026
 
+Latest slide 12 revision: the main comparison now uses a full-year H1 engineering extension plus original H2 versus annual reported output. The old residual is retained only as an appendix diagnostic. Speech and backup were updated again; details are in `ANNUAL_COMPARISON.md`. The earlier revision history below describes superseded layouts.
+
 Subsequent slide 12 revision: the annual comparison now shows reported 2022–2024 bars and a separately labeled conditional 2023 split. Its speech, pointing cue, technical backup and appendix G3 answer were updated through the same JSON source. The 18:55 suggested allocation is unchanged. The visible-body comparison described below refers to the preceding complete review; this subsequent revision changes slide 12 only.
 
 All 58 slide notes were read against the current presentation. The 17 main-slide speeches were rewritten; all 41 appendix answers were reviewed, with corrections where needed. The slide 13 acquisition calendar was restored at the user's request, and slide 14 now uses three plain-language questions with the records and checks each needs.

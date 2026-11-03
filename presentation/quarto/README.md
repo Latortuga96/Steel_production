@@ -17,6 +17,8 @@ English scientific presentation: **17 main slides and 41 technical appendix slid
 | `speaker_notes.json` | Single source for integrated notes, both Markdown note files and the rehearsal script |
 | `SPEAKER_NOTES_REVIEW.md` | Scope, corrections and checks from the complete speaker-note review |
 | `FINAL_PROOFREAD.md` | Final 58-page visual and text checklist, corrections and verification scope |
+| `ANNUAL_COMPARISON.md` | New annual scenario: assumed H1 extension + unchanged original H2, assumptions and sensitivity |
+| `review/color_rendering_qa.json` | Chromium HTML palette/contrast checks with light and dark system preferences; Firefox is not claimed as tested |
 | `EDITORIAL_REVIEW.md` | No-ai-slop copy edits and the five targeted feedback corrections |
 | `review/main-contact-sheet.png` | All 17 main slides |
 | `review/all-contact-*.jpg` | Complete presentation contact sheets |
@@ -48,6 +50,8 @@ python presentation/quarto/scripts/audit_final_deck.py
 Open `slides.html` for the editable-source browser presentation; press S for notes. PDF contains the main presentation followed by appendices A–G. Main slides link to their corresponding appendix sections.
 
 For note edits, update `speaker_notes.json` and run the assembler before rendering. Main notes separate speech, visual cues, optional answers and transitions. Suggested timing includes pauses and pointing; it has not been measured in a live rehearsal. Check consistency with `python presentation/quarto/scripts/audit_speaker_notes.py`.
+
+Slide 12 compares two full-year 2023 totals. The annual model extends H1 with explicit assumed loads and an April restart, then adds original H2. The assembler regenerates its 365-day/12-month tables through `scripts/annual_extension.py`. This is a post-hoc engineering scenario, not a new full-year satellite prediction; see `ANNUAL_COMPARISON.md`.
 
 The assembler reuses the archived source for retained supporting slides and writes the current deck and notes. Make lasting main-deck changes in `scripts/assemble_final_deck.py`; chart changes belong in `scripts/build_final_figures.py`. `slides.qmd` is the resulting editable source and may also be edited directly for a one-off revision.
 

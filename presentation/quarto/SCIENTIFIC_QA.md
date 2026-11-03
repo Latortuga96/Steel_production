@@ -1,5 +1,7 @@
 # Scientific QA and limits
 
+Annual comparison extension (4 November 2026): main slide 12 now uses an explicitly assumed H1 daily model plus unchanged H2, producing 2.393796 Mt. The reported annual total is not a numeric input, but this is a post-hoc addition, not a full-year satellite prediction or blind validation. An assumed BF2 restart on 1–30 April gives 2.261999–2.393796 Mt, varying only that date. New daily/monthly sums, H1 against the existing engineering routine, H2 invariance and graph scales are checked by the deck audit. Original scientific inputs and H2 outputs remain unchanged. Full assumptions and limits: `ANNUAL_COMPARISON.md`.
+
 The deck reports an auditable conditional production scenario, not validated monthly output. This review separates numerical correctness, reproducibility, physical interpretation and industrial accuracy.
 
 ## Numerical evidence

@@ -4,6 +4,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;600&display=swap");
 
 :root {
+  color-scheme: light;
   --paper: #f7f5f0;
   --paper-2: #efebe3;
   --card: #fffdf8;
@@ -18,6 +19,11 @@
   --violet: #5b3a85;
   --violet-wash: #ece6f3;
   --night: #14213d;
+  --panel-observed: #e5eef8;
+  --panel-assumed: #faeadf;
+  --panel-inferred: #eee7f7;
+  --panel-total: #f4dac9;
+  --panel-edge: #bcc8d5;
   --serif: "Source Serif 4", Georgia, serif;
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --mono: "Inter", "Helvetica Neue", Arial, sans-serif;
@@ -27,6 +33,9 @@
 .reveal-viewport,
 body {
   background-color: var(--paper);
+  color: var(--body);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 .reveal {
@@ -893,8 +902,8 @@ body {
 .reveal .workflow-canvas { display: grid; grid-template-columns: 490px 90px 425px 105px 1fr; align-items: center; margin-top: 48px; min-height: 520px; }
 .reveal .workflow-evidence { display: grid; gap: 26px; }
 .reveal .workflow-source { padding: 20px 24px; border-left: 4px solid; }
-.reveal .workflow-satellite { border-color: var(--cool); background: #edf1f4; }
-.reveal .workflow-industry { border-color: var(--heat); background: #f5ede5; }
+.reveal .workflow-satellite { border-color: var(--cool); background: var(--panel-observed); }
+.reveal .workflow-industry { border-color: var(--heat); background: var(--panel-assumed); }
 .reveal .workflow-source .evidence-label { font-size: 17px; }
 .reveal .workflow-source h3 { font-size: 28px; margin: 8px 0 12px; }
 .reveal .workflow-source p { font-size: 24px; line-height: 1.4; margin: 0; }
@@ -935,7 +944,7 @@ body {
 .reveal .slides .run-note { font-size: 22px; margin-top: 16px; color: var(--muted); }
 .reveal .slides .regime-input { font-size: 27px; margin: 25px 0; }
 .reveal .regime-comparison { display: grid; grid-template-columns: 1fr 60px 1fr; gap: 30px; align-items: center; }
-.reveal .regime-panel { padding: 20px 28px; background: #f0efec; }
+.reveal .regime-panel { padding: 20px 28px; background: var(--panel-assumed); }
 .reveal .regime-panel h3 { font-size: 19px; letter-spacing: .04em; margin: 0 0 18px; }
 .reveal .regime-loads { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 0 0 15px; }
 .reveal .regime-loads span { display: block; font-size: 23px; margin-bottom: 6px; }
@@ -995,11 +1004,11 @@ body {
 .reveal .transfer-box h3 { font-size: 28px; line-height: 1.25; margin: 0 0 15px; }
 .reveal .transfer-box p { font-size: 24px; line-height: 1.45; margin: 0; }
 .reveal .transfer-data { left: 0; top: 150px; width: 20%; height: 230px; border-top: 3px solid var(--cool); }
-.reveal .transfer-training { left: 28%; top: 40px; width: 26%; height: 210px; border-top: 3px solid var(--heat); background: #f5ede5; }
+.reveal .transfer-training { left: 28%; top: 40px; width: 26%; height: 210px; border-top: 3px solid var(--heat); background: var(--panel-assumed); }
 .reveal .transfer-freeze { left: 60%; top: 90px; width: 14%; height: 165px; padding: 17px 18px; background: #14213d; border-color: #14213d; }
 .reveal .transfer-freeze h3 { color: #fffdf8; font-size: 26px; margin-bottom: 12px; }
 .reveal .transfer-freeze p { color: #e0e3ea; font-size: 22px; line-height: 1.35; }
-.reveal .transfer-heldout { left: 28%; top: 365px; width: 26%; height: 145px; border-top: 3px solid var(--cool); background: #edf1f4; }
+.reveal .transfer-heldout { left: 28%; top: 365px; width: 26%; height: 145px; border-top: 3px solid var(--cool); background: var(--panel-observed); }
 .reveal .transfer-heldout > span { font-size: 16px; }
 .reveal .transfer-heldout h3 { margin-bottom: 9px; }
 .reveal .transfer-heldout p { font-size: 23px; }
@@ -1031,7 +1040,7 @@ body {
 .reveal .slides .swir-band-legend { font-size: 23px; line-height: 1.4; margin: 5px 0 12px; color: var(--body); }
 
 /* Motivation beside the first true-colour / SWIR comparison. */
-.reveal .swir-why { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: start; border-left: 3px solid var(--cool); background: #edf1f4; padding: 14px 20px; margin: 10px 0 15px; }
+.reveal .swir-why { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: start; border-left: 3px solid var(--cool); background: var(--panel-observed); padding: 14px 20px; margin: 10px 0 15px; }
 .reveal .swir-why h3 { font-size: 25px; margin: 0; color: var(--cool); }
 .reveal .swir-why p { font-size: 23px; line-height: 1.4; margin: 0; }
 
@@ -1045,7 +1054,7 @@ body {
 .reveal .change-method li strong { display: block; font-size: 25px; margin-bottom: 8px; }
 .reveal .change-method li span { display: block; font-size: 23px; line-height: 1.35; }
 .reveal .change-result-band { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; margin: 15px 0 20px; }
-.reveal .change-candidate { background: #f0edf5; border-left: 4px solid var(--violet); padding: 18px 23px; }
+.reveal .change-candidate { background: var(--panel-inferred); border-left: 4px solid var(--violet); padding: 18px 23px; }
 .reveal .change-candidate > span { display: block; font-size: 17px; letter-spacing: .04em; color: var(--violet); }
 .reveal .change-candidate > strong { display: block; font: 600 34px var(--serif); color: var(--ink); margin: 10px 0; }
 .reveal .change-candidate p { font-size: 23px; margin: 0; }
@@ -1061,7 +1070,7 @@ body {
 /* Reading aids for daily aggregation and one-input sensitivity. */
 .reveal .slides .aggregation-lead, .reveal .slides .sensitivity-lead { font-size: 27px; margin: 12px 0 22px; }
 .reveal .production-total .month-length-note { font-size: 23px; line-height: 1.4; }
-.reveal .sensitivity-example { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 15px 20px; margin-bottom: 20px; background: #f5ede5; border-left: 3px solid var(--heat); font-size: 25px; }
+.reveal .sensitivity-example { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 15px 20px; margin-bottom: 20px; background: var(--panel-assumed); border-left: 3px solid var(--heat); font-size: 25px; }
 .reveal .sensitivity-example > span { font-size: 22px; color: var(--heat); }
 
 .reveal .qa-appendix-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin: 25px 0; }
@@ -1114,3 +1123,31 @@ body {
 .reveal .annual-split-modeled strong { color: #fffdf8; }
 .reveal .slides .annual-split-note { font-size: 23px; margin: 12px 0 22px; }
 .reveal .slides .annual-chart-conclusion { font-size: 29px; font-weight: 600; margin: 0 0 22px; }
+
+/* Annual comparison: same period, direct model/actual labels, no residual. */
+.reveal .slides .annual-compare-lead { font-size: 28px; margin: 25px 0 32px; }
+.reveal .annual-compare-row { display: grid; grid-template-columns: 360px 1fr; gap: 25px; align-items: center; margin: 0 0 24px; }
+.reveal .annual-compare-row > div:first-child > strong { display: block; font-size: 24px; }
+.reveal .annual-compare-row > div:first-child > span { display: block; font-size: 21px; color: var(--muted); margin-top: 7px; }
+.reveal .annual-compare-track { border-left: 1px solid var(--rule); }
+.reveal .annual-compare-track > div { height: 65px; display: flex; align-items: center; justify-content: flex-end; padding-right: 20px; box-sizing: border-box; background: var(--ink); }
+.reveal .annual-estimate .annual-compare-track > div { background: var(--heat); }
+.reveal .annual-compare-track strong { color: #fffdf8; font-size: 34px; }
+.reveal .annual-compare-axis { position: relative; height: 32px; margin-left: 385px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 21px; }
+.reveal .annual-compare-axis span { position: absolute; top: 5px; white-space: nowrap; }
+.reveal .annual-compare-axis span:last-child { transform: translateX(-100%); }
+.reveal .annual-extension-heading { font-size: 28px; margin: 25px 0 20px; }
+.reveal .annual-extension-breakdown { display: grid; grid-template-columns: minmax(0,1fr) 45px minmax(0,1fr) 45px minmax(0,1fr); gap: 15px; align-items: stretch; }
+.reveal .annual-extension-breakdown > div { box-sizing: border-box; padding: 18px 22px; border: 1px solid var(--panel-edge); border-top-width: 3px; }
+.reveal .annual-extension-breakdown > .annual-part-assumed { background: var(--panel-assumed); border-top-color: var(--heat); }
+.reveal .annual-extension-breakdown > .annual-part-satellite { background: var(--panel-observed); border-top-color: var(--cool); }
+.reveal .annual-extension-breakdown > .annual-part-total { background: var(--panel-total); border-top-color: var(--heat); }
+.reveal .annual-extension-breakdown span { display: block; font-size: 17px; color: var(--muted); margin-bottom: 10px; }
+.reveal .annual-extension-breakdown strong { display: block; font-size: 39px; color: var(--ink); }
+.reveal .annual-extension-breakdown > div:last-child strong { color: var(--heat); }
+.reveal .annual-extension-breakdown > .annual-part-total span { color: #71432d; }
+.reveal .annual-extension-breakdown > div.annual-part-total strong { color: #9d350e; }
+.reveal .annual-extension-breakdown p { font-size: 22px; margin: 8px 0 0; }
+.reveal .annual-extension-breakdown > b { font-size: 35px; text-align: center; align-self: center; }
+.reveal .slides .annual-extension-assumptions { font-size: 24px; line-height: 1.45; margin: 20px 0 15px; }
+.reveal .slides .annual-extension-sensitivity { font-size: 26px; line-height: 1.4; margin: 0 0 20px; }

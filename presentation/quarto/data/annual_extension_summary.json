@@ -1,0 +1,146 @@
+{
+  "scope": "Post-hoc conditional annual engineering extension, not a full-year satellite prediction or independent validation",
+  "annual_report_used_as_numeric_input": false,
+  "central_bf2_restart_assumed": "2023-04-01",
+  "h1_assumptions": "BF1 75% throughout Jan-Jun; BF2 0% Jan-Mar and 75% from assumed restart; same capacities, scrap, yield and daily site cap as original H2 model",
+  "h1_tonnes": 1236164.3835616442,
+  "h2_tonnes_unchanged": 1157631.5874294923,
+  "annual_tonnes": 2393795.9709911365,
+  "daily_rows": 365,
+  "monthly_rows": 12,
+  "april_restart_timing_min_tonnes": 2261999.033037873,
+  "april_restart_timing_max_tonnes": 2393795.9709911365,
+  "timing_scenarios": [
+    {
+      "bf2_restart_assumed": "2023-04-01",
+      "annual_tonnes": 2393795.9709911365
+    },
+    {
+      "bf2_restart_assumed": "2023-04-02",
+      "annual_tonnes": 2389251.248992748
+    },
+    {
+      "bf2_restart_assumed": "2023-04-03",
+      "annual_tonnes": 2384706.5269943597
+    },
+    {
+      "bf2_restart_assumed": "2023-04-04",
+      "annual_tonnes": 2380161.8049959713
+    },
+    {
+      "bf2_restart_assumed": "2023-04-05",
+      "annual_tonnes": 2375617.082997583
+    },
+    {
+      "bf2_restart_assumed": "2023-04-06",
+      "annual_tonnes": 2371072.3609991944
+    },
+    {
+      "bf2_restart_assumed": "2023-04-07",
+      "annual_tonnes": 2366527.639000806
+    },
+    {
+      "bf2_restart_assumed": "2023-04-08",
+      "annual_tonnes": 2361982.9170024176
+    },
+    {
+      "bf2_restart_assumed": "2023-04-09",
+      "annual_tonnes": 2357438.195004029
+    },
+    {
+      "bf2_restart_assumed": "2023-04-10",
+      "annual_tonnes": 2352893.473005641
+    },
+    {
+      "bf2_restart_assumed": "2023-04-11",
+      "annual_tonnes": 2348348.7510072524
+    },
+    {
+      "bf2_restart_assumed": "2023-04-12",
+      "annual_tonnes": 2343804.029008864
+    },
+    {
+      "bf2_restart_assumed": "2023-04-13",
+      "annual_tonnes": 2339259.3070104755
+    },
+    {
+      "bf2_restart_assumed": "2023-04-14",
+      "annual_tonnes": 2334714.585012087
+    },
+    {
+      "bf2_restart_assumed": "2023-04-15",
+      "annual_tonnes": 2330169.8630136987
+    },
+    {
+      "bf2_restart_assumed": "2023-04-16",
+      "annual_tonnes": 2325625.141015311
+    },
+    {
+      "bf2_restart_assumed": "2023-04-17",
+      "annual_tonnes": 2321080.419016922
+    },
+    {
+      "bf2_restart_assumed": "2023-04-18",
+      "annual_tonnes": 2316535.697018534
+    },
+    {
+      "bf2_restart_assumed": "2023-04-19",
+      "annual_tonnes": 2311990.975020145
+    },
+    {
+      "bf2_restart_assumed": "2023-04-20",
+      "annual_tonnes": 2307446.253021757
+    },
+    {
+      "bf2_restart_assumed": "2023-04-21",
+      "annual_tonnes": 2302901.5310233682
+    },
+    {
+      "bf2_restart_assumed": "2023-04-22",
+      "annual_tonnes": 2298356.8090249803
+    },
+    {
+      "bf2_restart_assumed": "2023-04-23",
+      "annual_tonnes": 2293812.0870265914
+    },
+    {
+      "bf2_restart_assumed": "2023-04-24",
+      "annual_tonnes": 2289267.3650282035
+    },
+    {
+      "bf2_restart_assumed": "2023-04-25",
+      "annual_tonnes": 2284722.6430298146
+    },
+    {
+      "bf2_restart_assumed": "2023-04-26",
+      "annual_tonnes": 2280177.9210314266
+    },
+    {
+      "bf2_restart_assumed": "2023-04-27",
+      "annual_tonnes": 2275633.1990330378
+    },
+    {
+      "bf2_restart_assumed": "2023-04-28",
+      "annual_tonnes": 2271088.47703465
+    },
+    {
+      "bf2_restart_assumed": "2023-04-29",
+      "annual_tonnes": 2266543.755036261
+    },
+    {
+      "bf2_restart_assumed": "2023-04-30",
+      "annual_tonnes": 2261999.033037873
+    }
+  ],
+  "limitations": [
+    "H1 has no satellite timing in this extension",
+    "Restart month is reported; exact day and loads are assumed",
+    "Assumptions were considered with annual output already known; agreement is not blind validation",
+    "Reporting-unit/site boundaries may differ",
+    "Timing-only range, not a confidence or prediction-error interval"
+  ],
+  "source_sha256": {
+    "metadata/assumptions.yaml": "c8cd0730272d0e8d71e991806b7006c6bcfc0cc2986662d55b68ff71700a177e",
+    "presentation/quarto/data/final/daily_furnace_contributions.csv": "0e68b10eabd74a6fa3119b6cfe1f0cd27067ea8c01afec633258f3a808853d08"
+  }
+}

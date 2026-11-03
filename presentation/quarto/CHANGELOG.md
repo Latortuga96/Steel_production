@@ -1,5 +1,13 @@
 # Final presentation changes
 
+## Copy cleanup and consistent panel colours — 4 November 2026
+
+Simplified the annual comparison's title, heading, labels and caveat with the no-ai-slop skill. Replaced the single grey annual-calculation strip with separate assumption, original-model and total panels. Shared pale-blue/peach/violet colour variables now apply to the methodology, regimes, candidate and transfer panels. Declared light colour-scheme and exact print colours, and kept the Mt axis unit unbroken. HTML/PDF regenerated and Chromium light/dark-preference contrasts checked; native Firefox inspection remains unavailable through the current computer-use tool.
+
+## Full-year comparison replaces the main residual — 4 November 2026
+
+At the user's request, slide 12 now compares reported full-year 2023 output (2.40 Mt) with a newly calculated annual scenario (2.394 Mt). H1 is calculated from assumed BF1 load and BF2 restart timing, then added to unchanged original H2; it is not annual-minus-H2. Displayed assumptions and the 2.26–2.39 Mt April restart-date sensitivity distinguish this post-hoc engineering extension from the original six-month satellite model and from annual-constrained fitting. Slide 10 explicitly names six monthly estimates; the old subtraction remains a separate appendix diagnostic. Details and verification: `ANNUAL_COMPARISON.md`. Notes, rehearsal text and figure inventory updated.
+
 ## Final slide-by-slide proofread — 4 November 2026
 
 Inspected all 58 pages individually at 1600×900, then re-inspected affected pages after corrections. Adjusted the slide 6 aggregation label, slide 15 input-box padding, the closing sentence, and spacing below large appendix values. Sensitivity tables now use readable labels, percentages and grouped capacity values. Clarified the candidate status in E4, the current project timing profile in D4, retained public sensitivity in E1, the common date/assumptions in F1, and the unmeasured H1 residual in G3. Removed the unsupported preregistration wording and added the 2022–2024 report-source record to the references. Model inputs and outputs are unchanged.

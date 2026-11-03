@@ -316,7 +316,7 @@ The ceiling is 4.0 Mt/year × 90% assumed availability. Scrap is a fraction of m
 Sum those capped daily rates within each calendar month.
 :::
 
-## From daily load scenarios to monthly steel totals {.final-main}
+## July–December 2023: six monthly steel estimates {.final-main}
 
 <div class="evidence-labels"><span class="evidence-label assumed">ASSUMED</span> <span class="evidence-label inferred">INFERRED</span></div><p class="aggregation-lead">Sum the daily model from slide 9: <strong>BF1 load 75% → 3%; BF2 held at 75%.</strong></p>
 <div class="production-layout"><div><img class="evidence-figure" src="figures/final/monthly_furnace_contributions.svg" alt="Daily-model monthly stacked crude-steel equivalents by furnace with totals 282, 282, 159, 147, 142 and 147 kt" style="height:445px"></div><div class="production-total"><strong>1.16 Mt</strong><span>July–December<br>conditional scenario</span><p>BF1: 321 kt<br>BF2: 836 kt</p><p class="month-length-note">BF2 varies with month length, not a changing load.</p></div></div>
@@ -376,28 +376,28 @@ Read one example before comparing bar lengths; distinguish low/high input values
 The annual report provides an external comparison, with an important boundary qualification.
 :::
 
-## Reported annual output and our six-month estimate {.final-main}
+## 2023: estimated and reported annual steel output {.final-main}
 
-<p class="annual-chart-heading"><strong>ACTUAL OUTPUT · company-reported full-year totals</strong></p><p class="annual-chart-boundary">ArcelorMittal Méditerranée: Fos-sur-Mer + Saint-Chély finishing facility</p><div class="annual-bars" role="img" aria-label="Reported full-year crude steel: 2022 3.10 million tonnes, 2023 2.40, 2024 1.90. All bars start at zero."><div class="annual-bar-row"><span>2022</span><div class="annual-bar-track"><div class="annual-bar-fill" style="width:88.571429%"><strong>3.10 Mt · reported</strong></div></div></div><div class="annual-bar-row annual-study-year"><span>2023</span><div class="annual-bar-track"><div class="annual-bar-fill" style="width:68.571429%"><strong>2.40 Mt · reported</strong></div></div></div><div class="annual-bar-row"><span>2024</span><div class="annual-bar-track"><div class="annual-bar-fill" style="width:54.285714%"><strong>1.90 Mt · reported</strong></div></div></div><div class="annual-axis"><span style="left:0">0</span><span style="left:28.571429%">1</span><span style="left:57.142857%">2</span><span style="left:85.714286%">3 Mt</span></div></div><div class="annual-reconcile-heading"><strong>2023 · model estimate + calculated remainder</strong><span>Only if reporting boundaries match</span></div><div class="annual-split-scale"><div class="annual-split" style="width:68.571429%" role="img" aria-label="Illustrative 2023 reconciliation on the same million-tonne scale as the annual bars: January to June conditional residual 1.24 million tonnes, July to December modeled scenario 1.16 million tonnes. First half not measured."><div class="annual-split-residual" style="width:51.765351%"><span>JAN–JUN · CALCULATED RESIDUAL</span><strong>1.24 Mt</strong></div><div class="annual-split-modeled" style="width:48.234649%"><span>JUL–DEC · MODEL ESTIMATE</span><strong>1.16 Mt</strong></div></div><div class="annual-h2-truth"><strong>Reported Jul–Dec output</strong><span>Not available</span></div></div><p class="annual-split-note">2.40 − 1.16 ≈ 1.24 Mt: the first half is calculated by subtraction, not measured.</p><p class="annual-chart-conclusion">No reported Jul–Dec value: the model’s prediction error cannot be calculated.</p><div class="evidence-caption">Company annual reports: <a href="https://www.sec.gov/Archives/edgar/data/1243429/000124342923000005/mt-20221231.htm">2022</a> · <a href="https://www.sec.gov/Archives/edgar/data/1243429/000124342924000005/mt-20231231.htm">2023</a> · <a href="https://corporate.arcelormittal.com/media/if0baqyg/annual-report-2024.pdf">2024</a>. The scenario was not fitted to the annual total. 2024 is later context, not a model input. <a href="#appendix-g-plausibility">Technical detail ↗</a></div>
+<p class="annual-compare-lead">Both totals cover <strong>January–December 2023</strong>.</p><div class="annual-compare-chart" role="img" aria-label="Full year 2023: reported actual production 2.40 million tonnes; conditional annual engineering scenario 2.39 million tonnes. Both bars use the same zero-based scale."><div class="annual-compare-row annual-actual"><div><strong>REPORTED ACTUAL</strong><span>Méditerranée reporting unit</span></div><div class="annual-compare-track"><div style="width:80.000000%"><strong>2.40 Mt</strong></div></div></div><div class="annual-compare-row annual-estimate"><div><strong>MODEL ESTIMATE · 2023</strong><span>Fos model + assumed Jan–Jun</span></div><div class="annual-compare-track"><div style="width:79.793199%"><strong>2.39 Mt</strong></div></div></div><div class="annual-compare-axis"><span style="left:0">0</span><span style="left:33.333333%">1</span><span style="left:66.666667%">2</span><span style="left:100%">3 Mt</span></div></div><h3 class="annual-extension-heading">Annual calculation</h3><div class="annual-extension-breakdown"><div class="annual-part-assumed"><span>JAN–JUN · ASSUMED LOADS</span><strong>1.236 Mt</strong><p>No satellite timing used</p></div><b>+</b><div class="annual-part-satellite"><span>JUL–DEC · ORIGINAL MODEL</span><strong>1.158 Mt</strong><p>Six monthly estimates</p></div><b>=</b><div class="annual-part-total"><span>JAN–DEC · MODEL TOTAL</span><strong>2.394 Mt</strong><p>Sum of twelve months</p></div></div><p class="annual-extension-assumptions"><strong>H1 assumptions:</strong> BF1 at 75%; BF2 off Jan–Mar, then 75% from <strong>1 April (assumed day)</strong>.<br>Same capacities, scrap, yield and daily site cap as the original model.</p><p class="annual-extension-sensitivity">An assumed BF2 restart between 1 and 30 April gives <strong>2.26–2.39 Mt for the year</strong>.</p><div class="evidence-caption"><a href="https://www.sec.gov/Archives/edgar/data/1243429/000124342924000005/mt-20231231.htm">ArcelorMittal 2023 report</a>: rounded total for Fos + Saint-Chély; site boundaries may differ. Jan–Jun was added retrospectively from assumed loads. Agreement on an annual total does not establish monthly accuracy. <a href="#appendix-g-plausibility">Technical detail ↗</a></div>
 
 ::: {.notes}
 **Suggested time: 13:10–14:10 (60 s).**
 
 **Say**
 
-The blue bars show company-reported annual crude steel: 3.10 million tonnes in 2022, 2.40 in 2023 and 1.90 in 2024. Their reporting unit includes Fos and Saint-Chély finishing. The 2024 figure is later context, not a model input.
+Both bars now cover the full year 2023. The company reports 2.40 million tonnes for Méditerranée. Our conditional annual scenario gives about 2.39 million tonnes. The reporting unit includes Fos and Saint-Chély; matching boundaries remain unverified.
 
-Below, orange is our conditional July–December model estimate: 1.16 million tonnes. The hatched 1.24 million tonnes is the remainder after subtracting it from the reported 2023 annual total, only if reporting boundaries match. It is not observed first-half production.
+The annual scenario adds two separately calculated halves. January–June contributes 1.236 million tonnes, assuming BF1 at 75%, BF2 off until 1 April and then at 75%. April is reported; the first day and loads are assumed. This half has no satellite timing. July–December retains the original six-month model: 1.158 million tonnes. Their sum is 2.394.
 
-The label on the right identifies the missing comparison: reported July–December output is unavailable. We therefore cannot calculate prediction error. The annual chart gives context; the model was not fitted to that annual total.
+Moving the assumed BF2 restart within April gives 2.26–2.39 million tonnes. The annual reported total was not a numeric input, but this extension is retrospective. Close annual totals do not establish monthly accuracy.
 
 **Point to**
 
-Read the reported labels on the annual bars. Then point to the orange model estimate, the hatched calculated residual, and the separate Not available label for reported July-December output.
+Compare the two full-year bars, then read H1 plus H2 equals the annual total. Emphasize that H1 is assumed, not the old subtraction residual. Show the April-date sensitivity.
 
 **If asked — outside the main schedule**
 
-Company-authored annual reports give 3.1/2.4/1.9 Mt for the Méditerranée reporting unit. The SEC 2022/2023 Europe crude-steel tables and 2024 report p.65 were inspected. Saint-Chély is described as a finishing facility, but site/reporting-unit equivalence has not been independently established. The residual is calculated from the unchanged precise 1.157631587 Mt H2 scenario and rounded for display, about 1.242368413 Mt. No monthly error, agreement percentage or independent H1 measurement follows. Annual-constrained experiments are separate. Exact sources and verification details are in data/annual_reporting_context.json.
+This is a newly added post-hoc engineering extension, not the original satellite prediction period and not blind validation. H1 uses 181 BF1 active-load days and 91 BF2 active-load days for an assumed 1 April restart, with BF2 at zero beforehand. Existing capacities, metallic-charge scrap share, yield and daily cap are retained. H2 is unchanged byte-for-byte as an input table. The annual 2.4 Mt is used only for external display, never to calculate H1. The full 1–30 April timing range is not a confidence interval. Reported annual output is rounded to 0.1 Mt, so no precise percentage-accuracy claim follows. The separate annual-constrained experiment fits to annual output and is not this extension. Details: data/annual_extension_summary.json and scripts/annual_extension.py.
 
 **Transition**
 
@@ -1419,7 +1419,7 @@ Reported dates are kept out of the primary imagery-only fit. Historical windows 
 December 2022 BF2 idling, April 2023 restart and September 2023 BF1 idling are reported at month precision. The analyst's prior knowledge prevents a blind-validation claim.
 :::
 
-## G3 · Annual output and reporting boundaries {#appendix-g-plausibility .final-appendix visibility="uncounted"}
+## G3 · Annual subtraction: a separate diagnostic {#appendix-g-plausibility .final-appendix visibility="uncounted"}
 
 [Assumed]{.tag .assumed}
 
@@ -1443,13 +1443,13 @@ December 2022 BF2 idling, April 2023 restart and September 2023 BF1 idling are r
 <img src="figures/fig_plausibility.svg" alt="Horizontal bar of 2.4 Mt reported for 2023, split into an implied 1.24 Mt for January to June and our central 1.16 Mt for July to December, with a whisker showing how the split moves under the low and high scenarios." style="width:100%;height:290px;object-fit:contain;object-position:left top;margin-top:16px">
 
 ::: {.small}
-Same central loads, BF1 alone Jan–Mar, both Apr–Jun: 1.10–1.24 Mt depending on BF2 restart delay. The rounded 2.4 Mt implies 1.19–1.29 Mt: **partly consistent**, if BF2 reached full load soon after restart. M1 leaves only 0.77 Mt. The H1 residual is subtraction, not reported output. Not used to fit the central case.
+Same central loads, BF1 alone Jan–Mar, both Apr–Jun: 1.10–1.24 Mt depending on BF2 restart delay. The rounded 2.4 Mt implies 1.19–1.29 Mt: **partly consistent**, if BF2 reached full load soon after restart. M1 leaves only 0.77 Mt. This residual is subtraction, not reported H1 or the annual extension on slide 12.
 :::
 
 ::: {.notes}
 **Answer — for questions only**
 
-The 1.24 Mt implied first half is subtraction conditional on matching reporting boundaries. The secondary H1 scenario envelope uses assumptions about the BF2 restart and load; it is not an independent measurement or monthly error model. This comparison did not fit the primary 1.16 Mt result. Keep the annual-constrained fit separate from external validation. Main slide 12 now adds a 2022–2024 reported annual chart with sources linked directly. Its hatched 2023 H1 segment is conditional subtraction; orange H2 is modeled. The later 2024 figure is context, not a 2023 input.
+This retained appendix chart shows the old annual-minus-H2 residual, not the new H1 extension. Its 1.24 Mt remains subtraction conditional on matching reporting boundaries; it is not measured H1. Main slide 12 now independently calculates H1 from explicit assumed loads and an April restart day, then adds unchanged H2 to obtain the annual scenario. That calculation does not take the annual reported value as a numeric input, but was added retrospectively with the annual result known. Do not confuse it with the separate annual-constrained fit. All comparisons remain conditional and cannot validate monthly errors.
 :::
 
 ## G4 · Methods tried and proposed follow-up tests {#appendix-g-alternatives .final-appendix visibility="uncounted"}

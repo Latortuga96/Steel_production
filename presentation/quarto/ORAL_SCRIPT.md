@@ -102,7 +102,7 @@ Combine the hot-metal streams, include scrap, apply yield, then cap daily site s
 
 Sum those capped daily rates within each calendar month.
 
-## 10. From daily load scenarios to monthly steel totals
+## 10. July–December 2023: six monthly steel estimates
 
 *10:00–11:25 (85 s). Visual cue: Read the September annotation, monthly totals and the six-month total. Keep the contribution colours consistent with slide 9.*
 
@@ -128,15 +128,15 @@ The remaining factors and complete tornado are in E7, with exact endpoint tables
 
 The annual report provides an external comparison, with an important boundary qualification.
 
-## 12. Reported annual output and our six-month estimate
+## 12. 2023: estimated and reported annual steel output
 
-*13:10–14:10 (60 s). Visual cue: Read the reported labels on the annual bars. Then point to the orange model estimate, the hatched calculated residual, and the separate Not available label for reported July-December output.*
+*13:10–14:10 (60 s). Visual cue: Compare the two full-year bars, then read H1 plus H2 equals the annual total. Emphasize that H1 is assumed, not the old subtraction residual. Show the April-date sensitivity.*
 
-The blue bars show company-reported annual crude steel: 3.10 million tonnes in 2022, 2.40 in 2023 and 1.90 in 2024. Their reporting unit includes Fos and Saint-Chély finishing. The 2024 figure is later context, not a model input.
+Both bars now cover the full year 2023. The company reports 2.40 million tonnes for Méditerranée. Our conditional annual scenario gives about 2.39 million tonnes. The reporting unit includes Fos and Saint-Chély; matching boundaries remain unverified.
 
-Below, orange is our conditional July–December model estimate: 1.16 million tonnes. The hatched 1.24 million tonnes is the remainder after subtracting it from the reported 2023 annual total, only if reporting boundaries match. It is not observed first-half production.
+The annual scenario adds two separately calculated halves. January–June contributes 1.236 million tonnes, assuming BF1 at 75%, BF2 off until 1 April and then at 75%. April is reported; the first day and loads are assumed. This half has no satellite timing. July–December retains the original six-month model: 1.158 million tonnes. Their sum is 2.394.
 
-The label on the right identifies the missing comparison: reported July–December output is unavailable. We therefore cannot calculate prediction error. The annual chart gives context; the model was not fitted to that annual total.
+Moving the assumed BF2 restart within April gives 2.26–2.39 million tonnes. The annual reported total was not a numeric input, but this extension is retrospective. Close annual totals do not establish monthly accuracy.
 
 Monitoring also depends on when usable observations arrive.
 
