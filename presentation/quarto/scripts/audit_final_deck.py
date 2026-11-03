@@ -42,7 +42,8 @@ for row in annual_context["annual"]:
     assert row["url"] in annual_slide
     assert f'width:{row["mt"] / 3.5 * 100:.6f}%' in annual_slide
 assert 'annual-split-scale' in annual_slide and 'width:68.571429%' in annual_slide
-assert "CONDITIONAL RESIDUAL" in annual_slide and "not measured" in annual_slide
+assert "CALCULATED RESIDUAL" in annual_slide and "not measured" in annual_slide
+assert "MODEL ESTIMATE" in annual_slide and "Not available" in annual_slide
 baseline = json.loads((HERE / "archive/figure_hashes.json").read_text())
 inventory = []
 maps = {

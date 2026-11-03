@@ -258,7 +258,7 @@ Read one example before comparing bar lengths; distinguish low/high input values
 
 The annual report provides an external comparison, with an important boundary qualification.
 
-## 12. Published annual output puts the scenario in context
+## 12. Reported annual output and our six-month estimate
 
 **Suggested time: 13:10–14:10 (60 s).**
 
@@ -270,9 +270,11 @@ The lower bar asks where our six-month scenario would fit within 2023, only if t
 
 This illustrates annual scale. It does not test monthly accuracy, and the scenario was not fitted to the annual total.
 
+There is no reported July-December value here to pair with the model estimate, so we cannot calculate its prediction error.
+
 **Point to**
 
-Read the three annual bars first. Then distinguish the orange modeled H2 segment from the hatched calculated H1 residual; point to the boundary condition above that bar.
+Read the reported labels on the annual bars. Then point to the orange model estimate, the hatched calculated residual, and the separate Not available label for reported July-December output.
 
 **If asked — outside the main schedule**
 

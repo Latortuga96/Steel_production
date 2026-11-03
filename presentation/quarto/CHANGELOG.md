@@ -2,6 +2,8 @@
 
 ## Slide 12 annual-report chart — 4 November 2026
 
+Follow-up clarity pass: every annual bar now says “reported”; the orange segment says “model estimate”, the hatching says “calculated residual”, and a separate label explicitly states that reported July–December output is unavailable. The conclusion therefore states that prediction error cannot be calculated from this comparison. Notes use the same distinctions.
+
 Replaced the number-only annual comparison with three zero-based reported bars: 3.10 Mt in 2022, 2.40 Mt in 2023 and 1.90 Mt in 2024 for the Méditerranée reporting unit. Primary company-authored SEC tables for 2022/2023 and the company 2024 PDF were inspected; direct links and locators are recorded in `data/annual_reporting_context.json`.
 
 A separate 2023 bar uses the same Mt scale and origin. Its orange H2 segment comes from the unchanged precise model total; its hatched H1 segment is the conditional annual-minus-model residual. Labels distinguish reported, modeled and calculated quantities. Matching site/reporting boundaries remain a condition, 2024 is later context, and monthly accuracy remains unknown. Updated slide 12 notes, rehearsal script, appendix backup, figure inventory and numerical/layout checks. No production assumptions or model outputs changed.

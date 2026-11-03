@@ -49,20 +49,20 @@ def annual_reporting_chart():
     rows = []
     for row in context["annual"]:
         current = " annual-study-year" if row["year"] == 2023 else ""
-        rows.append(f'<div class="annual-bar-row{current}"><span>{row["year"]}</span><div class="annual-bar-track"><div class="annual-bar-fill" style="width:{row["mt"] / 3.5 * 100:.6f}%"><strong>{row["mt"]:.2f} Mt</strong></div></div></div>')
+        rows.append(f'<div class="annual-bar-row{current}"><span>{row["year"]}</span><div class="annual-bar-track"><div class="annual-bar-fill" style="width:{row["mt"] / 3.5 * 100:.6f}%"><strong>{row["mt"]:.2f} Mt · reported</strong></div></div></div>')
     sources = " · ".join(f'<a href="{row["url"]}">{row["year"]}</a>' for row in context["annual"])
     return (
-        '<p class="annual-chart-heading"><strong>Reported annual crude steel</strong> · ArcelorMittal Méditerranée</p>'
-        '<p class="annual-chart-boundary">Reporting unit: Fos-sur-Mer + Saint-Chély finishing facility</p>'
+        '<p class="annual-chart-heading"><strong>ACTUAL OUTPUT · company-reported full-year totals</strong></p>'
+        '<p class="annual-chart-boundary">ArcelorMittal Méditerranée: Fos-sur-Mer + Saint-Chély finishing facility</p>'
         '<div class="annual-bars" role="img" aria-label="Reported full-year crude steel: 2022 3.10 million tonnes, 2023 2.40, 2024 1.90. All bars start at zero.">'
         + "".join(rows)
         + '<div class="annual-axis"><span style="left:0">0</span><span style="left:28.571429%">1</span><span style="left:57.142857%">2</span><span style="left:85.714286%">3 Mt</span></div></div>'
-        + f'<div class="annual-reconcile-heading"><strong>2023 · illustrative split of the {annual:.2f} Mt annual total</strong><span>Only if reporting boundaries match</span></div>'
+        + f'<div class="annual-reconcile-heading"><strong>2023 · model estimate + calculated remainder</strong><span>Only if reporting boundaries match</span></div>'
         + f'<div class="annual-split-scale"><div class="annual-split" style="width:{annual / 3.5 * 100:.6f}%" role="img" aria-label="Illustrative 2023 reconciliation on the same million-tonne scale as the annual bars: January to June conditional residual 1.24 million tonnes, July to December modeled scenario 1.16 million tonnes. First half not measured.">'
-        + f'<div class="annual-split-residual" style="width:{residual / annual * 100:.6f}%"><span>JAN–JUN · CONDITIONAL RESIDUAL</span><strong>{residual:.2f} Mt</strong></div>'
-        + f'<div class="annual-split-modeled" style="width:{modeled / annual * 100:.6f}%"><span>JUL–DEC · MODELED SCENARIO</span><strong>{modeled:.2f} Mt</strong></div></div></div>'
+        + f'<div class="annual-split-residual" style="width:{residual / annual * 100:.6f}%"><span>JAN–JUN · CALCULATED RESIDUAL</span><strong>{residual:.2f} Mt</strong></div>'
+        + f'<div class="annual-split-modeled" style="width:{modeled / annual * 100:.6f}%"><span>JUL–DEC · MODEL ESTIMATE</span><strong>{modeled:.2f} Mt</strong></div></div><div class="annual-h2-truth"><strong>Reported Jul–Dec output</strong><span>Not available</span></div></div>'
         + f'<p class="annual-split-note">{annual:.2f} − {modeled:.2f} ≈ {residual:.2f} Mt: the first half is calculated by subtraction, not measured.</p>'
-        + '<p class="annual-chart-conclusion">Annual context; monthly production accuracy remains unknown.</p>'
+        + '<p class="annual-chart-conclusion">No reported Jul–Dec value: the model’s prediction error cannot be calculated.</p>'
         + caption(f'Company annual reports: {sources}. The scenario was not fitted to the annual total. 2024 is later context, not a model input.', "appendix-g-plausibility")
     )
 
@@ -342,7 +342,7 @@ add(
 )
 
 add(
-    "Published annual output puts the scenario in context",
+    "Reported annual output and our six-month estimate",
     annual_reporting_chart(),
     "",
 )
