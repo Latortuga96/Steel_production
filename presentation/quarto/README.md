@@ -1,13 +1,13 @@
 # Quarto slides
 
-Scientific presentation in English: a 16-slide main talk, 19 appendix slides and an appendix divider, structured around the four questions of the technical-test brief, 16:9 (1600 × 900).
+Scientific presentation in English: a 19-slide main talk, 19 appendix slides and an appendix divider, structured around the four questions of the technical-test brief, 16:9 (1600 × 900).
 The main talk covers the client brief, site, method, conditional results, monitoring and transfer. Full diagnostics, the retrospective plausibility check and future work are in the appendix.
 Every number on a slide carries a tag that says how we know it: **Measured**, **Inferred** or **Assumed**.
 
 | File | Contents |
 |---|---|
 | `slides.qmd` | Slides and speaker notes (press `S` in the browser) |
-| `notes_presentateur.md` | French presenter notes for all 36 PDF pages, timings and cautions |
+| `notes_presentateur.md` | French presenter notes for all 39 PDF pages, timings and cautions |
 | `questions_jury.md` | 27 likely questions, suggested answers and appendix references |
 | `styles.css` | Theme: colours, type and layout classes |
 | `figures/` | Charts (SVG), maps and Sentinel-2 image chips (JPG/PNG) |
@@ -74,3 +74,7 @@ The title slide is filled in. Update its date when scheduling the talk.
 - Backtest: reported results only; detailed W1/W2 run tables were absent. See the verification status in `backtest/RESULTS.md`.
 - Monitoring waits: run `python presentation/quarto/scripts/monitoring_waits.py` after the original analysis. The committed CSV includes all 184 start dates, including 28 right-censored starts; summary median 24.4 d, p90 32.4 d, maximum observed 34.4 d. This is time to gather eight views, not online alert latency.
 - Site-level operator measurements are needed to validate tonnes. National totals and shipping records are context.
+
+## Method walkthrough
+
+Slides 5–9 replace the former six-card pipeline and compact mass balance: overview, pixel-to-proxy extraction, proxy-to-date inference, one-furnace daily arithmetic, then calendar-day aggregation. Native HTML/CSS blocks keep the workflow editable. The diagram follows the supplied vertical reference; the screenshot is not embedded. All example rates come from the central assumptions and are rounded for display. The HMM remains a separate diagnostic alternative.

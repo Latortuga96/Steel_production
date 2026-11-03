@@ -133,150 +133,137 @@ Sentinel-2, 8 July 2023, both panels shown on the 20 m grid (B2–B4 are native 
 **Transition.** Décrire le traitement de chaque acquisition.
 :::
 
-## From pixels to tonnes in six steps
+## Method overview
 
 
+<div class="method-stack">
+<div class="method-step method-measured"><div class="method-head">Sentinel-2 images</div><p>Measure a SWIR activity indicator around the two blast furnaces.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-inferred"><div class="method-head">Locate a candidate change</div><p>BF1 proxy decreases around 5 September; infer a date, not a production rate.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-assumed"><div class="method-head">Add industrial assumptions</div><p>Capacity, loads before/after the date, scrap share and metallic yield.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-result"><div class="method-head">1.16 Mt: central production scenario</div><p>Compute daily crude steel, apply the site ceiling, then sum July–December 2023.</p></div>
+</div>
 
-:::: {.grid3 .compact}
-::: {.card}
-::: {.step-n}
-1
-:::
-[Quality control]{.h3} [Measured]{.tag .measured}
-
-Cloud mask plus one-pixel margin, edges, outliers, bright cloud. At least 80 % of the target clear.
-:::
-
-::: {.card}
-::: {.step-n}
-2
-:::
-[SWIR features]{.h3} [Measured]{.tag .measured}
-
-Background-adjusted B12 − B11 activity and hot-pixel counts for each furnace.
-:::
-
-::: {.card}
-::: {.step-n}
-3
-:::
-[Change detection]{.h3} [Inferred]{.tag .inferred}
-
-Single two-sided split, scored with BIC and a block-permutation test.
-:::
-
-::: {.card}
-::: {.step-n}
-4
-:::
-[Assumed loads]{.h3} [Assumed]{.tag .assumed}
-
-Assign BF1 loads before and after the split; keep BF2 load explicit. No HMM probability enters the primary model.
-:::
-
-::: {.card}
-::: {.step-n}
-5
-:::
-[Mass balance]{.h3} [Assumed]{.tag .assumed}
-
-Hot metal → metallic charge → crude steel, capped daily before summing each month.
-:::
-
-::: {.card}
-::: {.step-n}
-6
-:::
-[Scenarios]{.h3} [Assumed]{.tag .assumed}
-
-Low, central and high assumptions, plus alternative mappings from heat to operation.
-:::
-::::
-
-::: {.small}
-Known event dates never enter features or change fitting. They are compared only after imagery results are saved.
+::: {.method-caption}
+Satellite observations inform the **date**. Industrial assumptions determine the **tonnes**.
 :::
 
 ::: {.notes}
-**Le traitement · 60 s**
+**Vue d’ensemble · 45 s**
 
-**À dire.** Présenter le chemin principal : contrôle qualité, variables SWIR, rupture, charges supposées, bilan matière quotidien et somme mensuelle. Les observations manquantes restent inconnues.
+**À dire.** Suivre simplement les quatre blocs de haut en bas. Les images donnent une série d’activité puis une date candidate de changement. Nous ajoutons ensuite des hypothèses industrielles définies séparément ; elles permettent un calcul quotidien et une somme sur six mois. Le total central est un scénario de 1,16 Mt.
 
-**Vigilance.** Au moins 80 % de la zone doit être exploitable. Le HMM a été testé séparément et écarté comme moteur du scénario principal ; il ne faut pas le présenter comme une étape obligatoire.
+**Vigilance.** Le bloc des hypothèses ne découle pas d’une mesure satellitaire de charge. L’intensité SWIR ne règle pas les tonnes par jour. Le HMM est une alternative diagnostique séparée, pas une étape de ce chemin principal.
 
-**Transition.** Rendre le calcul industriel concret.
+**Transition.** Détailler d’abord comment une image devient un nombre d’activité.
 :::
 
-## A transparent mass balance converts regimes into steel
+## 1. Measure a SWIR activity indicator
 
 
+<div class="method-stack">
+<div class="method-step method-measured"><div class="method-head">Keep usable pixels</div><p>Exclude clouds, a one-pixel cloud margin, edges and invalid values; require ≥ 80% clear target coverage.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-measured"><div class="method-head">Measure B12 − B11 near each furnace</div><p>Use the mean of the three largest differences inside the mapped building + 40 m buffer.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-measured"><div class="method-head">Subtract the local background</div><p>Subtract median(B12 − B11) in an 80–180 m ring, excluding nearby industrial buildings and water.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-result"><div class="method-head">One activity value per usable date, per furnace</div><p>Repeat for all acquisitions. Missing observations stay unknown.</p></div>
+</div>
 
-::: {.flow}
-::: {.box}
-[Furnace load]{.h3}
-
-Capacity × assumed load, before and after the imagery-only split
-:::
-
-::: {.arrow}
-→
-:::
-
-::: {.box}
-[Hot metal]{.h3}
-
-Summed over BF1 and BF2; BF1 keeps a 3 % residual after the split (analyst stress allowance)
-:::
-
-::: {.arrow}
-→
-:::
-
-::: {.box}
-[Metallic charge]{.h3}
-
-Hot metal ÷ (1 − scrap share of the metallic charge)
-:::
-
-::: {.arrow}
-→
-:::
-
-::: {.box .final}
-[Crude steel]{.h3}
-
-min(charge × yield, steelshop ceiling), daily then monthly
-:::
-:::
-
-[Central values, each with a low and a high alternative]{.kicker}
-
-::: {.chips}
-2.0 Mt/yr hot metal per BF (rating unverified [4])
-
-75 % active load
-
-3 % BF1 residual load
-
-94 % metallic yield
-
-15 % scrap in charge
-
-3.6 Mt/yr ceiling (4.0 × 90 %)
-:::
-
-::: {.small}
-The ceiling is not binding in the central case. All parameters, sources and alternatives: `metadata/assumptions.yaml` (A01–A10). [Assumed]{.tag .assumed}
+::: {.method-caption}
+This reflectance-based indicator mixes surface reflection and possible hot-target emission; it is **not temperature or throughput**.
 :::
 
 ::: {.notes}
-**Bilan matière · 75 s**
+**Des pixels au proxy · 60 s**
 
-**À dire.** Pour chaque four, capacité multipliée par charge donne la fonte. Nous ajoutons la ferraille via sa part de la charge métallique, appliquons le rendement puis le plafond quotidien. Le scénario central suppose 2 Mt/an de fonte par four, 75 % de charge active, 3 % résiduel BF1, 15 % de ferraille et 94 % de rendement.
+**À dire.** Pour une date, nous contrôlons les pixels et gardons la vue seulement si la zone est suffisamment dégagée. Dans le tampon du four, nous prenons la moyenne des trois différences B12 moins B11 les plus élevées. Nous soustrayons la médiane de cette différence dans le fond local. En répétant cela, nous obtenons une série par four.
 
-**Vigilance.** Ces valeurs ne sont pas apprises sur la réflectance. Le plafond effectif central est 4 Mt/an × 90 %, soit 3,6 Mt/an ; il ne contraint pas le central. La correction applique le plafond avant agrégation, sans compenser une saturation ancienne par une capacité disponible plus tard.
+**Vigilance.** Les contours industriels viennent d’OSM ; les témoins ont été choisis sur l’image. Le fond local exclut les bâtiments proches et l’eau. Le top-3 vise une anomalie localisée mais reste un choix heuristique. Les rasters L2A fournis ne permettent pas d’isoler physiquement toute l’émission thermique.
 
-**Transition.** Montrer les séries de toutes les observations ; les vignettes détaillées restent en annexe.
+**Transition.** Montrer comment on cherche une date dans ces séries.
+:::
+
+## 2. Locate a candidate activity change
+
+
+<div class="method-stack">
+<div class="method-step method-measured"><div class="method-head">Arrange activity values by acquisition date</div><p>Build separate BF1 and BF2 series using only observations that pass pixel QA.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-inferred"><div class="method-head">Compare possible before/after splits</div><p>Scan one two-sided change using ranks; require at least eight usable views on each side.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-inferred"><div class="method-head">BF1 candidate: around 5 September</div><p>Project-run medians: 0.055 before, 0.013 after. BF2 favours no change.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-result"><div class="method-head">Carry an uncertain date into a scenario</div><p>BIC favours the split, but p = 0.056 (0.122 with longer blocks); masks and features move the date.</p></div>
+</div>
+
+::: {.method-caption}
+This is evidence of an **optical activity change**, not a confirmed shutdown day or a calibrated operating state.
+:::
+
+::: {.notes}
+**Du proxy à la date · 60 s**
+
+**À dire.** L’algorithme essaie les positions admissibles d’une rupture et compare un modèle avec changement à un modèle sans changement. Il travaille sur les rangs afin de limiter l’influence des valeurs extrêmes. Le meilleur partage de BF1 est vers le 5 septembre, avec une médiane divisée par environ quatre. BF2 préfère le modèle sans rupture.
+
+**Vigilance.** Il faut au moins huit vues de chaque côté. BIC et permutation par blocs ne fournissent pas une date certaine : p=0,056 et 0,122 avec des blocs plus longs, témoins également signalés, dates sensibles aux masques. Les documents confirment septembre à précision mensuelle ; l’analyste connaissait cet historique.
+
+**Transition.** Expliquer maintenant le calcul industriel : il ajoute des hypothèses et ne convertit pas l’intensité du signal en taux de charge.
+:::
+
+## 3. Convert assumed load into daily steel
+
+
+<div class="method-stack">
+<div class="method-step method-assumed"><div class="method-head">4,110 t hot metal per day</div><p>2,000,000 t/year ÷ 365 × 75% assumed load, for one active furnace.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-assumed"><div class="method-head">4,835 t metallic charge per day</div><p>4,110 ÷ (1 − 15% scrap) = 4,110 ÷ 0.85. Charge = hot metal + scrap.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-result"><div class="method-head">4,545 t crude steel per day</div><p>4,835 × 94% metallic yield, before applying the site-wide ceiling.</p></div>
+</div>
+
+::: {.method-caption}
+**Why divide by 0.85?** Hot metal supplies 85% of the metallic charge; scrap supplies the remaining 15%. Capacity, load, scrap and yield are assumptions; rates are rounded.
+:::
+
+::: {.notes}
+**Exemple quotidien · 75 s**
+
+**À dire.** Prendre un seul four supposé actif. Une capacité de deux millions de tonnes de fonte par an, divisée par 365 et multipliée par 75 %, donne environ 4 110 tonnes de fonte liquide par jour. La fonte représente 85 % de la charge métallique, les autres 15 % étant de la ferraille : on divise donc par 0,85, ce qui donne 4 835 tonnes de charge. Le rendement de 94 % conduit à environ 4 545 tonnes d’acier brut par jour.
+
+**Vigilance.** La fonte est le métal liquide sortant du haut-fourneau, la charge métallique ajoute la ferraille, et l’acier brut est le produit après les pertes métallurgiques. Les capacités et les pourcentages viennent du registre A01–A09 et restent des hypothèses pour 2023. Ce calcul ne dépend pas de l’amplitude du signal SWIR. Les nombres de la slide sont arrondis ; le code conserve la précision complète.
+
+**Transition.** Combiner les deux fours, puis compter les jours avant et après la date candidate.
+:::
+
+## 4. Sum daily scenarios into monthly tonnes
+
+
+<div class="method-stack">
+<div class="method-step method-assumed"><div class="method-head">Before 5 September: 9,089 t steel/day</div><p>BF1 at 75% load + BF2 at 75% load: about 2 × 4,545 t/day.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-assumed"><div class="method-head">From 5 September: 4,727 t steel/day</div><p>BF1 at 3% residual load + BF2 at 75% load: about 182 + 4,545 t/day.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-assumed"><div class="method-head">September: about 159 kt</div><p>4 days × 9,089 + 26 days × 4,727 ≈ 159,000 tonnes.</p></div>
+<div class="method-arrow" aria-hidden="true">↓</div>
+<div class="method-step method-result"><div class="method-head">July–December: about 1.16 Mt</div><p>66 days at the higher rate + 118 days at the lower rate, summed over six calendar months.</p></div>
+</div>
+
+::: {.method-caption}
+Apply the site ceiling **daily before summing**: 9,863 t/day centrally, so it does not bind here. All tonnes remain **conditional scenarios**.
+:::
+
+::: {.notes}
+**Des jours aux mois · 75 s**
+
+**À dire.** Avant le 5 septembre, les deux fours sont supposés à 75 %, soit environ 9 089 tonnes d’acier par jour pour le site. Ensuite BF2 garde 75 % et BF1 passe à un résiduel supposé de 3 %, soit environ 4 727 tonnes par jour. Septembre comporte quatre jours avant la date et vingt-six après, ce qui donne environ 159 247 tonnes. Sur le semestre, 66 jours avant et 118 après donnent 1 157 632 tonnes, soit 1,16 Mt.
+
+**Vigilance.** La rupture situe le moment où le modèle change de charge ; le passage de 75 % à 3 % n’est pas appris sur l’image. Le plafond effectif est 4 Mt/an fois 90 %, soit 9 863 tonnes par jour : il ne contraint pas ces deux régimes centraux, mais le code l’applique quotidiennement avant les sommes. L’intensité SWIR ne module pas progressivement le débit dans ce scénario. L’exemple n’ajoute ni label ni validation du tonnage.
+
+**Transition.** Revenir aux observations réelles et aux résultats ; le jury peut maintenant relier chaque résultat à son calcul.
 :::
 
 ## Scene by scene: the largest drop is at BF1
@@ -689,7 +676,7 @@ Details for questions: methods, data, model comparison, reprocessing.
 
 **À dire.** Les annexes détaillent les données, la physique, les masques, les modèles et la cohérence annuelle. Choisir seulement la slide qui répond à la question.
 
-**Vigilance.** La numérotation physique du PDF inclut les annexes ; le parcours principal s’arrête après 16 slides.
+**Vigilance.** La numérotation physique du PDF inclut les annexes ; le parcours principal s’arrête après 19 slides.
 
 **Transition.** Revenir à la question précise du jury.
 :::

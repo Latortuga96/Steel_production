@@ -1,6 +1,6 @@
 # Notes du présentateur
 
-Parcours principal : slides 1–16, environ 15–18 minutes puis questions. Les 19 slides de détail et la séparation d’annexe sont réservées aux questions.
+Parcours principal : slides 1–19, environ 18–22 minutes puis questions. Les cinq slides de méthode se lisent de haut en bas, comme le workflow de référence. Les 19 slides de détail et la séparation d’annexe sont réservées aux questions.
 
 Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce fichier en fournit une copie lisible.
 
@@ -44,27 +44,57 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Décrire le traitement de chaque acquisition.
 
-## Slide 5 — Le traitement · 60 s
+## Slide 5 — Vue d’ensemble · 45 s
 
-**Le traitement · 60 s**
+**Vue d’ensemble · 45 s**
 
-**À dire.** Présenter le chemin principal : contrôle qualité, variables SWIR, rupture, charges supposées, bilan matière quotidien et somme mensuelle. Les observations manquantes restent inconnues.
+**À dire.** Suivre simplement les quatre blocs de haut en bas. Les images donnent une série d’activité puis une date candidate de changement. Nous ajoutons ensuite des hypothèses industrielles définies séparément ; elles permettent un calcul quotidien et une somme sur six mois. Le total central est un scénario de 1,16 Mt.
 
-**Vigilance.** Au moins 80 % de la zone doit être exploitable. Le HMM a été testé séparément et écarté comme moteur du scénario principal ; il ne faut pas le présenter comme une étape obligatoire.
+**Vigilance.** Le bloc des hypothèses ne découle pas d’une mesure satellitaire de charge. L’intensité SWIR ne règle pas les tonnes par jour. Le HMM est une alternative diagnostique séparée, pas une étape de ce chemin principal.
 
-**Transition.** Rendre le calcul industriel concret.
+**Transition.** Détailler d’abord comment une image devient un nombre d’activité.
 
-## Slide 6 — Bilan matière · 75 s
+## Slide 6 — Des pixels au proxy · 60 s
 
-**Bilan matière · 75 s**
+**Des pixels au proxy · 60 s**
 
-**À dire.** Pour chaque four, capacité multipliée par charge donne la fonte. Nous ajoutons la ferraille via sa part de la charge métallique, appliquons le rendement puis le plafond quotidien. Le scénario central suppose 2 Mt/an de fonte par four, 75 % de charge active, 3 % résiduel BF1, 15 % de ferraille et 94 % de rendement.
+**À dire.** Pour une date, nous contrôlons les pixels et gardons la vue seulement si la zone est suffisamment dégagée. Dans le tampon du four, nous prenons la moyenne des trois différences B12 moins B11 les plus élevées. Nous soustrayons la médiane de cette différence dans le fond local. En répétant cela, nous obtenons une série par four.
 
-**Vigilance.** Ces valeurs ne sont pas apprises sur la réflectance. Le plafond effectif central est 4 Mt/an × 90 %, soit 3,6 Mt/an ; il ne contraint pas le central. La correction applique le plafond avant agrégation, sans compenser une saturation ancienne par une capacité disponible plus tard.
+**Vigilance.** Les contours industriels viennent d’OSM ; les témoins ont été choisis sur l’image. Le fond local exclut les bâtiments proches et l’eau. Le top-3 vise une anomalie localisée mais reste un choix heuristique. Les rasters L2A fournis ne permettent pas d’isoler physiquement toute l’émission thermique.
 
-**Transition.** Montrer les séries de toutes les observations ; les vignettes détaillées restent en annexe.
+**Transition.** Montrer comment on cherche une date dans ces séries.
 
-## Slide 7 — Séries temporelles · 60 s
+## Slide 7 — Du proxy à la date · 60 s
+
+**Du proxy à la date · 60 s**
+
+**À dire.** L’algorithme essaie les positions admissibles d’une rupture et compare un modèle avec changement à un modèle sans changement. Il travaille sur les rangs afin de limiter l’influence des valeurs extrêmes. Le meilleur partage de BF1 est vers le 5 septembre, avec une médiane divisée par environ quatre. BF2 préfère le modèle sans rupture.
+
+**Vigilance.** Il faut au moins huit vues de chaque côté. BIC et permutation par blocs ne fournissent pas une date certaine : p=0,056 et 0,122 avec des blocs plus longs, témoins également signalés, dates sensibles aux masques. Les documents confirment septembre à précision mensuelle ; l’analyste connaissait cet historique.
+
+**Transition.** Expliquer maintenant le calcul industriel : il ajoute des hypothèses et ne convertit pas l’intensité du signal en taux de charge.
+
+## Slide 8 — Exemple quotidien · 75 s
+
+**Exemple quotidien · 75 s**
+
+**À dire.** Prendre un seul four supposé actif. Une capacité de deux millions de tonnes de fonte par an, divisée par 365 et multipliée par 75 %, donne environ 4 110 tonnes de fonte liquide par jour. La fonte représente 85 % de la charge métallique, les autres 15 % étant de la ferraille : on divise donc par 0,85, ce qui donne 4 835 tonnes de charge. Le rendement de 94 % conduit à environ 4 545 tonnes d’acier brut par jour.
+
+**Vigilance.** La fonte est le métal liquide sortant du haut-fourneau, la charge métallique ajoute la ferraille, et l’acier brut est le produit après les pertes métallurgiques. Les capacités et les pourcentages viennent du registre A01–A09 et restent des hypothèses pour 2023. Ce calcul ne dépend pas de l’amplitude du signal SWIR. Les nombres de la slide sont arrondis ; le code conserve la précision complète.
+
+**Transition.** Combiner les deux fours, puis compter les jours avant et après la date candidate.
+
+## Slide 9 — Des jours aux mois · 75 s
+
+**Des jours aux mois · 75 s**
+
+**À dire.** Avant le 5 septembre, les deux fours sont supposés à 75 %, soit environ 9 089 tonnes d’acier par jour pour le site. Ensuite BF2 garde 75 % et BF1 passe à un résiduel supposé de 3 %, soit environ 4 727 tonnes par jour. Septembre comporte quatre jours avant la date et vingt-six après, ce qui donne environ 159 247 tonnes. Sur le semestre, 66 jours avant et 118 après donnent 1 157 632 tonnes, soit 1,16 Mt.
+
+**Vigilance.** La rupture situe le moment où le modèle change de charge ; le passage de 75 % à 3 % n’est pas appris sur l’image. Le plafond effectif est 4 Mt/an fois 90 %, soit 9 863 tonnes par jour : il ne contraint pas ces deux régimes centraux, mais le code l’applique quotidiennement avant les sommes. L’intensité SWIR ne module pas progressivement le débit dans ce scénario. L’exemple n’ajoute ni label ni validation du tonnage.
+
+**Transition.** Revenir aux observations réelles et aux résultats ; le jury peut maintenant relier chaque résultat à son calcul.
+
+## Slide 10 — Séries temporelles · 60 s
 
 **Séries temporelles · 60 s**
 
@@ -74,7 +104,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Quantifier le changement sans exagérer sa certitude. Les témoins et le HMM restent disponibles en annexe ; la figure principale conserve toutes les vues exploitables des deux fours.
 
-## Slide 8 — Rupture · 60 s
+## Slide 11 — Rupture · 60 s
 
 **Rupture · 60 s**
 
@@ -84,7 +114,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Montrer comment une date devient un scénario de tonnes.
 
-## Slide 9 — Résultats mensuels · 60 s
+## Slide 12 — Résultats mensuels · 60 s
 
 **Résultats mensuels · 60 s**
 
@@ -94,7 +124,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Distinguer les trois plages présentées. Formulation à privilégier : « Capacity-based scenario informed by satellite change detection », jamais « production mesurée par satellite ».
 
-## Slide 10 — Incertitude · 75 s
+## Slide 13 — Incertitude · 75 s
 
 **Incertitude · 75 s**
 
@@ -104,7 +134,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Résumer le niveau de preuve avant la fréquence de suivi. Les tests logiciels, témoins et vérifications rétrospectives sont détaillés en annexe.
 
-## Slide 11 — Message central · 20 s
+## Slide 14 — Message central · 20 s
 
 **Message central · 20 s**
 
@@ -114,7 +144,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Répondre à la fréquence de surveillance.
 
-## Slide 12 — Fréquence · 60 s
+## Slide 15 — Fréquence · 60 s
 
 **Fréquence · 60 s**
 
@@ -124,7 +154,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Classer les limitations selon leur impact sur les tonnes.
 
-## Slide 13 — Limites et remèdes · 60 s
+## Slide 16 — Limites et remèdes · 60 s
 
 **Limites et remèdes · 60 s**
 
@@ -134,7 +164,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Expliquer ce qui serait réutilisable ailleurs.
 
-## Slide 14 — Généralisation · 50 s
+## Slide 17 — Généralisation · 50 s
 
 **Généralisation · 50 s**
 
@@ -144,7 +174,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Conclure en répondant directement aux consignes.
 
-## Slide 15 — Conclusion · 35 s
+## Slide 18 — Conclusion · 35 s
 
 **Conclusion · 35 s**
 
@@ -154,7 +184,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Ouvrir les questions. Priorité : labels de site et calibration des fausses alertes ; pistes de capteurs et détails en annexe.
 
-## Slide 16 — Questions · 10 s
+## Slide 19 — Questions · 10 s
 
 **Questions · 10 s**
 
@@ -164,17 +194,17 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Utiliser les annexes à la demande, sans les dérouler toutes.
 
-## Slide 17 — Annexes
+## Slide 20 — Annexes
 
 **Annexes**
 
 **À dire.** Les annexes détaillent les données, la physique, les masques, les modèles et la cohérence annuelle. Choisir seulement la slide qui répond à la question.
 
-**Vigilance.** La numérotation physique du PDF inclut les annexes ; le parcours principal s’arrête après 16 slides.
+**Vigilance.** La numérotation physique du PDF inclut les annexes ; le parcours principal s’arrête après 19 slides.
 
 **Transition.** Revenir à la question précise du jury.
 
-## Slide 18 — Images avant/après · 45 s
+## Slide 21 — Images avant/après · 45 s
 
 **Images avant/après · 45 s**
 
@@ -184,7 +214,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Regarder toutes les dates et les témoins.
 
-## Slide 19 — Séries temporelles · 60 s
+## Slide 22 — Séries temporelles · 60 s
 
 **Séries temporelles · 60 s**
 
@@ -194,7 +224,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Quantifier le changement sans exagérer sa certitude.
 
-## Slide 20 — Assurance qualité · 60 s
+## Slide 23 — Assurance qualité · 60 s
 
 **Assurance qualité · 60 s**
 
@@ -204,7 +234,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Présenter le backtest avec son statut de preuve.
 
-## Slide 21 — Backtest rapporté · 60 s
+## Slide 24 — Backtest rapporté · 60 s
 
 **Backtest rapporté · 60 s**
 
@@ -214,7 +244,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Énoncer la conclusion centrale de la méthode.
 
-## Slide 22 — Prochaines étapes · 50 s
+## Slide 25 — Prochaines étapes · 50 s
 
 **Prochaines étapes · 50 s**
 
@@ -224,7 +254,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Ouvrir les questions et garder les annexes disponibles.
 
-## Slide 23 — Plan détaillé
+## Slide 26 — Plan détaillé
 
 **Plan détaillé**
 
@@ -234,7 +264,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Ouvrir directement la preuve demandée.
 
-## Slide 24 — Historique annuel
+## Slide 27 — Historique annuel
 
 **Historique annuel**
 
@@ -244,7 +274,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Montrer la chronologie industrielle si nécessaire.
 
-## Slide 25 — Chronologie
+## Slide 28 — Chronologie
 
 **Chronologie**
 
@@ -254,7 +284,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Distinguer mécanisme physique et indicateur calculé.
 
-## Slide 26 — Physique du SWIR
+## Slide 29 — Physique du SWIR
 
 **Physique du SWIR**
 
@@ -266,7 +296,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Décrire l’échantillonnage spatial exact.
 
-## Slide 27 — Masques et fond
+## Slide 30 — Masques et fond
 
 **Masques et fond**
 
@@ -276,7 +306,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Expliquer les modèles temporels.
 
-## Slide 28 — Modèles temporels
+## Slide 31 — Modèles temporels
 
 **Modèles temporels**
 
@@ -286,7 +316,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Préciser le rôle de chaque source.
 
-## Slide 29 — Sources
+## Slide 32 — Sources
 
 **Sources**
 
@@ -296,7 +326,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Décrire le calendrier et les bandes.
 
-## Slide 30 — Acquisitions
+## Slide 33 — Acquisitions
 
 **Acquisitions**
 
@@ -306,7 +336,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Passer à la couverture effective.
 
-## Slide 31 — Couverture
+## Slide 34 — Couverture
 
 **Couverture**
 
@@ -316,7 +346,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Expliquer les différences entre les deux traitements.
 
-## Slide 32 — Retraitement public
+## Slide 35 — Retraitement public
 
 **Retraitement public**
 
@@ -326,7 +356,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Montrer les signaux mensuels si la question porte sur leur variabilité.
 
-## Slide 33 — Médianes mensuelles
+## Slide 36 — Médianes mensuelles
 
 **Médianes mensuelles**
 
@@ -336,7 +366,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Comparer les trois scénarios de production.
 
-## Slide 34 — Comparaison des modèles
+## Slide 37 — Comparaison des modèles
 
 **Comparaison des modèles**
 
@@ -346,7 +376,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Utiliser le total annuel comme contrôle de cohérence.
 
-## Slide 35 — Cohérence annuelle
+## Slide 38 — Cohérence annuelle
 
 **Cohérence annuelle**
 
@@ -356,7 +386,7 @@ Dans le HTML, appuyer sur **S**. Le PDF standard ne contient pas les notes ; ce 
 
 **Transition.** Revenir à ce qui est démontré et à ce qui manque.
 
-## Slide 36 — Portée des conclusions
+## Slide 39 — Portée des conclusions
 
 **Portée des conclusions**
 
