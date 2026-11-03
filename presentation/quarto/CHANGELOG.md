@@ -1,0 +1,21 @@
+# Final presentation changes
+
+- Replaced the 19-slide main sequence with a 16-slide investigation: industrial need → imagery → activity decline → inference → conditional tonnes → sensitivity → limits → monitoring → transfer.
+- Moved the original eight-date SWIR sequence to slide 4. Added a supplied-data true-colour/SWIR site view and a shared-scale BF1/BF2 scatter plot with medians, context month, gaps and the October exception.
+- Replaced repeated main-slide workflows with real extraction masks and a native, editable daily mass-balance diagram. Kept detailed workflows in the appendix.
+- Added hot-pixel comparison bars with observed denominators, daily-model furnace contribution bars, a documented one-at-a-time sensitivity chart and an acquisition/QA timeline.
+- Distinguished project versus public runs, measured radiometry versus assumed tonnage, reported annual totals versus inferred subtraction, and observation cadence versus alert latency.
+- Organized 40 supporting slides into appendices A–G with links. All 21 original figure files remain byte-for-byte unchanged and appear in the live deck. The previous 39-slide source and notes are archived.
+- Reintroduced the requested dark navy editorial cover with orange glow while retaining the real supplied Sentinel-2 background requested in the latest feedback. Discussion uses the matching dark treatment.
+- Rewrote final speaker notes and 27 interview answers in English. Preserved all eight bibliography entries and dated metadata references.
+- Added deterministic chart generation, frozen derived inputs, daily contribution/sensitivity tables, a numerical audit, full-resolution page renders, contact sheets and a reusable layout checker.
+- Added four scenario-accounting checks to the existing 41 tests. The daily accounting is checked both with and without a binding site ceiling; every tornado endpoint is independently recomputed against the authoritative engineering model.
+
+## Clarifications found during review
+
+- The supplied reference grid gives 40/43 target pixels; the retained original public-grid mask figure gives 44/46. Both are labeled by run; the display projection is not substituted for the extraction grid.
+- The new timing row uses the project's exploratory 12 Aug–14 Sep profile. It does not silently replace the retained 1.06–1.45 Mt all-feature range, and it does not mix a no-reduction stress into date-only uncertainty.
+- BF2 has 58 individually usable supplied observations, while only 57 dates pass for both furnaces. Updated the old “50–57 per furnace” wording to “50–58.”
+- Clarified historical control counts as 3/4 vegetated tests, 3/8 across all non-event controls; removed an overbroad claim that reported dates were excluded from *all* fitting. They are excluded from the primary imagery-only fit, whereas historical windows and the optional annual-fit exercise use event context.
+- Replaced “summer gap” with “July–December gap”: the observed ten-day maximum occurs in October.
+- Corrected browser SVG font fallback and the appendix-index layout after inspecting the rendered slides. No scientific values were altered to improve visual agreement.

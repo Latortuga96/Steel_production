@@ -1,4 +1,8 @@
-# Expert panel review of the Quarto deck (37 slides)
+# Historical review — superseded
+
+The final 16-slide main investigation and 40-slide appendix are reviewed in [SCIENTIFIC_QA.md](SCIENTIFIC_QA.md). The complete original review is preserved in [archive/previous_review.md](archive/previous_review.md). The text below is a historical record and does not describe the final deck or establish independent review of the current version.
+
+## Previous review of the 37-slide version
 
 Four independent reviewers read `slides.qmd`, every rendered slide, the figures and their scripts, and checked
 claims against the code, `outputs/`, `metadata/`, `docs/` and the public-data rerun.

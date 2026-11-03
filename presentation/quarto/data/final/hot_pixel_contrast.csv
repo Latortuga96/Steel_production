@@ -1,0 +1,5 @@
+run,facility,period,hot_dates,usable_dates,percentage,selected_split
+public_rerun,bf1,before,11,22,50.0,2023-09-05
+public_rerun,bf1,after,2,29,6.896551724137931,2023-09-05
+public_rerun,bf2,before,14,22,63.63636363636363,2023-09-05
+public_rerun,bf2,after,16,28,57.142857142857146,2023-09-05

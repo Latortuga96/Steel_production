@@ -1,0 +1,141 @@
+{
+  "central_h2_tonnes": 1157631.5874294923,
+  "bf1_h2_steel_equivalent_tonnes": 321402.7397260274,
+  "bf2_h2_steel_equivalent_tonnes": 836228.847703465,
+  "monthly_central_tonnes": [
+    281772.7639000806,
+    281772.7639000806,
+    159247.0588235294,
+    146521.8372280419,
+    141795.32634971797,
+    146521.8372280419
+  ],
+  "daily_count": 184,
+  "daily_ceiling_binding_days": 0,
+  "daily_to_monthly_and_existing_model": "passed, rtol 1e-12, atol 1e-7",
+  "contribution_convention": "Crude-steel equivalents allocated by hot-metal source, common scrap/yield; pro rata when the site ceiling binds. No ceiling binds centrally.",
+  "public_rerun_medians_at_selected_bf1_split": {
+    "bf1_before": 0.09635000179211295,
+    "bf1_after": 0.0135999955236911,
+    "bf2_before": 0.30078334361314774,
+    "bf2_after": 0.20531666837632656
+  },
+  "hot_pixel_comparison": [
+    {
+      "run": "public_rerun",
+      "facility": "bf1",
+      "period": "before",
+      "hot_dates": 11,
+      "usable_dates": 22,
+      "percentage": 50.0,
+      "selected_split": "2023-09-05"
+    },
+    {
+      "run": "public_rerun",
+      "facility": "bf1",
+      "period": "after",
+      "hot_dates": 2,
+      "usable_dates": 29,
+      "percentage": 6.896551724137931,
+      "selected_split": "2023-09-05"
+    },
+    {
+      "run": "public_rerun",
+      "facility": "bf2",
+      "period": "before",
+      "hot_dates": 14,
+      "usable_dates": 22,
+      "percentage": 63.63636363636363,
+      "selected_split": "2023-09-05"
+    },
+    {
+      "run": "public_rerun",
+      "facility": "bf2",
+      "period": "after",
+      "hot_dates": 16,
+      "usable_dates": 28,
+      "percentage": 57.142857142857146,
+      "selected_split": "2023-09-05"
+    }
+  ],
+  "coverage_project_run": {
+    "acquired": 73,
+    "joint_usable": 57,
+    "monthly_counts": [
+      13,
+      10,
+      10,
+      9,
+      7,
+      8
+    ],
+    "median_gap_days": 3.007175925925926,
+    "p90_gap_days": 5.000370370370371,
+    "maximum_gap_days": 10.000810185185186,
+    "rejections": {
+      "usable": 57,
+      "cloud-related": 14,
+      "other QA / missing pixels": 2
+    }
+  },
+  "spatial_counts_project_8_july": {
+    "bf1": {
+      "target_pixels": 40,
+      "clear_target_pixels": 40,
+      "usable_background_pixels": 231,
+      "clear_fraction": 1.0
+    },
+    "bf2": {
+      "target_pixels": 43,
+      "clear_target_pixels": 43,
+      "usable_background_pixels": 231,
+      "clear_fraction": 1.0
+    }
+  },
+  "oat_date_bounds": [
+    "2023-08-12",
+    "2023-09-14"
+  ],
+  "oat_date_bounds_status": "Exploratory rank-split profile support, not a confidence interval; not the no-reduction stress case.",
+  "largest_oat_driver": "bf2_utilization",
+  "one_at_a_time_rows": 10,
+  "retained_results": {
+    "public_pixel_processing": "not rerun; committed derived table recounted",
+    "public_eight_block_p": "0.274 retained from prior presentation comparison; source experiment table absent",
+    "historical_bf2_backtest": "reported only, detailed W1/W2 tables absent",
+    "all_feature_split_date_range": "1.06\u20131.45 Mt retained from prior figure; full public sensitivity table absent"
+  },
+  "pipeline_test_summary_retained": {
+    "command": [
+      "C:\\Users\\flo28\\Downloads\\technical_test_DS_2\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "C:\\Users\\flo28\\Downloads\\technical_test_DS_2\\tests",
+      "-q",
+      "--junitxml=C:\\Users\\flo28\\Downloads\\technical_test_DS_2\\outputs\\test_results.xml"
+    ],
+    "tests": 45,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "generated_figures": [
+    "activity_timeseries",
+    "hot_pixel_contrast",
+    "monthly_furnace_contributions",
+    "sensitivity_tornado",
+    "acquisition_qa_timeline",
+    "site_truecolour_swir",
+    "spatial_extraction"
+  ],
+  "input_sha256": {
+    "presentation/quarto/data/final/project_coverage.csv": "574c86cdd1776ab890e7c84bf4472730751703052aef44be2ba6a4ab7ec86e8f",
+    "presentation/quarto/data/final/project_imagery_only_changes.json": "7ca0a4dd7f2f777017d6a94d089be95bcee370bf55574d9d6ef0d71d5a4cac01",
+    "presentation/quarto/data/final/project_monthly_production.csv": "847737783df4eaf22ab343669d5d344b82479a9f5731bbdc177a5b044c0800e0",
+    "presentation/quarto/data/final/project_observations.csv": "70c28ea16f0b2f450c1f3e30b0040aa08187795ddc9061552d8076faca2ccb65",
+    "presentation/quarto/data/final/project_production_scenarios.csv": "fe49a671ef5b4f84c92fa053ad9bd1a8760766b4eee91ff4576c229bf2d69b93",
+    "presentation/quarto/data/final/project_scene_qa.csv": "fc435b1ec89d128095b15b88def6b4334327599fbab3ea61f0c0aa1cd3e3e6e3",
+    "presentation/quarto/data/final/project_sensitivity.csv": "5e136aab0257c6fd26208344fbfba850c4c6ca6648c6a3aa7ad8e734610c29b1",
+    "presentation/quarto/data/final/project_temporal_checks.csv": "a10243cbb84ff0145a240bf6de1d4b15059ab83c8432abbe93a3de9afef0d3df"
+  }
+}

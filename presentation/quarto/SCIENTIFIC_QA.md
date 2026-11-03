@@ -1,0 +1,51 @@
+# Scientific QA and limits
+
+The deck reports an auditable conditional production scenario, not validated monthly output. This review separates numerical correctness, reproducibility, physical interpretation and industrial accuracy.
+
+## Numerical evidence
+
+| Check | Evidence and result |
+|---|---|
+| Full supplied-data pipeline | 949 raster files, 73 acquisitions; 45 tests passed, no failures/errors/skips. Deprecation warnings in existing geospatial code remain non-fatal. |
+| Clean source-copy reproduction | Started without outputs, verified import from copied source; 11 tables match at rtol/atol 1e-12. `review/clean_reproduction.json` records source hashes and scope. This uses the same dependency environment, not an independent software implementation. |
+| Daily accounting | 184 daily rows; BF1 + BF2 steel equivalents sum to capped site production. Daily sums reconcile with the authoritative engineering model and all six monthly totals at rtol 1e-12, atol 1e-7 t. |
+| Central scenario | 1,157,631.587 t; BF1 contribution 321,402.740 t and BF2 836,228.848 t. These are downstream steel-equivalent accounting attributions under common scrap/yield. |
+| Monthly central totals | 281,772.764; 281,772.764; 159,247.059; 146,521.837; 141,795.326; 146,521.837 t. Rounded presentation values: 282/282/159/147/142/147 kt. |
+| Site cap | Central daily ceiling 9,863.014 t/day; no central day binds. Separate low-availability test checks a binding ceiling before monthly aggregation; proportional attribution preserves totals. |
+| Tornado | Nine industrial inputs use low/base/high values from `metadata/assumptions.yaml`, one at a time. A tenth row varies only the split between project profile endpoints 12 Aug and 14 Sep. All 20 endpoints independently recomputed against `engineering_months`. No probability distribution or CI assigned. |
+| Tornado interpretation | BF2 load is largest within this documented OAT comparison (0.935–1.316 Mt). Timing gives 1.053–1.197 Mt for the chosen profile. A no-reduction structural stress is separate and can be larger; load dominance is not claimed over every possible scenario. |
+| Project change | BF1: 5 Sep, medians 0.054716665 → 0.012699994; ΔBIC 9.232802; four/eight-view p .056/.122. Frozen change and temporal-check files retain exact values. |
+| Public hot-pixel comparison | Recounted committed observations: BF1 11/22 → 2/29; BF2 14/22 → 16/28. Same-data split selection is explicit. |
+| Coverage | 57 jointly usable of 73 supplied acquisitions; monthly 13/10/10/9/7/8. Gap median 3.007 d, p90 5.000 d, max 10.001 d. 14 joint rejections are cloud-related and two other QA/missing. |
+| Annual-fit exercise | Existing separate script rerun: H2 1.072–1.367 Mt, common fitted load .704–.844. It uses annual/event assumptions and is not calibration of the primary scenario or independent validation. |
+| Deterministic charts | Two consecutive builds from identical inputs produce byte-identical seven SVGs and seven PNGs; hashes recorded in `review/chart_determinism.json`. |
+
+## Run identity and retained evidence
+
+- **Fresh supplied-image results:** project observations, masks, QA, feature/mask sensitivity, temporal checks, engineering scenarios and numerical accounting were rerun. Frozen tables and hashes are in `data/final/`.
+- **Public rerun:** committed observations/summary are retained. Medians and hot-pixel counts were recomputed from those tables; public raw-pixel processing was not rerun. The main scatter uses BF1 n=51, BF2 n=50, with 50 joint dates. Supplied BF1/BF2 counts are 57/58, with 57 joint dates. These samples are not pooled.
+- **Public eight-block p=.274:** retained from the prior presentation's reprocessing table; the source experiment output is absent. Public four-block p=.038 is in the committed summary. Both are disclosed together.
+- **Public buffer/full-feature sensitivity:** original range figure and prior comparison are preserved. Full public sensitivity experiment tables are not archived, so the 1.06–1.45 Mt all-feature range and public buffer dates are not independently regenerated. They are distinct from the new project-profile OAT timing row.
+- **Historical BF2 backtest:** reported December decline (14 Dec, ΔBIC21, p.014) and April restart (5 Apr, ΔBIC5.6, p.19) are retained. Detailed W1/W2 outputs and complete historical inputs are unavailable. Known-month windows constrain dates. Controls flag 3/4 vegetated tests, 3/8 across all non-event controls. Neither blind event validation nor tonnage validation is claimed.
+- **Annual/historical context:** 2.4 Mt is a reported 2023 Méditerranée unit total. Matching the model's site boundary is unproven. The 4 Mt/year reference is documented in 2025, not a verified exact 2023 steelshop rating. Earlier annual bars remain original context; the 2021 GEM-only value remains explicitly unverified.
+
+## Four-perspective critical review
+
+This is a review using four disciplinary lenses, not a claim that four independent people reviewed the deck.
+
+| Perspective | Finding and resolution |
+|---|---|
+| Geospatial science | Kept L2A reflectance/possible-emission caveat; no temperature or throughput calibration. New masks use actual extraction-grid QA; map labels use projected OSM footprints and metric scales. Clarified 40/43 supplied-grid versus 44/46 public-grid pixels. |
+| Industrial process | Made capacity/load/scrap/yield assumptions prominent. Explained metallic charge, combined-furnace site capping, residual-load allowance and steel-equivalent attribution. No claim that each furnace separately makes crude steel. |
+| Statistics | Kept marginal primary p-values, public block-length reversal, selected-split dependence, seasonal controls, feature/mask sensitivity and missing experiment tables visible. Separated scenario extremes, profile timing, all-feature ranges and annual fitting. |
+| Presentation design | Satellite evidence appears on slides 3–5. Main narrative has 16 slides with one main message each; repeated workflows moved to appendix. Enlarged charts, repaired SVG font fallback/index layout, retained the October exception, and linked technical detail. |
+
+## Render and delivery checks
+
+The complete 56-page PDF and all page PNGs at 1600 × 900 were visually reviewed, along with seven new plot PNGs and the native mass-balance slide. Contact sheets cover all pages and a dedicated sheet covers the 16 main slides. Layout checks report no missing images, broken internal slide links, browser errors, off-page text or element overflow. Internal named PDF destinations resolve from the discussion slide to the index, references and reproducibility pages. Automated checks complement visual inspection; they cannot establish scientific validity.
+
+The 21 original figure files are unchanged by SHA-256 and every one appears in the final deck. All eight bibliography entries and original supporting materials remain accessible. `FIGURE_INVENTORY.md` identifies exact generators, inputs, run status and PDF page locations. The archive preserves the prior 39-slide source and historical notes; these archived materials are not the live English deck.
+
+## Remaining scientific limitations
+
+No monthly site ground truth, verified absolute utilization, fully established 2023 furnace-capacity basis or calibrated SWIR-to-production mapping is available. Solar reflection, thermal contamination, atmospheric processing, seasonality, 20 m mixing, clouds and hot-material handling can affect the proxy. The false-alarm rate, exact shutdown day and operational alert latency remain unknown. A median 24.4-day collection time for eight views is not an alert-delay measurement. Cross-site transfer and EAF/DRI extensions remain proposals requiring calibration and held-out validation.
