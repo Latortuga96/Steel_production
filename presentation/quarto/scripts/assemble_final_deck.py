@@ -116,17 +116,18 @@ add(
 </div><div>"""
     + image(
         "final/site_truecolour_swir.svg",
-        565,
+        515,
         "Supplied Sentinel-2 scene with true-colour and SWIR panels, accurately positioned BF1 and BF2 footprints, and 1 km scale bars",
     )
     + "</div></div>"
+    + '<div class="swir-why"><h3>Why SWIR?</h3><p>Very hot materials can stand out in shortwave infrared, helping reveal changes in industrial activity.<br>Brightness also depends on reflected sunlight and surface properties.</p></div>'
     + caption(
         "8 July 2023 · supplied L2A imagery; 20 m display grid. BF1 orange, BF2 blue. Footprints: dated OSM [2]; locator: Natural Earth [8].",
         "appendix-b",
     ),
     """Study area · 45 seconds. Locate Fos-sur-Mer on the Mediterranean coast. On the two images, show the footprint of BF1 and BF2; labels point to the actual dated OSM footprints, not inferred hot spots. B11 and B12 have native 20 m resolution; visible bands are resampled for display.
 
-The right panel uses B12/B11/B8A false colour. Bright features can include hot-material handling near furnaces and the steelshop. A nearby bright target does not uniquely identify furnace operation or steel throughput. Scale bars use projected metre coordinates. Source imagery is the supplied 8 July scene; the original public-archive site maps remain in Appendix G.
+The right panel uses B12/B11/B8A false colour. Explain the new inset: very hot materials can stand out in SWIR, but reflected sunlight and surface properties also affect brightness. These images do not directly measure temperature, furnace operating state or tonnes. Bright features can include hot-material handling near furnaces and the steelshop. A nearby bright target does not uniquely identify furnace operation or steel throughput. Scale bars use projected metre coordinates. Source imagery is the supplied 8 July scene; the original public-archive site maps remain in Appendix G.
 
 Transition: inspect the same targets across time.""",
 )

@@ -43,3 +43,7 @@ Writing checks passed: preserved meaning and numbers; no promotional claims, fil
 ## Final slide 6 polish
 
 Increased the monthly-aggregation label contrast and size, kept 1.16 Mt on one line and clarified the inferred output as “BF1 candidate date”. Layout and vector connectors remain unchanged. Other slide sources and PDF page rasterizations are identical to the preceding version.
+
+## Why SWIR inset on slide 3
+
+Added a short observational motivation beneath the true-colour/SWIR comparison. The inset pairs the possible visibility of very hot materials with reflected-sunlight and surface-property effects. Speaker notes distinguish this from direct temperature, operation or throughput measurement. Reduced only the display height of the unchanged site image to preserve spacing.

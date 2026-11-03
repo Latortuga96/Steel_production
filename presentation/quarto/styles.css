@@ -996,3 +996,8 @@ body {
 
 /* Explicit spectral channels for the unchanged multitemporal chips. */
 .reveal .slides .swir-band-legend { font-size: 23px; line-height: 1.4; margin: 5px 0 12px; color: var(--body); }
+
+/* Motivation beside the first true-colour / SWIR comparison. */
+.reveal .swir-why { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: start; border-left: 3px solid var(--cool); background: #edf1f4; padding: 14px 20px; margin: 10px 0 15px; }
+.reveal .swir-why h3 { font-size: 25px; margin: 0; color: var(--cool); }
+.reveal .swir-why p { font-size: 23px; line-height: 1.4; margin: 0; }

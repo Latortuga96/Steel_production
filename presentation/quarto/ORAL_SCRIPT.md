@@ -20,6 +20,8 @@ I knew this history. I kept the reported dates out of the primary imagery-only f
 
 Fos-sur-Mer is on the Mediterranean coast of southern France. These are two views of the same supplied acquisition: true colour on the left and shortwave infrared on the right.
 
+Very hot materials can stand out in shortwave infrared, which helps us inspect changes around industrial assets. Reflected sunlight and surface properties also affect brightness. We do not directly measure temperature, operating state or tonnage.
+
 Point to BF1 and BF2 in both panels. Their locations come from dated OSM footprints. The SWIR image contains bright features near industrial assets, but a bright pixel can also come from hot material being handled nearby. That is why the extraction zone and local background matter.
 
 ## 4 · Image sequence · 2:15–3:10

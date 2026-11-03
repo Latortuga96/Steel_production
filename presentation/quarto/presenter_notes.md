@@ -22,7 +22,7 @@ Transition: locate the two assets that the satellite can observe.
 
 Study area · 45 seconds. Locate Fos-sur-Mer on the Mediterranean coast. On the two images, show the footprint of BF1 and BF2; labels point to the actual dated OSM footprints, not inferred hot spots. B11 and B12 have native 20 m resolution; visible bands are resampled for display.
 
-The right panel uses B12/B11/B8A false colour. Bright features can include hot-material handling near furnaces and the steelshop. A nearby bright target does not uniquely identify furnace operation or steel throughput. Scale bars use projected metre coordinates. Source imagery is the supplied 8 July scene; the original public-archive site maps remain in Appendix G.
+The right panel uses B12/B11/B8A false colour. Explain the new inset: very hot materials can stand out in SWIR, but reflected sunlight and surface properties also affect brightness. These images do not directly measure temperature, furnace operating state or tonnes. Bright features can include hot-material handling near furnaces and the steelshop. A nearby bright target does not uniquely identify furnace operation or steel throughput. Scale bars use projected metre coordinates. Source imagery is the supplied 8 July scene; the original public-archive site maps remain in Appendix G.
 
 Transition: inspect the same targets across time.
 
