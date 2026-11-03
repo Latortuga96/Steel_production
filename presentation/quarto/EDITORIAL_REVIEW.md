@@ -1,5 +1,9 @@
 # Copy edit and targeted feedback
 
+## Slide 12 calendar redesign — 4 November 2026
+
+Replaced the full-width navy banner and pale cards with an editorial two-column composition. The reported annual total sits separately at left; equal-width calendar halves at right show missing H1 in neutral grey and conditional H2 in deep petrol blue. A terracotta conclusion identifies the missing independent H1 information. Calendar widths encode time, not tonnes. Shortened visible text and updated pointing cues; scientific quantities and scope are unchanged. PDF/HTML regenerated, slide visually inspected, notes and scientific audits passed, and contrast checked under both system colour preferences in Chromium. No new slide-12 overlap or overflow was detected.
+
 ## Withdraw unsupported annual comparison — 4 November 2026
 
 Slide 12 now separates the reported 2023 annual total (2.40 Mt), H1 not independently estimated, and the unchanged H2 conditional scenario (1.16 Mt). The assumed 2.394 Mt annual extension has been withdrawn from the main presentation and active build. Annual reporting cannot validate H2 without independent H1 information and matching industrial boundaries. Notes and audits follow this scope. See `ANNUAL_COMPARISON.md`.

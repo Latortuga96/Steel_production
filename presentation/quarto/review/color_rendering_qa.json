@@ -11,32 +11,32 @@
       "panels": [
         {
           "role": "annual-unknown",
-          "background": "rgb(237, 240, 244)",
-          "text": "rgb(59, 68, 86)",
-          "label": "rgb(91, 99, 114)",
-          "value": "rgb(20, 27, 45)",
-          "valueSize": 54,
-          "text_contrast": 8.56,
-          "label_contrast": 5.29,
-          "value_contrast": 15.0
+          "background": "rgb(236, 235, 230)",
+          "text": "rgb(70, 81, 90)",
+          "label": "rgb(86, 94, 99)",
+          "value": "rgb(97, 107, 112)",
+          "valueSize": 72,
+          "text_contrast": 6.81,
+          "label_contrast": 5.54,
+          "value_contrast": 4.58
         },
         {
           "role": "annual-h2",
-          "background": "rgb(229, 238, 248)",
-          "text": "rgb(59, 68, 86)",
-          "label": "rgb(91, 99, 114)",
-          "value": "rgb(20, 27, 45)",
-          "valueSize": 54,
-          "text_contrast": 8.34,
-          "label_contrast": 5.16,
-          "value_contrast": 14.63
+          "background": "rgb(20, 88, 107)",
+          "text": "rgb(255, 255, 255)",
+          "label": "rgb(210, 232, 236)",
+          "value": "rgb(255, 255, 255)",
+          "valueSize": 72,
+          "text_contrast": 7.96,
+          "label_contrast": 6.25,
+          "value_contrast": 7.96
         }
       ],
       "bars": [
         {
-          "background": "rgb(20, 27, 45)",
-          "text": "rgb(255, 253, 248)",
-          "text_contrast": 16.87
+          "background": "rgb(247, 245, 240)",
+          "text": "rgb(20, 27, 45)",
+          "text_contrast": 15.74
         }
       ]
     },
@@ -47,32 +47,32 @@
       "panels": [
         {
           "role": "annual-unknown",
-          "background": "rgb(237, 240, 244)",
-          "text": "rgb(59, 68, 86)",
-          "label": "rgb(91, 99, 114)",
-          "value": "rgb(20, 27, 45)",
-          "valueSize": 54,
-          "text_contrast": 8.56,
-          "label_contrast": 5.29,
-          "value_contrast": 15.0
+          "background": "rgb(236, 235, 230)",
+          "text": "rgb(70, 81, 90)",
+          "label": "rgb(86, 94, 99)",
+          "value": "rgb(97, 107, 112)",
+          "valueSize": 72,
+          "text_contrast": 6.81,
+          "label_contrast": 5.54,
+          "value_contrast": 4.58
         },
         {
           "role": "annual-h2",
-          "background": "rgb(229, 238, 248)",
-          "text": "rgb(59, 68, 86)",
-          "label": "rgb(91, 99, 114)",
-          "value": "rgb(20, 27, 45)",
-          "valueSize": 54,
-          "text_contrast": 8.34,
-          "label_contrast": 5.16,
-          "value_contrast": 14.63
+          "background": "rgb(20, 88, 107)",
+          "text": "rgb(255, 255, 255)",
+          "label": "rgb(210, 232, 236)",
+          "value": "rgb(255, 255, 255)",
+          "valueSize": 72,
+          "text_contrast": 7.96,
+          "label_contrast": 6.25,
+          "value_contrast": 7.96
         }
       ],
       "bars": [
         {
-          "background": "rgb(20, 27, 45)",
-          "text": "rgb(255, 253, 248)",
-          "text_contrast": 16.87
+          "background": "rgb(247, 245, 240)",
+          "text": "rgb(20, 27, 45)",
+          "text_contrast": 15.74
         }
       ]
     }

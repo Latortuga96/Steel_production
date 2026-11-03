@@ -10,7 +10,7 @@ Slide 12 separates three quantities and statuses:
 | January–June 2023 | ? | Not independently estimated in the main analysis |
 | July–December 2023 | 1.16 Mt | Conditional model scenario from supplied imagery and industrial assumptions |
 
-The two half-year panels show time coverage, not a measured allocation of the annual total. Annual output alone cannot establish whether the H2 estimate is correct. The reporting unit includes Fos and Saint-Chély finishing; equivalence to the modeled Fos boundary remains unverified. The published total is rounded.
+The reported total is separate at left; the equal-width calendar halves at right show time coverage, not a measured allocation of the annual total. Neutral grey marks missing H1, petrol blue marks modeled H2, and terracotta marks the validation limit. Annual output alone cannot establish whether the H2 estimate is correct. The reporting unit includes Fos and Saint-Chély finishing; equivalence to the modeled Fos boundary remains unverified. The published total is rounded.
 
 Subtracting modeled H2 from annual reporting produces an implied residual, not an independent H1 estimate. Any H2 choice can be reconciled by changing that residual. The original subtraction figure remains in appendix G3 only as a qualified diagnostic, not validation.
 

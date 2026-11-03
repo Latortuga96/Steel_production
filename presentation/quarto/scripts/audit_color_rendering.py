@@ -40,7 +40,7 @@ with sync_playwright() as p:
             text:style(e.querySelector('p')).color,label:style(e.querySelector('span')).color,
             value:style(e.querySelector('strong')).color,valueSize:parseFloat(style(e.querySelector('strong')).fontSize)
           }));
-          const bars=[...document.querySelectorAll('.annual-known-total')].map(e=>({background:style(e).backgroundColor,text:style(e.querySelector('strong')).color}));
+          const bars=[...document.querySelectorAll('.annual-known-total')].map(e=>({background:body.backgroundColor,text:style(e.querySelector('strong')).color}));
           return {scheme:body.colorScheme,body:body.backgroundColor,panels,bars};
         }""")
         assert state["scheme"] == "light" and state["body"] == "rgb(247, 245, 240)"

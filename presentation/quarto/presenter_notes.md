@@ -266,7 +266,7 @@ The annual report provides an external comparison, with an important boundary qu
 
 The company reports 2.40 million tonnes for the full year 2023, at Méditerranée reporting-unit level. Our modeled site and that reporting unit have not been shown to have identical boundaries.
 
-The lower panels show the scope of this study. January–June has no independent satellite production estimate in the main analysis. July–December has six monthly model scenarios totaling about 1.16 million tonnes.
+The calendar on the right shows the scope of this study. January–June has no independent satellite production estimate in the main analysis. July–December has six monthly model scenarios totaling about 1.16 million tonnes.
 
 Subtracting that scenario from the annual total only creates a residual; it cannot tell us whether the second-half scenario is correct. An assumed first-half load scenario would also depend on unverified industrial inputs.
 
@@ -274,7 +274,7 @@ A useful next step is to analyze the January–June archive with assumptions fix
 
 **Point to**
 
-Read the full-year reported total first. Then point to the question mark for Jan–Jun and the explicitly six-month modeled total for Jul–Dec. These panels show time coverage, not a production allocation.
+Read the reported full-year total at left. Follow the equal-duration calendar at right: Jan–Jun is unknown; Jul–Dec has the six-month conditional total. Widths encode months, not tonnes. End at the warm-coloured conclusion: independent H1 output is missing.
 
 **If asked — outside the main schedule**
 
