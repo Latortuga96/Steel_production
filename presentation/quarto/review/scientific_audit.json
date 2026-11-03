@@ -2,8 +2,8 @@
   "status": "passed",
   "original_figures_preserved_and_used": 21,
   "new_python_figures": 7,
-  "native_mass_balance": "page 8; quantities calculated from assumptions; screenshot preview supplied",
-  "main_slides": 16,
+  "native_mass_balance": "page 9; quantities calculated from assumptions; screenshot preview supplied",
+  "main_slides": 17,
   "appendix_slides": 40,
   "daily_rows": 184,
   "oat_rows_independently_recomputed": 10,
@@ -36,7 +36,7 @@
       "generator": "scripts/make_figures.py:350\u2013371 (top-level figure block)",
       "inputs": "data/acquisitions.csv; 73 public acquisition/cloud records",
       "pages": [
-        19
+        20
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "f5f968d26a1b528fe292ac6aea84687cc02544d282b0225a75b77c5d6f065419"
@@ -46,7 +46,7 @@
       "generator": "scripts/make_figures.py:2\u2013112 (top-level figure block)",
       "inputs": "outputs/monthly_production_estimates.csv; project monthly observed proxy",
       "pages": [
-        41
+        42
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "221a57846b8191569b9d46615a2bcc07e380fa446d67ad9aee2bde0026f33a9d"
@@ -56,7 +56,7 @@
       "generator": "scripts/make_main_activity.py:17 (main)",
       "inputs": "data/public_rerun_observations.csv and public_rerun_summary.json",
       "pages": [
-        26
+        27
       ],
       "status": "retained original public-rerun scatter",
       "sha256": "f48b17192c1198d76026de1b43201722addfd20fc4c419b41b0a167e4f484083"
@@ -66,7 +66,7 @@
       "generator": "scripts/make_figures.py:240\u2013261 (top-level figure block)",
       "inputs": "Reported 2019\u20132023 unit totals and 2025 reference capacity [1,5]",
       "pages": [
-        49
+        50
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "3d123161ca17988a4b367290376f1da34573a250a4a923a6fbd3fb816577156f"
@@ -76,7 +76,7 @@
       "generator": "scripts/backtest_summary.py:64 (main)",
       "inputs": "Historical W1/W2 run observations and change summaries (not available locally)",
       "pages": [
-        30
+        31
       ],
       "status": "reported result; not independently reproduced",
       "sha256": "d479199056df26006fa53675896c42ca9bd9dbd4ef3d4b0e44f812a9d9701dbf"
@@ -86,7 +86,7 @@
       "generator": "scripts/make_figures.py:464\u2013489 (top-level figure block)",
       "inputs": "Retained hardcoded prior range endpoints; annual fit regenerated separately",
       "pages": [
-        38
+        39
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "1b354043f2db71400c003bb1c37922f83ceaaa6f6dce3cb2bab5bf5646625e65"
@@ -96,7 +96,7 @@
       "generator": "scripts/make_figures.py:170\u2013184 (top-level figure block)",
       "inputs": "outputs/coverage.csv; project usable-date aggregation",
       "pages": [
-        20
+        21
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "2d374c0f6d7191f7ceaefaa219ff42a36020e9f2718588d0bf3cfa4f9cab62e7"
@@ -106,7 +106,7 @@
       "generator": "scripts/make_figures.py:142\u2013169 (top-level figure block)",
       "inputs": "outputs/model_comparison.csv; M0/M1/M1_split scenario totals",
       "pages": [
-        40
+        41
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "2f1d12ea46e20c43f60f800b5e311b384935473fd6acbfc1f0a4f64584a7a2c7"
@@ -116,7 +116,7 @@
       "generator": "scripts/make_figures.py:327\u2013349 (top-level figure block)",
       "inputs": "outputs/model_comparison.csv; monthly M0/M1/M1_split scenarios",
       "pages": [
-        39
+        40
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "9a91e103ee2e2f09312813a6ae1088b4867c585f44b2c3d1d209c69730ceaa6d"
@@ -126,7 +126,7 @@
       "generator": "scripts/make_figures.py:113\u2013141 (top-level figure block)",
       "inputs": "outputs/monthly_production_estimates.csv; central/low/high scenarios",
       "pages": [
-        35
+        36
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "0f02e219d07a911e3bad603ba4e66834d04e02650b474893fda009b2caab4c21"
@@ -136,7 +136,7 @@
       "generator": "scripts/make_figures.py:293\u2013326 (top-level figure block)",
       "inputs": "Illustrative Planck-law curves, constants and band intervals",
       "pages": [
-        22
+        23
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "ac0eb65f3617a5668e982b441adbe6d100ee95155ed83e2769e572589a15026a"
@@ -146,7 +146,7 @@
       "generator": "scripts/make_figures.py:440\u2013463 (top-level figure block)",
       "inputs": "Project scenarios and reported annual 2.4 Mt; boundary-conditional subtraction",
       "pages": [
-        51
+        52
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "4c1423a955aa943cd1f7fdadb614eeedcbb7a1301c4ab8a3e57e1584616f91b8"
@@ -156,7 +156,7 @@
       "generator": "scripts/make_figures.py:185\u2013239 (top-level figure block)",
       "inputs": "metadata/facilities.geojson; projected facility/control geometry",
       "pages": [
-        55
+        56
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "d3aae5ccb560d3245241aa909ae7b9d0d70413b2f1e95b88e9c208ab2978c534"
@@ -166,7 +166,7 @@
       "generator": "scripts/make_figures.py:262\u2013292 (top-level figure block)",
       "inputs": "Reported industrial event months [3,4]",
       "pages": [
-        50
+        51
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "0ec694d3295736014c97bca5eda7c766d49359915b312c05a96677c537fc494a"
@@ -176,7 +176,7 @@
       "generator": "scripts/make_figures.py:372\u2013439 (top-level figure block)",
       "inputs": "Committed public-rerun observations, summary and states",
       "pages": [
-        25
+        26
       ],
       "status": "retained original figure; see source inputs and scientific QA",
       "sha256": "68f91e592a36fa231df1d1fdea49eb75105972318efc03e4707d7ef9017d1473"
@@ -196,7 +196,7 @@
       "generator": "scripts/make_maps.py:113 (region)",
       "inputs": "Public L2A crops / dated OSM geometry; locator also uses Natural Earth",
       "pages": [
-        53
+        54
       ],
       "status": "retained original image; public pixels not reprocessed",
       "sha256": "1a6439f95fd0d48517b458f2bac4e3dfcc1322b57a64be75847dd322899c32af"
@@ -206,7 +206,7 @@
       "generator": "scripts/make_maps.py:204 (site_views)",
       "inputs": "Public L2A crops / dated OSM geometry; locator also uses Natural Earth",
       "pages": [
-        54
+        55
       ],
       "status": "retained original image; public pixels not reprocessed",
       "sha256": "54d6414b9c114002db5b89dc0a78a640177567e6031d2df4968d04c86e96c62e"
@@ -216,7 +216,7 @@
       "generator": "scripts/make_maps.py:266 (zones)",
       "inputs": "Public L2A crops / dated OSM geometry; locator also uses Natural Earth",
       "pages": [
-        23
+        24
       ],
       "status": "retained original image; public pixels not reprocessed",
       "sha256": "8a6e4ee6b8bd81fcc540eaeb29dbc4bc0da210f44dea3c02125e76fd2ec0143e"
@@ -236,7 +236,7 @@
       "generator": "scripts/build_final_figures.py:219 (hot_pixel_comparison)",
       "inputs": "Committed public-rerun observations; hot-pixel presence recounted with explicit denominators",
       "pages": [
-        7
+        8
       ],
       "status": "new deterministic calculation / plot",
       "sha256": "974862d7d498d19de48d5e773051a300a0f4ac9cf3852d81f5b6a20b057e222c"
@@ -246,7 +246,7 @@
       "generator": "scripts/build_final_figures.py:267 (production)",
       "inputs": "Supplied-run candidate date + metadata/assumptions.yaml + authoritative daily engineering balance",
       "pages": [
-        9
+        10
       ],
       "status": "new deterministic calculation / plot",
       "sha256": "d05e588b8105643b01fb26875b4867df31b66e4542399f4e9140c6e7ed4460f4"
@@ -256,7 +256,7 @@
       "generator": "scripts/build_final_figures.py:307 (tornado)",
       "inputs": "Assumption low/base/high bounds + project BF1 exploratory split profile; one input varied at a time",
       "pages": [
-        10
+        11
       ],
       "status": "new deterministic calculation / plot",
       "sha256": "ae8407fa9d22df02815a4bb466799e82326589e03fdffe3b33f625cacfd2a8fa"
@@ -266,7 +266,7 @@
       "generator": "scripts/build_final_figures.py:370 (qa_timeline)",
       "inputs": "Frozen supplied-run observations and scene_qa.csv; no public QA pooling",
       "pages": [
-        12
+        13
       ],
       "status": "new deterministic calculation / plot",
       "sha256": "ace303e135d7c4beab9cb3839dc1d9e90e295fb94dbf7c6f892492b04e79c6ab"
@@ -286,12 +286,12 @@
       "generator": "scripts/build_final_figures.py:538 (scene_images)",
       "inputs": "Actual supplied reference-grid masks and pixel QA; 8 July scene",
       "pages": [
-        6
+        7
       ],
       "status": "new deterministic calculation / plot",
       "sha256": "912e3ec15ac1c3e098dc08958a3c3a2d51ab5e420724cc3dbdd1e64c8ecfc57b"
     }
   ],
-  "final_pdf_sha256": "88bd43ce6e7a19d9b40da74af7c4a754ff0f7e61b83c931882ad3682afdf81f9",
+  "final_pdf_sha256": "f9e9e4f27144db5d8bd1dd4e629dfe8e36b5061c09a7179ff5b477a5e2b3473e",
   "visual_review": "See SCIENTIFIC_QA.md; automated checks alone do not establish visual or scientific validity."
 }

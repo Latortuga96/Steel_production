@@ -1,0 +1,8 @@
+{
+  "old_pages": 56,
+  "new_pages": 57,
+  "inserted_page": 6,
+  "existing_slide_bodies_identical": true,
+  "max_differing_pixels_per_existing_page_at_72dpi_excluding_bottom_40pt": 20,
+  "note": "Main slide images are identical above the page-number area. Up to 20 isolated pixels differ on some appendix pages in PDF rasterization; slide bodies and figure files are unchanged."
+}

@@ -23,3 +23,7 @@ Applied the no-ai-slop skill to slide copy, speaker notes and interview answers.
 - Clarified historical control counts as 3/4 vegetated tests, 3/8 across all non-event controls; removed an overbroad claim that reported dates were excluded from *all* fitting. They are excluded from the primary imagery-only fit, whereas historical windows and the optional annual-fit exercise use event context.
 - Replaced “summer gap” with “July–December gap”: the observed ten-day maximum occurs in October.
 - Corrected browser SVG font fallback and the appendix-index layout after inspecting the rendered slides. No scientific values were altered to improve visual agreement.
+
+## Restore the methodology overview
+
+Added main slide 6, “From Satellite Observations to Steel Production Scenarios”, after the complete time series. It connects measured satellite observations, inferred temporal change and assumed industrial mass balance to the 1.16 Mt conditional scenario. Existing slide content and the D1 appendix overview are retained. Main-slide numbering, notes, oral timing, inventories and review artifacts now follow the 17 + 40 structure.

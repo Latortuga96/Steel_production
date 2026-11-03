@@ -2,7 +2,7 @@
 
 The presentation supports a reproducible production scenario conditioned on assumed industrial inputs. The imagery suggests a change near BF1; monthly production accuracy and prospective shutdown detection remain unmeasured.
 
-Use the short answers aloud, then open the supporting detail if challenged. The six questions below follow the latest review. The slide deck remains unchanged.
+Use the short answers aloud, then open the supporting detail if challenged. The six questions below follow the latest review. The methodology overview is main slide 6; the detailed steps follow it.
 
 ## 1. Why B12−B11 instead of TOA radiance?
 
@@ -14,7 +14,7 @@ Use the short answers aloud, then open the supporting detail if challenged. The 
 
 **If asked whether the hotspot belongs to the furnace:** “I cannot establish that from the footprint alone. The BF1 hotspot is near the extraction edge and may include hot-material handling. I describe it as evidence in the furnace's neighbourhood. I would inspect the source location across dates, use higher-resolution industrial layouts and compare nearby industrial surfaces with similar materials and viewing conditions.” OSM identifies mapped assets; it does not establish which process produced a pixel's signal.
 
-Evidence: main slides 3–6; appendix B2–B3; [feature extraction](../../qairbon_steel/features.py), [reflectance preparation](../../qairbon_steel/preprocess.py).
+Evidence: main slides 3–7; appendix B2–B3; [feature extraction](../../qairbon_steel/features.py), [reflectance preparation](../../qairbon_steel/preprocess.py).
 
 ## 2. Why are the controls more significant, and how would you handle seasonality?
 
@@ -36,7 +36,7 @@ The implementation reports G = n log(SSE₀/SSE₁) and ΔBIC = G − 2 log(n), 
 
 **Next experiment:** Select industrial controls and no-event periods independently of the observed split. Learn seasonal adjustments and choose amplitude/persistence rules using training periods only. Freeze the entire procedure, including mask/feature selection, before testing held-out sites and periods. Report false alerts per site-month, event recall and precision, with uncertainty and missing-data coverage. A few selected controls cannot calibrate a false-alarm rate.
 
-Evidence: main slide 7; appendix C7, F1; [change-point implementation](../../qairbon_steel/temporal.py), [scientific QA](SCIENTIFIC_QA.md).
+Evidence: main slide 8; appendix C7, F1; [change-point implementation](../../qairbon_steel/temporal.py), [scientific QA](SCIENTIFIC_QA.md).
 
 ## 3. How did you calibrate BF2's 75% load?
 
@@ -48,7 +48,7 @@ The 381 kt is the **full endpoint-to-endpoint span**, not ±33%, a confidence in
 
 The daily calculation converts assumed hot metal into steel equivalents using scrap as a fraction of total metallic charge and metallic yield, combines furnaces, then applies the site ceiling. Capacity units and the exact 2023 capacity basis still require verification. Internally consistent accounting cannot establish that the inputs describe actual production.
 
-Evidence: main slides 8–11; [assumptions](../../metadata/assumptions.yaml), [sensitivity endpoints](data/final/one_at_a_time_sensitivity.csv), [accounting implementation](../../qairbon_steel/scenario_analysis.py).
+Evidence: main slides 9–12; [assumptions](../../metadata/assumptions.yaml), [sensitivity endpoints](data/final/one_at_a_time_sensitivity.csv), [accounting implementation](../../qairbon_steel/scenario_analysis.py).
 
 ## 4. Why does the HMM remain active when hot pixels disappear?
 
@@ -74,7 +74,7 @@ The 5 September candidate is the midpoint between observations on 4 and 6 Septem
 
 **Next experiment:** Replay acquisitions chronologically with only information available at each date. Set the decision rule before testing. Measure delay from independently dated events, false alerts per site-time and missed events; retain uncertainty when event labels give only intervals. Show the last usable observation date and QA status in a monitoring product.
 
-Evidence: main slide 12; [acquisition QA](data/final/acquisition_qa_timeline.csv), [temporal checks](data/final/project_temporal_checks.csv).
+Evidence: main slide 13; [acquisition QA](data/final/acquisition_qa_timeline.csv), [temporal checks](data/final/project_temporal_checks.csv).
 
 ## 6. What is validated, and what would you test on a second plant?
 

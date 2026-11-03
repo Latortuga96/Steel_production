@@ -1,6 +1,6 @@
-# Oral rehearsal — about 17 minutes
+# Oral rehearsal — about 18 minutes
 
-English speaking draft for the 16 main slides. The checkpoints allow time to point at figures and answer a brief clarification. Rehearse aloud once; shorten the site description or appendix references if you run past 20 minutes. Spend the most time on slides 7–10.
+English speaking draft for the 17 main slides. The checkpoints allow time to point at figures and answer a brief clarification. Rehearse aloud once; shorten the site description or appendix references if you run past 20 minutes. Spend the most time on slides 8–11.
 
 ## 1 · Opening · 0:00–0:30
 
@@ -38,7 +38,13 @@ In this public rerun, BF1’s median falls from 0.096 to 0.014 at the selected s
 
 The supplied-image run gives different medians, 0.055 and 0.013, and has more usable dates. I keep those runs separate. The isolated October BF1 event remains visible on the full scale.
 
-## 6 · Indicator · 4:20–5:35
+## 6 · Methodology overview · 4:20–5:00
+
+These three steps connect the observations to the production scenario. First, we extract a quality-screened SWIR indicator from Sentinel-2. Second, temporal inference suggests a candidate change date. Third, we combine that date with assumed furnace capacities, operating loads, scrap, yield and a daily site ceiling.
+
+The result is 1.16 Mt for July to December. The measured quantity is the radiometric signal; the date is inferred; the industrial inputs are assumed. I will now explain each step, starting with the indicator.
+
+## 7 · Indicator · 5:00–6:15
 
 Start with the white building footprint. The target extends 40 metres around it. The blue local-background ring extends from 80 to 180 metres, with mapped industrial buildings, water and invalid pixels excluded.
 
@@ -46,7 +52,7 @@ For each accepted view, I average the three largest B12 minus B11 values in the 
 
 This gives a local radiometric contrast. L2A values can contain reflected sunlight and contributions from hot targets, with atmospheric-processing and seasonal effects. The indicator has no calibration to temperature, operating probability or production rate. Those limits remain even when the extraction code passes its checks.
 
-## 7 · Change detection and controls · 5:35–7:25
+## 8 · Change detection and controls · 6:15–8:05
 
 The method scans possible dates, using ranks to reduce the influence of extreme values. It compares a one-change model with no change through BIC. Every candidate needs at least eight usable views on each side. Block permutations then repeat the scan on reordered blocks of observations.
 
@@ -56,7 +62,7 @@ The hot-pixel bars offer another description of the public observations: BF1 fal
 
 Now point to the control table. Both vegetated controls also show changes, with BIC gains above BF1’s and small four-block p-values. Their proxy shifts are smaller, but the test still flags them. We have not calibrated a false-alarm rate. The public BF1 p-value also rises from 0.038 to the retained result of 0.274 with longer blocks. That result’s original experiment table is missing, which I disclose in the appendix.
 
-## 8 · Daily steel calculation · 7:25–9:15
+## 9 · Daily steel calculation · 8:05–9:55
 
 The imagery supplies the candidate transition date. To calculate tonnes, I assume capacity, load, scrap share and metallic yield.
 
@@ -66,7 +72,7 @@ I combine the two furnace contributions before applying the daily steelshop ceil
 
 The 3% residual is an allowance in the scenario. It is not measured production during an idling event. The exact 2023 capacity basis is also unverified. The model applies the site ceiling every day before adding up the months; the central scenario never reaches it.
 
-## 9 · Monthly trajectory · 9:15–10:30
+## 10 · Monthly trajectory · 9:55–11:10
 
 The stacked bars come from those daily calculations. Orange and blue allocate downstream steel equivalents to BF1 and BF2 under the same scrap and yield assumptions. The blast furnaces themselves make hot metal, so these are accounting contributions to the site’s modeled steel total.
 
@@ -74,7 +80,7 @@ July and August each give about 282 thousand tonnes. September includes days bef
 
 Month lengths explain the small changes in BF2’s contribution. The large decrease follows from the assumed BF1 load reduction. We still need production records to determine whether that load mapping resembles what happened at the plant.
 
-## 10 · Sensitivity · 10:30–12:10
+## 11 · Sensitivity · 11:10–12:50
 
 Each bar changes one input between its documented low and high scenario values while holding all other inputs central. The endpoints on the first three bars are totals in million tonnes.
 
@@ -84,7 +90,7 @@ Over these tested ranges, the assumed BF2 load affects tonnage more than the cho
 
 Why 75% for BF2? It is an analyst-chosen central load. The supplied data do not identify absolute utilization. The 55–90% range exposes sensitivity; it is not an observed range or a claim that those bounds contain the truth. Operator records would be needed to justify the central load for this period. None of these bars is a confidence interval.
 
-## 11 · Annual comparison · 12:10–13:10
+## 12 · Annual comparison · 12:50–13:50
 
 The published 2023 reporting-unit total is 2.4 million tonnes. Subtracting our second-half scenario leaves about 1.24 million for the first half, if the reporting boundaries match.
 
@@ -92,7 +98,7 @@ That is a plausibility check with two restrictions. First, the reporting unit is
 
 The later reference capacity comes from a 2025 document. I have not treated it as a verified exact 2023 rating or fitted the primary scenario to the annual total.
 
-## 12 · Monitoring frequency · 13:10–14:25
+## 13 · Monitoring frequency · 13:50–15:05
 
 The first row shows all 73 supplied acquisitions. The lower rows show which observations pass QA for each furnace and for both together. There are 57 joint usable dates. The usable gap is about three days at the median, five days at the 90th percentile and ten days at its maximum in this period.
 
@@ -100,25 +106,25 @@ That supports a proposal to review an activity indicator weekly, with an indicat
 
 The retrospective change method needs at least eight views on each side of a candidate. Collecting eight future views took about 24.4 days at the observed median. This does not measure alert delay: we have not tested a sequential alerting system against real event dates and false alarms. The longer historical backtest also had gaps up to 22 days.
 
-## 13 · Validation gaps · 14:25–15:25
+## 14 · Validation gaps · 15:05–16:05
 
 Three tests are needed next. Monthly production records would let us measure tonnage errors. Process records would let us test how SWIR activity relates to load, scrap and yield. Event and non-event periods would let us measure false alarms and detection delay.
 
 Additional sensors may help, but each brings its own sampling and attribution limits. I would judge them by whether they improve those held-out tests, rather than by adding more inputs to the current scenario.
 
-## 14 · Transfer · 15:25–16:15
+## 15 · Transfer · 16:05–16:55
 
 Follow the arrows. Select comparable BF–BOF plants, verify their assets, process imagery consistently, test the indicators and controls, calibrate with production records, then validate across held-out sites.
 
 The extraction and daily accounting can be reused. Footprints, capacity definitions and activity-to-load relationships need evidence at each site. EAF and DRI processes require different indicators and production mappings.
 
-## 15 · Closing · 16:15–17:00
+## 16 · Closing · 16:55–17:40
 
 BF1 shows a substantial SWIR decline around early September. Using that candidate date with the stated industrial assumptions gives a second-half scenario of about 1.16 million tonnes. Industrial records and independent event testing are the next steps before claiming production accuracy or reliable alerts.
 
 “Heat can roughly date a furnace change. The tonnes came from assumed loads; the imagery only set the date.”
 
-## 16 · Discussion · 17:00–17:10
+## 17 · Discussion · 17:40–17:50
 
 Thank you. I can go into the extraction masks, control results, daily calculation or sensitivity assumptions in the appendix.
 

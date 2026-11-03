@@ -1,6 +1,6 @@
 # Presenter notes
 
-Main investigation: 16 slides, followed by themed appendices. All timings are suggestions.
+Main investigation: 17 slides, followed by themed appendices. All timings are suggestions.
 
 ## 1.  {.final-main .opening-cover .remote-cover background-color="#14213D" background-image="figures/cover_swir.png" background-size="auto 130%" background-position="right center" background-repeat="no-repeat"}
 
@@ -42,7 +42,15 @@ The public-rerun chart shows BF1 median 0.096 to 0.014, BF2 0.301 to 0.205 at th
 
 Transition: explain exactly what was measured.
 
-## 6. Measuring SWIR activity around each furnace {.final-main}
+## 6. From Satellite Observations to Steel Production Scenarios {.final-main .method-overview}
+
+Methodology overview · 40 seconds. Read the three steps from left to right. First, quality-screened Sentinel-2 observations provide a local SWIR activity indicator. MEASURED refers to radiometry, not measured furnace output. Second, the temporal analysis suggests a candidate change date; BIC and permutation tests assess that candidate, without establishing industrial detection specificity. Third, that date enters a daily mass balance alongside assumed furnace capacities, operating loads, scrap, yield and the combined site ceiling.
+
+The output is the 1.16 Mt conditional scenario for July–December 2023. The imagery constrains the candidate timing; it does not calibrate the operating loads or validate the tonnes. Keep this slide at the architecture level: formulas and numerical assumptions follow on the detailed slides.
+
+Transition: start with how the SWIR indicator is extracted.
+
+## 7. Measuring SWIR activity around each furnace {.final-main}
 
 Indicator construction · 65 seconds. Start at the white dated OSM footprint. The orange target extends 40 m beyond it. The local reference is an 80–180 m ring, with neighbouring building exclusions, water and invalid/cloudy pixels removed. We average the three largest target B12−B11 values and subtract the ring median. Subtracting the ring median reduces a shared background offset. Seasonal changes and nearby heat sources can still affect the result.
 
@@ -50,7 +58,7 @@ The masks shown are calculated on the supplied reference grid, then reprojected 
 
 L2A products express surface reflectance; hot-target emission can contaminate reflectance-like values. No radiometric calibration turns this indicator into physical temperature or load. Transition: distinguish a leading split from calibrated detection.
 
-## 7. 5 September leads the scan; significance is not established {.final-main}
+## 8. 5 September leads the scan; significance is not established {.final-main}
 
 Evidence strength · 75 seconds. Fit ranks to reduce the influence of extreme values; compare no change with one split through BIC, then test block-permuted sequences while repeating the date scan. A positive BIC gain supports this candidate within that comparison. Primary p-values do not establish formal significance, and trying masks/features creates further selection.
 
@@ -58,7 +66,7 @@ The paired bars are recounted from the committed public-rerun table at the same 
 
 The public four-block result 0.038 is sensitive to block length: the retained eight-block result is 0.274, whose original experiment table is not archived. Vegetated controls show detectable changes too. Agreement under the default mask shows that the split survives reprocessing. It does not test accuracy against an independent record. Transition: imagery supplies a candidate date, while industrial assumptions supply scale.
 
-## 8. Converting assumed furnace loads into steel output {.final-main}
+## 9. Converting assumed furnace loads into steel output {.final-main}
 
 Mass balance · 80 seconds. Make the word assumed explicit before discussing any number. The model assigns 2 Mt/year hot-metal capacity to each furnace, but the exact 2023 rating and BF2 capacity basis are unverified. Utilization, scrap and yield are scenario choices. The imagery changes only the date at which BF1 utilization moves from 75% to a 3% residual allowance.
 
@@ -66,25 +74,25 @@ Each active furnace gives 2,000,000 × .75 / 365 = 4,109.589 t hot metal per day
 
 Scrap is a fraction of the total metallic charge, not a percentage added to hot metal. BF attributions are accounting equivalents under common scrap/yield, not separate observed crude-steel streams. Transition: add the daily amounts across each month.
 
-## 9. The modeled BF1 reduction roughly halves monthly output {.final-main}
+## 10. The modeled BF1 reduction roughly halves monthly output {.final-main}
 
 Production trajectory · 60 seconds. Read the total above each bar, then explain the split of the two colours. BF2 has slightly different monthly contributions because months have different lengths. September includes four days before the midpoint split and the remaining days at BF1's residual allowance; the continuous daily integration matches the existing model.
 
 The exact H2 result is 1,157,631.587 tonnes, rounded to 1.16 Mt. Orange and blue are steel-equivalent contributions by hot-metal source; the common scrap/yield is attributed pro rata. Where a daily site cap binds, both contributions are reduced by the same factor, preserving the total. No cap binds for central inputs. These components are not separately metered steel streams. Transition: test the assumptions driving this number.
 
-## 10. Assumed BF2 load dominates this sensitivity comparison {.final-main}
+## 11. Assumed BF2 load dominates this sensitivity comparison {.final-main}
 
 Sensitivity · 65 seconds. Each horizontal span recomputes H2 production at documented low and high values of one parameter. The vertical line is the 1.16 Mt central result. BF2 load matters most in this particular one-at-a-time comparison because BF2 contributes throughout the period. Scrap share and capacity also matter. The site nominal ceiling has no effect within its own tested bounds while other inputs remain central; lower availability does bind.
 
 Purple varies the candidate date only, between 12 August and 14 September from the project's exploratory rank-split profile. These are not validated date bounds or a confidence interval. The original all-feature 1.06–1.45 Mt range, combined extremes 0.56–2.32 Mt and annual-fit 1.07–1.37 Mt answer different questions and remain in the appendix. The no-BF1-reduction stress changes the operating scenario itself. Its effect can exceed any single industrial row. Transition: compare the scenario with the annual report.
 
-## 11. The annual total leaves monthly accuracy unknown {.final-main}
+## 12. The annual total leaves monthly accuracy unknown {.final-main}
 
 Plausibility · 55 seconds. Identify 2.4 Mt as the published reporting-unit total. It gives no monthly ground truth. Subtraction gives 1.242 Mt for H1 only if boundaries match. The primary model was not scaled to force annual agreement. The conditional annual-fit experiment is a separate exercise with a separate range.
 
 Even an exact annual match would allow many incompatible monthly trajectories. Source [1] is the 2023 corporate annual report, pages 97 and 99. The 2025 industrial dossier [5] supplies a later 4 Mt/year reference; it cannot prove the precise 2023 BOF capacity. No 2024 estimates or unverified benchmarks are introduced. Transition: discuss how often we could update an activity indicator.
 
-## 12. Weekly activity review is plausible; alert latency is unproven {.final-main}
+## 13. Weekly activity review is plausible; alert latency is unproven {.final-main}
 
 Monitoring · 65 seconds. Read acquired versus both-pass rows to distinguish orbit visits from usable observations. The monthly counts are 13, 10, 10, 9, 7 and 8. The 14 cloud-related rejected dates have cloud/bright-cloud contamination in target QA; two other dates fail other QA or coverage. Scene-wide cloud cover alone is not the acceptance rule.
 
@@ -92,184 +100,184 @@ Project-run usable gaps have median 3.007 days, 90th percentile 5.000 days and m
 
 Propose weekly activity review with stale-data flags and monthly scenario updates, while separately developing and evaluating false-alarm and detection-delay behaviour. Transition: identify the work needed to make this reliable.
 
-## 13. What prevents us from validating production? {.final-main}
+## 14. What prevents us from validating production? {.final-main}
 
 Limitations · 60 seconds. Prioritize missing ground truth, the physical gap between SWIR and tonnage, and uncalibrated detection specificity. Each one needs a different experiment: industrial labels for quantity error, process calibration for observability, and event/non-event tests for detection.
 
 Clouds remove observations, seasonal sun angles change reflected radiance, and 20 m pixels mix assets. Slag or other hot-material handling can also produce a signal without ongoing furnace production. Night-time thermal, higher-resolution imagery, SAR and plume observations each need validation against the process being monitored. Full constraints and prior approaches remain in Appendices F and G. Transition: describe a calibrated transfer path rather than claiming generic deployment.
 
-## 14. Transfer to BF–BOF plants requires local calibration {.final-main}
+## 15. Transfer to BF–BOF plants requires local calibration {.final-main}
 
 Transferability · 60 seconds. Distinguish reusable software from transferable scientific validity. Raster alignment, quality masks and daily accounting are reusable. Furnace layouts, coordinate systems, heat sources, nominal rating definitions and utilization mappings need local configuration and evidence. Existing site-specific projection and furnace identifiers must be generalized before a broad deployment.
 
 Evaluation should hold out entire sites, not only randomly split nearby dates that share weather and industrial conditions. EAF steelmaking is episodic and electricity-driven; DRI uses different process observables. Each route needs its own SWIR interpretation and mass balance. Start with production records and non-event periods. Calibrate across sites before testing live monitoring. Transition: summarize the scientific result at the correct evidence level.
 
-## 15. Production accuracy still needs site records {.final-main}
+## 16. Production accuracy still needs site records {.final-main}
 
 Conclusions · 45 seconds. Return to the customer's question. We find useful activity evidence but have not demonstrated absolute production accuracy. The date is a leading retrospective candidate, not a precisely established shutdown day. The 1.16 Mt scenario can be traced to its inputs, and the sensitivity analysis shows how those inputs affect it.
 
 The closing sentence needs the same caveat as the analysis: heat alone cannot establish a furnace's true state. Loads supply the tonnes; the imagery supplies the candidate date. Next priority is site-level records and independent event/non-event evaluation.
 
-## 16.  {.final-main .dark .discussion-cover background-color="#14213D"}
+## 17.  {.final-main .dark .discussion-cover background-color="#14213D"}
 
 Discussion. Keep the technical appendix available for questions on radiometry, control behaviour, daily capping, uncertainty and reprocessing. Use the links to open the references or reproduction commands.
 
-## 17. Technical appendices {#appendix-index .final-appendix visibility="uncounted"}
+## 18. Technical appendices {#appendix-index .final-appendix visibility="uncounted"}
 
-Navigate by question. The 16-slide main investigation ends before this page. All original scientific plots and the archived 39-slide source remain available; supporting plots are organized once by subject.
+Navigate by question. The 17-slide main investigation ends before this page. All original scientific plots and the archived 39-slide source remain available; supporting plots are organized once by subject.
 
-## 18. A1 · Data sources {#appendix-a .final-appendix visibility="uncounted"}
+## 19. A1 · Data sources {#appendix-a .final-appendix visibility="uncounted"}
 
 Sources. Supplied imagery anchors the original run. Public L2A reprocessing and source documents provide separate evidence. OSM identifies mapped buildings, not process activity or annual capacity. Preserve distinctions between reported values and analyst assumptions.
 
-## 19. A2 · 73 acquisitions; cloud screening determines usable views {#appendix-a-acquisitions .final-appendix visibility="uncounted"}
+## 20. A2 · 73 acquisitions; cloud screening determines usable views {#appendix-a-acquisitions .final-appendix visibility="uncounted"}
 
 It summarizes scene cloud cover, which differs from target-pixel QA. The new main timeline uses the supplied-image QA table to determine accepted dates.
 
-## 20. A3 · After pixel checks, 57 of 73 dates are usable {#appendix-a-coverage .final-appendix visibility="uncounted"}
+## 21. A3 · After pixel checks, 57 of 73 dates are usable {#appendix-a-coverage .final-appendix visibility="uncounted"}
 
 Joint usable dates are 57 of 73, distributed 13/10/10/9/7/8 across months. A rejected target observation does not imply the furnace was off.
 
-## 21. A4 · Q2 · Observations every 3 days; weekly review proposed {#appendix-a-frequency .final-appendix visibility="uncounted"}
+## 22. A4 · Q2 · Observations every 3 days; weekly review proposed {#appendix-a-frequency .final-appendix visibility="uncounted"}
 
 Eight future views take a median 24.4 days among uncensored starts in this collection; the 3.5-week number is collection time, not operational alert latency. The method is retrospective, and historical gaps reach 22 days.
 
-## 22. B1 · Hot surfaces stand out in shortwave infrared {#appendix-b .final-appendix visibility="uncounted"}
+## 23. B1 · Hot surfaces stand out in shortwave infrared {#appendix-b .final-appendix visibility="uncounted"}
 
 SWIR physics. Original illustrative blackbody curves are retained. They are not a temperature inversion of these scenes: emissivity, subpixel area, reflected solar flux, atmospheric corrections and possible saturation remain unresolved. Band reflectance ratios differ from radiance ratios. TransitionZero [7] supplies prior motivation, not site-level validation.
 
-## 23. B2 · Each furnace has its own zone and background {#appendix-b-masks .final-appendix visibility="uncounted"}
+## 24. B2 · Each furnace has its own zone and background {#appendix-b-masks .final-appendix visibility="uncounted"}
 
 Original mask visual retained on its original public display grid, with BF1 44 and BF2 46 target pixels. The supplied reference grid used by the fresh main-slide visual has 40 and 43 pixels. Do not swap counts across grids. Footprints are dated OSM; target extension is 40 m and background is 80–180 m with exclusions.
 
-## 24. B3 · 1. Measure a SWIR activity indicator {#appendix-b-extraction .final-appendix visibility="uncounted"}
+## 25. B3 · 1. Measure a SWIR activity indicator {#appendix-b-extraction .final-appendix visibility="uncounted"}
 
 Continuous bands are aligned to B12; categorical masks use nearest-neighbour resampling. Screen target pixels and local background before extracting the top-three contrast. The acceptance threshold applies to clear target coverage, not just scene metadata.
 
-## 25. C1 · Full optical diagnostics: activity, controls and HMM {#appendix-c .final-appendix visibility="uncounted"}
+## 26. C1 · Full optical diagnostics: activity, controls and HMM {#appendix-c .final-appendix visibility="uncounted"}
 
 Original public-rerun optical diagnostics retained, including vegetated controls and the HMM diagnostic. The near-one hot-state probability does not track known production regimes and must not be relabeled as calibrated furnace operation. Control shifts constrain specificity.
 
-## 26. C2 · Scene by scene: the largest drop is at BF1 {#appendix-c-original-series .final-appendix visibility="uncounted"}
+## 27. C2 · Scene by scene: the largest drop is at BF1 {#appendix-c-original-series .final-appendix visibility="uncounted"}
 
 Original simplified BF1/BF2 public-rerun series retained unchanged for provenance. The new main plot adds consistent scales, explicit run identifiers, before/after medians and the October exception. Neither plot is an independently calibrated production measurement.
 
-## 27. C3 · BF1 drop fits the idling; significance not established {#appendix-c-statistics .final-appendix visibility="uncounted"}
+## 28. C3 · BF1 drop fits the idling; significance not established {#appendix-c-statistics .final-appendix visibility="uncounted"}
 
 Candidate approximately 5 September; medians 0.055 to 0.013; delta BIC 9.2; p 0.056 and 0.122 for four/eight-view blocks. Features and masks move dates, and the analyst knew the reported history. Formal significance is not established.
 
-## 28. C4 · 2. Locate a candidate activity change {#appendix-c-rank-scan .final-appendix visibility="uncounted"}
+## 29. C4 · 2. Locate a candidate activity change {#appendix-c-rank-scan .final-appendix visibility="uncounted"}
 
 Ranking reduces the influence of outliers. Candidate selection scans admissible dates with at least eight views each side. Block permutations preserve some serial structure but do not resolve all multiple-feature or control-selection questions.
 
-## 29. C5 · Rank-based split and two-state optical model {#appendix-c-temporal .final-appendix visibility="uncounted"}
+## 30. C5 · Rank-based split and two-state optical model {#appendix-c-temporal .final-appendix visibility="uncounted"}
 
 Both temporal models are retained for comparison. The two-state HMM is a diagnostic of optical appearance and is not calibrated to operational states. Primary tonnage uses the candidate split plus industrial scenarios, not HMM probabilities.
 
-## 30. C6 · Retrospective plausibility check (reported results) {#appendix-c-backtest .final-appendix visibility="uncounted"}
+## 31. C6 · Retrospective plausibility check (reported results) {#appendix-c-backtest .final-appendix visibility="uncounted"}
 
 Reported historical backtest retained, not independently rerun: detailed W1/W2 result tables and full historical inputs are absent. BF2 decline candidate 14 December 2022 has delta BIC 21, p 0.014; restart candidate 5 April 2023 has delta BIC 5.6, p 0.19. Reports establish months, not exact days; search windows constrain dates. Controls also flag changes (3/4 vegetated, 3/8 all non-event controls). This is neither blind validation nor tonnage validation.
 
-## 31. C7 · Timing depends on the variable and spatial mask {#appendix-c-sensitivity .final-appendix visibility="uncounted"}
+## 32. C7 · Timing depends on the variable and spatial mask {#appendix-c-sensitivity .final-appendix visibility="uncounted"}
 
 Avoid choosing the mask or spectral variable solely because its split agrees with the documented event. The public sensitivity experiments are retained because their full underlying experiment tables are not archived; project sensitivity is rerun and frozen. The tornado uses the project profile endpoints for timing.
 
-## 32. D1 · Method overview {#appendix-d .final-appendix visibility="uncounted"}
+## 33. D1 · Method overview {#appendix-d .final-appendix visibility="uncounted"}
 
 Imagery supplies an exploratory activity-transition date; capacity, utilization, yield, scrap and site availability determine the conditional tonnage. No monthly labels calibrate this result.
 
-## 33. D2 · 3. Convert assumed load into daily steel {#appendix-d-daily .final-appendix visibility="uncounted"}
+## 34. D2 · 3. Convert assumed load into daily steel {#appendix-d-daily .final-appendix visibility="uncounted"}
 
 Site ceiling applies after combining both furnaces and before monthly aggregation. BF1 residual load is assumed, not evidence that an idled furnace produced 3% of nominal output.
 
-## 34. D3 · 4. Sum daily scenarios into monthly tonnes {#appendix-d-monthly .final-appendix visibility="uncounted"}
+## 35. D3 · 4. Sum daily scenarios into monthly tonnes {#appendix-d-monthly .final-appendix visibility="uncounted"}
 
 Exact daily integration uses the candidate time; shown day counts are rounded for explanation. The new contribution chart reconciles with engineering_months to numerical tolerance and uses a proportional allocation if the site ceiling binds.
 
-## 35. D4 · Assumed loads imply lower output after the split {#appendix-d-original-production .final-appendix visibility="uncounted"}
+## 36. D4 · Assumed loads imply lower output after the split {#appendix-d-original-production .final-appendix visibility="uncounted"}
 
 The 0.56–2.32 Mt span combines parameter and structural choices and has no probability interpretation. Do not call its envelope a confidence interval.
 
-## 36. D5 · Assumed production inputs {#appendix-d-assumptions .final-appendix visibility="uncounted"}
+## 37. D5 · Assumed production inputs {#appendix-d-assumptions .final-appendix visibility="uncounted"}
 
 Source: metadata/assumptions.yaml. These bounds are documented scenario choices, not empirical distributions. A01 cites S03/S04 as context, not as confirmation of exact hot-metal rating. A02 assumes a hot-metal interpretation of the reported 2 Mt/year unit figure. Read the provenance notes before interpreting precision.
 
-## 37. D6 · Daily site capping preserves the production total {#appendix-d-ceiling .final-appendix visibility="uncounted"}
+## 38. D6 · Daily site capping preserves the production total {#appendix-d-ceiling .final-appendix visibility="uncounted"}
 
 The current model's 4 Mt/year site reference is contextualized by a 2025 dossier; exact 2023 BOF capacity is unverified. Higher scenario capacity is a different ceiling, not overproduction beyond its own nameplate. A10 no-change is a structural stress, not equivalent to changing the split date inside the profile. The code checks a binding-cap case as well as the nonbinding central case.
 
-## 38. E1 · Scenario ranges do not establish tonnage accuracy {#appendix-e .final-appendix visibility="uncounted"}
+## 39. E1 · Scenario ranges do not establish tonnage accuracy {#appendix-e .final-appendix visibility="uncounted"}
 
 Three different uncertainty summaries retained unchanged. Combined scenario extremes are 0.56–2.32 Mt. All-feature date sensitivity 1.06–1.45 Mt is retained from prior results, with its full public sensitivity table absent. Conditional annual-fit range 1.07–1.37 Mt uses annual information separately. None is a confidence interval.
 
-## 39. E2 · Optical state read as operation: 41 % more {#appendix-e-models .final-appendix visibility="uncounted"}
+## 40. E2 · Optical state read as operation: 41 % more {#appendix-e-models .final-appendix visibility="uncounted"}
 
 M1 treating optical probability as operation gives about 1.63 Mt and is a diagnostic failure of state interpretation, not an alternative validated estimate. M0 gives about 1.51 Mt without imagery. M1_split gives about 1.16 Mt, conditional on the change-to-load mapping.
 
-## 40. E3 · Production totals by model {#appendix-e-original-totals .final-appendix visibility="uncounted"}
+## 41. E3 · Production totals by model {#appendix-e-original-totals .final-appendix visibility="uncounted"}
 
 Generated by make_figures.py from outputs/model_comparison.csv. Model totals do not establish an accuracy ranking without ground truth. M1's optical-state interpretation overstates sustained production relative to the assumed BF1 reduction scenario.
 
-## 41. E4 · Monthly view: BF1 falls about 2.5- to 5-fold, BF2 does not {#appendix-e-monthly-swir .final-appendix visibility="uncounted"}
+## 42. E4 · Monthly view: BF1 falls about 2.5- to 5-fold, BF2 does not {#appendix-e-monthly-swir .final-appendix visibility="uncounted"}
 
 Monthly medians are descriptive aggregation of usable satellite views, not utilization fractions or monthly throughput measurements.
 
-## 42. E5 · One-at-a-time endpoints (1/2) {#appendix-e-oat-1 .final-appendix visibility="uncounted"}
+## 43. E5 · One-at-a-time endpoints (1/2) {#appendix-e-oat-1 .final-appendix visibility="uncounted"}
 
 Endpoint values come from the same daily engineering model, not linear scaling. See the CSV for parameter IDs, source IDs, exact bounds and exact outputs. Low/high refers to the input value; the timing row can reverse the direction of production change. Unit tests independently recompute every row against engineering_months. The no-reduction structural stress is outside the timing row.
 
-## 43. E6 · One-at-a-time endpoints (2/2) {#appendix-e-oat-2 .final-appendix visibility="uncounted"}
+## 44. E6 · One-at-a-time endpoints (2/2) {#appendix-e-oat-2 .final-appendix visibility="uncounted"}
 
 Endpoint values come from the same daily engineering model, not linear scaling. See the CSV for parameter IDs, source IDs, exact bounds and exact outputs. Low/high refers to the input value; the timing row can reverse the direction of production change. Unit tests independently recompute every row against engineering_months. The no-reduction structural stress is outside the timing row.
 
-## 44. F1 · Reprocessing check: same best split with the default mask {#appendix-f .final-appendix visibility="uncounted"}
+## 45. F1 · Reprocessing check: same best split with the default mask {#appendix-f .final-appendix visibility="uncounted"}
 
 Same best split under default masks is a reproducibility check across different grids/cloud masks, not independent validation. The fresh supplied-data pipeline is rerun; committed public observations are recounted. Public eight-block p 0.274 is retained from this prior comparison, as its detailed experiment table is absent.
 
-## 45. F2 · Quality assurance: what is checked, and what is not {#appendix-f-qa .final-appendix visibility="uncounted"}
+## 46. F2 · Quality assurance: what is checked, and what is not {#appendix-f-qa .final-appendix visibility="uncounted"}
 
 Full technical quality-assurance material retained. Passing pixel QA or code tests does not validate the production mapping. Numerical reproduction is distinct from observation physics, statistical specificity and external industrial accuracy.
 
-## 46. F3 · Q3 · Limitations, ranked, and what would alleviate them {#appendix-f-limitations .final-appendix visibility="uncounted"}
+## 47. F3 · Q3 · Limitations, ranked, and what would alleviate them {#appendix-f-limitations .final-appendix visibility="uncounted"}
 
 Full ranked limitation table retained, complementing the three priorities in the main narrative. In particular: no monthly labels, reflectance is not calibrated temperature, hot-state probability is not operation, and spatial/temporal confounding remains. Remedies are future work.
 
-## 47. F4 · Supported findings and remaining unknowns {#appendix-f-claims .final-appendix visibility="uncounted"}
+## 48. F4 · Supported findings and remaining unknowns {#appendix-f-claims .final-appendix visibility="uncounted"}
 
 A plausible retrospective change and an auditable conditional scenario are defensible. Exact shutdown day, validated monthly tonnes, known absolute error and reliable weekly alerts are not established.
 
-## 48. F5 · Reproducing the calculations {#appendix-f-reproduce .final-appendix visibility="uncounted"}
+## 49. F5 · Reproducing the calculations {#appendix-f-reproduce .final-appendix visibility="uncounted"}
 
 The pipeline and figure scripts use supplied local data and committed project/public summary tables. No monthly ground truth is fabricated. Full clean-copy reproduction is available through scripts/check_reproduction.py --data data. The final renderer needs installed Chrome and the existing Python Playwright tool; no presentation framework migration was introduced.
 
-## 49. G1 · Steel output is only reported yearly, and 2023 was weak {#appendix-g .final-appendix visibility="uncounted"}
+## 50. G1 · Steel output is only reported yearly, and 2023 was weak {#appendix-g .final-appendix visibility="uncounted"}
 
 Reporting-unit values are reported, not measured by this study, and unit boundaries may differ. The reference capacity is from 2025 and must not be presented as a verified 2023 BOF nameplate.
 
-## 50. G2 · Reported furnace stops and restarts {#appendix-g-events .final-appendix visibility="uncounted"}
+## 51. G2 · Reported furnace stops and restarts {#appendix-g-events .final-appendix visibility="uncounted"}
 
 December 2022 BF2 idling, April 2023 restart and September 2023 BF1 idling are reported at month precision. The analyst's prior knowledge prevents a blind-validation claim.
 
-## 51. G3 · Annual-report comparison and boundary limits {#appendix-g-plausibility .final-appendix visibility="uncounted"}
+## 52. G3 · Annual-report comparison and boundary limits {#appendix-g-plausibility .final-appendix visibility="uncounted"}
 
 The implied H1 quantity is a subtraction conditional on matching reporting boundaries. Its envelope comes from industrial scenarios, not a measured monthly error model.
 
-## 52. G4 · Methods tested and options for further work {#appendix-g-alternatives .final-appendix visibility="uncounted"}
+## 53. G4 · Methods tested and options for further work {#appendix-g-alternatives .final-appendix visibility="uncounted"}
 
 Additional thermal night observations, high-resolution imagery, SAR and atmospheric plumes are research options, not validated substitutes for site production labels. Steelmaking routes differ; sensor combinations require separate calibration.
 
-## 53. G5 · Regional context {#appendix-g-region .final-appendix visibility="uncounted"}
+## 54. G5 · Regional context {#appendix-g-region .final-appendix visibility="uncounted"}
 
 Original map_region.jpg generated by make_maps.py region(). The new main site view uses supplied data and correctly positioned BF1/BF2 callouts; this wider map preserves regional context.
 
-## 54. G6 · Mapped industrial assets {#appendix-g-site .final-appendix visibility="uncounted"}
+## 55. G6 · Mapped industrial assets {#appendix-g-site .final-appendix visibility="uncounted"}
 
 Original make_maps.py site_views() image retained, including mapped sinter plant and control areas. Sinter plant naming comes from dated OSM source records, not an independent inference from spectral behaviour. Process attribution remains uncertain.
 
-## 55. G7 · Facility and control geometry {#appendix-g-geometry .final-appendix visibility="uncounted"}
+## 56. G7 · Facility and control geometry {#appendix-g-geometry .final-appendix visibility="uncounted"}
 
 Generated by make_figures.py from the committed footprint/control geometries. Geometry validity is separate from validation of the activity signal or capacity mapping.
 
-## 56. G8 · References and dated source records {#appendix-g-references .final-appendix visibility="uncounted"}
+## 57. G8 · References and dated source records {#appendix-g-references .final-appendix visibility="uncounted"}
 
 Bibliography preserved from the original deck. Refer to metadata/sources.csv for exact dated source URLs and notes. Later references contextualize capacity but do not validate a 2023 monthly trajectory. Source numbers remain stable throughout the deck.

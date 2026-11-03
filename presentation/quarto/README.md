@@ -1,6 +1,6 @@
 # QAIrbon presentation
 
-English scientific presentation: **16 main slides and 40 technical appendix slides**, 16:9. The investigation runs from the industrial question to satellite evidence, candidate change, conditional tonnes, sensitivity, validation limits, monitoring and transferability.
+English scientific presentation: **17 main slides and 40 technical appendix slides**, 16:9. The investigation runs from the industrial question to satellite evidence, candidate change, conditional tonnes, sensitivity, validation limits, monitoring and transferability.
 
 ## Deliverables
 
@@ -15,7 +15,7 @@ English scientific presentation: **16 main slides and 40 technical appendix slid
 | `DEFENSE_CHEAT_SHEET.md` | French memory sheet with numbers, limits and short answers |
 | `ORAL_SCRIPT.md` | English rehearsal script with a 17-minute schedule and focused answers for slides 7–10 |
 | `EDITORIAL_REVIEW.md` | No-ai-slop copy edits and the five targeted feedback corrections |
-| `review/main-contact-sheet.png` | All 16 main slides |
+| `review/main-contact-sheet.png` | All 17 main slides |
 | `review/all-contact-*.jpg` | Complete presentation contact sheets |
 | `review/slides/` | Every page at 1600 x 900 |
 | `review/plots/` | Seven new plot previews |

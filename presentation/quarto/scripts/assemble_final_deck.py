@@ -1,4 +1,4 @@
-"""Assemble the 16-slide investigation and themed technical appendix.
+"""Assemble the 17-slide investigation and themed technical appendix.
 
 Reuses the archived source and original figures without modifying them.
 Run after build_final_figures.py; all generated quantities come from its audit.
@@ -170,6 +170,26 @@ add(
 The public-rerun chart shows BF1 median 0.096 to 0.014, BF2 0.301 to 0.205 at the BF1 split. BF2 still has substantial scatter and a lower median; no equivalent one-change regime is preferred by its own model. The original supplied-image run has 57 joint dates and BF1 medians 0.055 to 0.013. Do not pool these runs. October 14 is a strong isolated BF1 value with six hot pixels and substantial scene cloud; it prevents a claim that BF1 is always optically dark after September.
 
 Transition: explain exactly what was measured.""",
+)
+
+add(
+    "From Satellite Observations to Steel Production Scenarios",
+    """
+<div class="method-overview-flow">
+<div><span class="method-overview-step">01</span><h3>Satellite observations</h3><p>Sentinel-2 L2A · pixel QA<br>B12 − B11 activity indicator</p><span class="evidence-label measured">MEASURED</span></div>
+<span class="method-overview-arrow" aria-hidden="true">→</span>
+<div><span class="method-overview-step">02</span><h3>Temporal inference</h3><p>Change-point detection<br>BIC · permutation tests</p><span class="evidence-label inferred">INFERRED</span></div>
+<span class="method-overview-arrow" aria-hidden="true">→</span>
+<div><span class="method-overview-step">03</span><h3>Industrial mass balance</h3><p>Furnace capacity · operating loads<br>Scrap · yield · site ceiling</p><span class="evidence-label assumed">ASSUMED</span></div>
+</div>
+<div class="method-overview-result"><span aria-hidden="true">↓</span><strong>1.16 Mt</strong><p>Conditional production scenario<br>July–December 2023</p></div>
+""",
+    """Methodology overview · 40 seconds. Read the three steps from left to right. First, quality-screened Sentinel-2 observations provide a local SWIR activity indicator. MEASURED refers to radiometry, not measured furnace output. Second, the temporal analysis suggests a candidate change date; BIC and permutation tests assess that candidate, without establishing industrial detection specificity. Third, that date enters a daily mass balance alongside assumed furnace capacities, operating loads, scrap, yield and the combined site ceiling.
+
+The output is the 1.16 Mt conditional scenario for July–December 2023. The imagery constrains the candidate timing; it does not calibrate the operating loads or validate the tonnes. Keep this slide at the architecture level: formulas and numerical assumptions follow on the detailed slides.
+
+Transition: start with how the SWIR indicator is extracted.""",
+    ".final-main .method-overview",
 )
 
 add(
@@ -396,7 +416,7 @@ add(
     '.final-main .dark .discussion-cover background-color="#14213D"',
 )
 
-assert len(pages) == 16
+assert len(pages) == 17
 
 
 def appendix(title, body, notes, anchor):
@@ -416,7 +436,7 @@ appendix(
 <div><a href="#appendix-g"><strong>G</strong> Industrial context and references</a></div>
 </div>
 """,
-    "Navigate by question. The 16-slide main investigation ends before this page. All original scientific plots and the archived 39-slide source remain available; supporting plots are organized once by subject.",
+    "Navigate by question. The 17-slide main investigation ends before this page. All original scientific plots and the archived 39-slide source remain available; supporting plots are organized once by subject.",
     "appendix-index",
 )
 
@@ -801,7 +821,7 @@ appendix(
 text = header + "\n" + "\n".join(pages)
 (HERE / "slides.qmd").write_text(text, encoding="utf-8")
 (HERE / "presenter_notes.md").write_text(
-    "# Presenter notes\n\nMain investigation: 16 slides, followed by themed appendices. All timings are suggestions.\n\n"
+    "# Presenter notes\n\nMain investigation: 17 slides, followed by themed appendices. All timings are suggestions.\n\n"
     + "\n\n".join(
         f"## {i}. "
         + p.split("\n", 1)[0][3:]
@@ -815,4 +835,4 @@ text = header + "\n" + "\n".join(pages)
 (HERE / "notes_presentateur.md").write_text(
     (HERE / "presenter_notes.md").read_text(encoding="utf-8"), encoding="utf-8"
 )
-print(f"Assembled 16 main slides + {len(pages) - 16} appendix slides.")
+print(f"Assembled 17 main slides + {len(pages) - 17} appendix slides.")

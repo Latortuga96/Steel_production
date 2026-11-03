@@ -38,11 +38,11 @@ This is a review using four disciplinary lenses, not a claim that four independe
 | Geospatial science | Kept L2A reflectance/possible-emission caveat; no temperature or throughput calibration. New masks use actual extraction-grid QA; map labels use projected OSM footprints and metric scales. Clarified 40/43 supplied-grid versus 44/46 public-grid pixels. |
 | Industrial process | Made capacity/load/scrap/yield assumptions prominent. Explained metallic charge, combined-furnace site capping, residual-load allowance and steel-equivalent attribution. No claim that each furnace separately makes crude steel. |
 | Statistics | Kept marginal primary p-values, public block-length reversal, selected-split dependence, seasonal controls, feature/mask sensitivity and missing experiment tables visible. Separated scenario extremes, profile timing, all-feature ranges and annual fitting. |
-| Presentation design | Satellite evidence appears on slides 3–5. Main narrative has 16 slides with one main message each; repeated workflows moved to appendix. Enlarged charts, repaired SVG font fallback/index layout, retained the October exception, and linked technical detail. |
+| Presentation design | Satellite evidence appears on slides 3–5. Main narrative has 17 slides with one main message each; repeated workflows moved to appendix. Enlarged charts, repaired SVG font fallback/index layout, retained the October exception, and linked technical detail. |
 
 ## Render and delivery checks
 
-The complete 56-page PDF and all page PNGs at 1600 × 900 were visually reviewed, along with seven new plot PNGs and the native mass-balance slide. Contact sheets cover all pages and a dedicated sheet covers the 16 main slides. Layout checks report no missing images, broken internal slide links, browser errors, off-page text or element overflow. Internal named PDF destinations resolve from the discussion slide to the index, references and reproducibility pages. Automated checks complement visual inspection; they cannot establish scientific validity.
+The complete 57-page PDF and all page PNGs at 1600 × 900 were visually reviewed, along with seven new plot PNGs and the native mass-balance slide. Contact sheets cover all pages and a dedicated sheet covers the 17 main slides. Layout checks report no missing images, broken internal slide links, browser errors, off-page text or element overflow. Internal named PDF destinations resolve from the discussion slide to the index, references and reproducibility pages. Automated checks complement visual inspection; they cannot establish scientific validity.
 
 The 21 original figure files are unchanged by SHA-256 and every one appears in the final deck. All eight bibliography entries and original supporting materials remain accessible. `FIGURE_INVENTORY.md` identifies exact generators, inputs, run status and PDF page locations. The archive preserves the prior 39-slide source and historical notes; these archived materials are not the live English deck.
 
@@ -51,3 +51,7 @@ After the editorial pass, the PDF and all contact sheets were rebuilt. Slides 2,
 ## Remaining scientific limitations
 
 No monthly site ground truth, verified absolute utilization, fully established 2023 furnace-capacity basis or calibrated SWIR-to-production mapping is available. Solar reflection, thermal contamination, atmospheric processing, seasonality, 20 m mixing, clouds and hot-material handling can affect the proxy. The false-alarm rate, exact shutdown day and operational alert latency remain unknown. A median 24.4-day collection time for eight views is not an alert-delay measurement. Cross-site transfer and EAF/DRI extensions remain proposals requiring calibration and held-out validation.
+
+## Methodology overview restored
+
+Inserted a native HTML/CSS workflow as main slide 6, between the observation series and the detailed extraction. The three evidence levels lead to the unchanged 1.16 Mt conditional scenario. The deck now has 17 main slides and 40 appendices. Speaker notes, oral timing and main-slide references were renumbered. No scientific inputs or model outputs changed. The existing D1 overview remains in the appendix.

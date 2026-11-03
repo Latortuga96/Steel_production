@@ -82,7 +82,7 @@ def contact(numbers, target, columns=4):
     canvas.save(target)
 
 
-contact(list(range(1, 17)), REVIEW / "main-contact-sheet.png")
+contact(list(range(1, state["main_slides"] + 1)), REVIEW / "main-contact-sheet.png")
 for k, start in enumerate(range(1, len(document) + 1, 12), 1):
     contact(
         list(range(start, min(start + 12, len(document) + 1))), REVIEW / f"all-contact-{k:02}.jpg"
@@ -98,6 +98,6 @@ result = {
 (REVIEW / "layout_qa.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(result, indent=2))
 assert state["source_slides"] == len(document) == state["print_pages"]
-assert state["main_slides"] == 16
+assert state["main_slides"] == 17
 assert not errors and not state["missing_images"] and not state["broken_internal_links"]
 assert not outside and not state["overflow"], "Inspect layout_qa.json and fix overflows."
