@@ -993,3 +993,6 @@ body {
 .reveal .appendix-index strong { color: var(--heat); font-size: 38px; margin-right: 18px; }
 .reveal .final-appendix table { font-size: 25px; line-height: 1.3; }
 .reveal .final-appendix table td, .reveal .final-appendix table th { padding: 12px 14px; }
+
+/* Explicit spectral channels for the unchanged multitemporal chips. */
+.reveal .slides .swir-band-legend { font-size: 23px; line-height: 1.4; margin: 5px 0 12px; color: var(--body); }

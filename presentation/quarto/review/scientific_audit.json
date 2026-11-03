@@ -292,6 +292,6 @@
       "sha256": "912e3ec15ac1c3e098dc08958a3c3a2d51ab5e420724cc3dbdd1e64c8ecfc57b"
     }
   ],
-  "final_pdf_sha256": "7a0977ad626c494e00cc0dbe7c176a42f8ea5076ed792b454ef439fdb1bba984",
+  "final_pdf_sha256": "1d9038e3bffcf5342a832fb01e9739f9627173f0e95bb5a6fdb2936390b6981d",
   "visual_review": "See SCIENTIFIC_QA.md; automated checks alone do not establish visual or scientific validity."
 }

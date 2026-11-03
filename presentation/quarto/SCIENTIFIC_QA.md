@@ -67,3 +67,7 @@ Recomposed the workflow as two input blocks on the left, an explicit daily calcu
 Applied the no-ai-slop skill to the slide and its speaker notes: shortened the title, removed the repeated closing summary, used concrete process verbs and retained the specific scientific qualifications. The scientific-writing skill was not found among available or local skills; a direct scientific review checked product level, candidate-date uncertainty, assumed loads, conversion order, aggregation and the absence of monthly ground truth. No new findings, inputs or calculations were introduced. The complete edited slide is in slides.qmd and its preview is review/slides/slide-06.png.
 
 Writing checks passed: preserved meaning and numbers; no promotional claims, filler, invented calibration or probability interpretation. Notes match the new spatial order. Only slide 6 was redesigned; appendix D1 and other slides remain unchanged.
+
+## Slide 4 spectral legend
+
+Verified make_maps.py / chips(): RGB maps to B12, B11, B8A on the 20 m B12 grid, with fixed channel display scales 0.55/0.45/0.40 and clipping to [0,1]. Added a visible legend and speaker clarification; original chips_bf.jpg is unchanged. The composite is not a difference map. The modeled indicator is the mean of the three highest target B12−B11 values minus the background-ring median difference; it is an exploratory spectral contrast without temperature or utilization calibration.

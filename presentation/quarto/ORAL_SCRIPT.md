@@ -24,6 +24,8 @@ Point to BF1 and BF2 in both panels. Their locations come from dated OSM footpri
 
 ## 4 · Image sequence · 2:15–3:10
 
+These are false-colour images: B12 is displayed in red, B11 in green and B8A in blue. The same display scaling applies across dates. These images show three bands; the B12 minus B11 indicator is calculated separately.
+
 Compare the BF1 row with the BF2 row. BF1 has bright features early in the period and is usually darker after early September. BF2 remains intermittently bright.
 
 Point to 14 October. BF1 has a strong event after the candidate change. I kept that observation because it prevents an interpretation in which BF1 becomes permanently optically dark.

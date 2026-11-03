@@ -30,6 +30,8 @@ Transition: inspect the same targets across time.
 
 Visual evidence · 50 seconds. Read dates across the original sequence and compare BF1 with BF2. Preserve all eight original dates, including the inconvenient October BF1 event; these examples illustrate the behaviour and are not the complete sample. The next slide shows all usable observations.
 
+The displayed RGB channels are red = B12, green = B11, blue = B8A. All three bands use the 20 m B12 display grid. Fixed per-channel upper display limits are 0.55, 0.45 and 0.40, clipped identically across dates. The colour images are not a B12−B11 difference map. The numerical indicator on the following slides is calculated separately from the bands.
+
 These chips come from the earlier public-archive rendering in make_maps.py, not newly recoloured project-run scenes. A fixed stretch supports comparison, but this is hot-target-related radiometric behaviour, not temperature or tonnes. Brightness near the ROI can lie outside the furnace extraction zone.
 
 Transition: replace selected images with the full observation series.
