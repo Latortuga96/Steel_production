@@ -340,6 +340,9 @@ def tornado(assumptions, change):
         lo, hi = row.minimum_output_tonnes / 1e6, row.maximum_output_tonnes / 1e6
         ax.barh(y, hi - lo, left=lo, color=color, alpha=0.6, height=0.56)
         ax.plot([lo, hi], [y, y], "|", color=color, markersize=14, markeredgewidth=2)
+        if y < 3:
+            ax.text(lo - 0.008, y, f"{lo:.3f}", ha="right", va="center", fontsize=16, color=INK)
+            ax.text(hi + 0.008, y, f"{hi:.3f}", ha="left", va="center", fontsize=16, color=INK)
         if row.span_tonnes == 0:
             ax.plot([lo], [y], "o", color=color, markersize=5)
     ax.axvline(center, color=INK, linewidth=1.5)
@@ -408,17 +411,17 @@ def qa_timeline(observations, qa):
     ]:
         if key is None:
             ax.scatter(
-                frame.date, np.full(len(frame), y), marker="|", s=240, color=color, linewidth=1.6
+                frame.date, np.full(len(frame), y), marker="|", s=320, color=color, linewidth=1.8
             )
         else:
             ok = frame[key]
-            ax.scatter(frame.date[ok], np.full(int(ok.sum()), y), s=39, color=color)
+            ax.scatter(frame.date[ok], np.full(int(ok.sum()), y), s=72, color=color)
             for reason, marker in [("cloud-related", "x"), ("other QA / missing pixels", "s")]:
                 rejected = ~ok & (frame.rejection == reason)
                 ax.scatter(
                     frame.date[rejected],
                     np.full(int(rejected.sum()), y),
-                    s=38,
+                    s=68,
                     color="#A59F95",
                     marker=marker,
                     linewidth=1.3,

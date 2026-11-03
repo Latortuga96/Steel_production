@@ -259,21 +259,21 @@
         10
       ],
       "status": "new deterministic calculation / plot",
-      "sha256": "147b34d9d9b3d1d2c32902070eb392ed00e96a37b5cfa64084eae1dfff246171"
+      "sha256": "ae8407fa9d22df02815a4bb466799e82326589e03fdffe3b33f625cacfd2a8fa"
     },
     {
       "figure": "figures/final/acquisition_qa_timeline.svg",
-      "generator": "scripts/build_final_figures.py:367 (qa_timeline)",
+      "generator": "scripts/build_final_figures.py:370 (qa_timeline)",
       "inputs": "Frozen supplied-run observations and scene_qa.csv; no public QA pooling",
       "pages": [
         12
       ],
       "status": "new deterministic calculation / plot",
-      "sha256": "df388cf1a8c760dac46fa9a00726dc174b83c4386fa378da1a1aa78aa4fb910d"
+      "sha256": "ace303e135d7c4beab9cb3839dc1d9e90e295fb94dbf7c6f892492b04e79c6ab"
     },
     {
       "figure": "figures/final/site_truecolour_swir.svg",
-      "generator": "scripts/build_final_figures.py:535 (scene_images)",
+      "generator": "scripts/build_final_figures.py:538 (scene_images)",
       "inputs": "Supplied 8 July bands; dated OSM footprints; projected metric display",
       "pages": [
         3
@@ -283,7 +283,7 @@
     },
     {
       "figure": "figures/final/spatial_extraction.svg",
-      "generator": "scripts/build_final_figures.py:535 (scene_images)",
+      "generator": "scripts/build_final_figures.py:538 (scene_images)",
       "inputs": "Actual supplied reference-grid masks and pixel QA; 8 July scene",
       "pages": [
         6
@@ -292,6 +292,6 @@
       "sha256": "912e3ec15ac1c3e098dc08958a3c3a2d51ab5e420724cc3dbdd1e64c8ecfc57b"
     }
   ],
-  "final_pdf_sha256": "cdf1610bef3603606e5a3dffb76360947814f52097827aba5d60068247096812",
+  "final_pdf_sha256": "88bd43ce6e7a19d9b40da74af7c4a754ff0f7e61b83c931882ad3682afdf81f9",
   "visual_review": "See SCIENTIFIC_QA.md; automated checks alone do not establish visual or scientific validity."
 }

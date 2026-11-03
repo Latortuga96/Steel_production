@@ -1985,6 +1985,66 @@ L 1224.671 415.27472
 " style="fill: none; stroke: #ddd8ce; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_17">
+    <!-- 0.935 -->
+    <g style="fill: #141b2d" transform="translate(482.018614 91.854397) scale(0.16 -0.16)">
+     <use xlink:href="#Inter-Regular-53b"/>
+     <use xlink:href="#Inter-Regular-5dc" transform="translate(60.5625 0)"/>
+     <use xlink:href="#Inter-Regular-546" transform="translate(88.6875 0)"/>
+     <use xlink:href="#Inter-Regular-53f" transform="translate(150.703125 0)"/>
+     <use xlink:href="#Inter-Regular-541" transform="translate(212.46875 0)"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- 1.316 -->
+    <g style="fill: #141b2d" transform="translate(1166.497916 91.854397) scale(0.16 -0.16)">
+     <use xlink:href="#Inter-Regular-53c"/>
+     <use xlink:href="#Inter-Regular-5dc" transform="translate(40.671875 0)"/>
+     <use xlink:href="#Inter-Regular-53f" transform="translate(66.796875 0)"/>
+     <use xlink:href="#Inter-Regular-53c" transform="translate(128.5625 0)"/>
+     <use xlink:href="#Inter-Regular-543" transform="translate(169.234375 0)"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- 1.093 -->
+    <g style="fill: #141b2d" transform="translate(740.902056 125.594982) scale(0.16 -0.16)">
+     <use xlink:href="#Inter-Regular-53c"/>
+     <use xlink:href="#Inter-Regular-5dc" transform="translate(40.671875 0)"/>
+     <use xlink:href="#Inter-Regular-53b" transform="translate(66.953125 0)"/>
+     <use xlink:href="#Inter-Regular-546" transform="translate(130.046875 0)"/>
+     <use xlink:href="#Inter-Regular-53f" transform="translate(192.0625 0)"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- 1.283 -->
+    <g style="fill: #141b2d" transform="translate(1113.432214 125.594982) scale(0.16 -0.16)">
+     <use xlink:href="#Inter-Regular-53c"/>
+     <use xlink:href="#Inter-Regular-5dc" transform="translate(40.671875 0)"/>
+     <use xlink:href="#Inter-Regular-53d" transform="translate(69.484375 0)"/>
+     <use xlink:href="#Inter-Regular-545" transform="translate(130.46875 0)"/>
+     <use xlink:href="#Inter-Regular-53f" transform="translate(192.328125 0)"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- 1.074 -->
+    <g style="fill: #141b2d" transform="translate(711.40578 159.335568) scale(0.16 -0.16)">
+     <use xlink:href="#Inter-Regular-53c"/>
+     <use xlink:href="#Inter-Regular-5dc" transform="translate(40.671875 0)"/>
+     <use xlink:href="#Inter-Regular-53b" transform="translate(66.953125 0)"/>
+     <use xlink:href="#Inter-Regular-544" transform="translate(128.09375 0)"/>
+     <use xlink:href="#Inter-Regular-540" transform="translate(178.875 0)"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <!-- 1.241 -->
+    <g style="fill: #141b2d" transform="translate(1045.999943 159.335568) scale(0.16 -0.16)">
+     <use xlink:href="#Inter-Regular-53c"/>
+     <use xlink:href="#Inter-Regular-5dc" transform="translate(40.671875 0)"/>
+     <use xlink:href="#Inter-Regular-53d" transform="translate(69.484375 0)"/>
+     <use xlink:href="#Inter-Regular-540" transform="translate(128.90625 0)"/>
+     <use xlink:href="#Inter-Regular-53c" transform="translate(191.546875 0)"/>
+    </g>
+   </g>
+   <g id="text_23">
     <!-- central 1.16 Mt -->
     <g style="fill: #141b2d" transform="translate(907.860448 62.415674) scale(0.17 -0.17)">
      <use xlink:href="#Inter-Regular-24a"/>
@@ -2013,7 +2073,7 @@ L 15.44 20.00875
 z
 " style="fill: #c2410c; opacity: 0.6"/>
     </g>
-    <g id="text_18">
+    <g id="text_24">
      <!-- Industrial assumptions -->
      <g style="fill: #141b2d" transform="translate(63.04 31.90875) scale(0.17 -0.17)">
       <defs>
@@ -2057,7 +2117,7 @@ L 277.508281 20.00875
 z
 " style="fill: #7755a6; opacity: 0.6"/>
     </g>
-    <g id="text_19">
+    <g id="text_25">
      <!-- Satellite timing -->
      <g style="fill: #141b2d" transform="translate(325.108281 31.90875) scale(0.17 -0.17)">
       <use xlink:href="#Inter-Regular-18d"/>

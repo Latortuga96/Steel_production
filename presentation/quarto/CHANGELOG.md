@@ -1,5 +1,9 @@
 # Final presentation changes
 
+## Copy edit and final feedback
+
+Applied the no-ai-slop skill to slide copy, speaker notes and interview answers. Shortened abstract titles, cut filler and repeated production notes, and kept the user-requested closing sentence and scientific caveats. Separated the study window from dated events on slide 2; added numerical control comparisons to slide 7; labeled the first three tornado spans on slide 10; enlarged slide 12's markers; and made slide 14 a numbered workflow. Added an English rehearsal script with a 17-minute schedule. See EDITORIAL_REVIEW.md and ORAL_SCRIPT.md.
+
 - Replaced the 19-slide main sequence with a 16-slide investigation: industrial need → imagery → activity decline → inference → conditional tonnes → sensitivity → limits → monitoring → transfer.
 - Moved the original eight-date SWIR sequence to slide 4. Added a supplied-data true-colour/SWIR site view and a shared-scale BF1/BF2 scatter plot with medians, context month, gaps and the October exception.
 - Replaced repeated main-slide workflows with real extraction masks and a native, editable daily mass-balance diagram. Kept detailed workflows in the appendix.

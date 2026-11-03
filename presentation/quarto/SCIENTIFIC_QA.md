@@ -46,6 +46,8 @@ The complete 56-page PDF and all page PNGs at 1600 × 900 were visually reviewed
 
 The 21 original figure files are unchanged by SHA-256 and every one appears in the final deck. All eight bibliography entries and original supporting materials remain accessible. `FIGURE_INVENTORY.md` identifies exact generators, inputs, run status and PDF page locations. The archive preserves the prior 39-slide source and historical notes; these archived materials are not the live English deck.
 
+After the editorial pass, the PDF and all contact sheets were rebuilt. Slides 2, 7, 10, 12 and 14 were inspected at full resolution for the five feedback corrections. The new control table reads BF1/W/E statistics from the committed public summary; control proxy changes remain below 0.010 versus about 0.083 at BF1. Labels on the first three sensitivity spans use recomputed model endpoints. Repeated chart builds remain byte-identical. No scenario inputs, production calculations or original figures changed during this pass.
+
 ## Remaining scientific limitations
 
 No monthly site ground truth, verified absolute utilization, fully established 2023 furnace-capacity basis or calibrated SWIR-to-production mapping is available. Solar reflection, thermal contamination, atmospheric processing, seasonality, 20 m mixing, clouds and hot-material handling can affect the proxy. The false-alarm rate, exact shutdown day and operational alert latency remain unknown. A median 24.4-day collection time for eight views is not an alert-delay measurement. Cross-site transfer and EAF/DRI extensions remain proposals requiring calibration and held-out validation.
