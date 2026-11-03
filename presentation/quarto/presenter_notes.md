@@ -44,9 +44,11 @@ Transition: explain exactly what was measured.
 
 ## 6. From Satellite Observations to Steel Production Scenarios {.final-main .method-overview}
 
-Methodology overview · 40 seconds. Read the three steps from left to right. First, quality-screened Sentinel-2 observations provide a local SWIR activity indicator. MEASURED refers to radiometry, not measured furnace output. Second, the temporal analysis suggests a candidate change date; BIC and permutation tests assess that candidate, without establishing industrial detection specificity. Third, that date enters a daily mass balance alongside assumed furnace capacities, operating loads, scrap, yield and the combined site ceiling.
+Methodology overview · 40 seconds. Follow the two information streams. On the left, quality-screened Sentinel-2 radiometry provides a background-adjusted SWIR indicator. The change scan, BIC and block permutations suggest a candidate activity-change date near 5 September; mask and feature sensitivity remain unresolved. This is not a validated furnace shutdown date.
 
-The output is the 1.16 Mt conditional scenario for July–December 2023. The imagery constrains the candidate timing; it does not calibrate the operating loads or validate the tonnes. Keep this slide at the architecture level: formulas and numerical assumptions follow on the detailed slides.
+On the right, capacities, scrap, yield, the daily site ceiling and the operating loads are analyst inputs. BF1 has assumed before/after regimes; BF2 load stays constant in the central scenario. The satellite does not predict these load magnitudes.
+
+Both streams enter the daily mass balance. The candidate date selects which assumed BF1 load applies on each day. Thus timing also affects the total, but does not calibrate the load. Convert hot metal to metallic charge including scrap, apply crude-steel yield, cap combined daily site output and sum the days into monthly results. The modeled H2 total is the unchanged 1.16 Mt conditional scenario, not independently validated output. Formulas and sensitivity follow in the detailed slides.
 
 Transition: start with how the SWIR indicator is extracted.
 

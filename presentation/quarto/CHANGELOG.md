@@ -27,3 +27,7 @@ Applied the no-ai-slop skill to slide copy, speaker notes and interview answers.
 ## Restore the methodology overview
 
 Added main slide 6, “From Satellite Observations to Steel Production Scenarios”, after the complete time series. It connects measured satellite observations, inferred temporal change and assumed industrial mass balance to the 1.16 Mt conditional scenario. Existing slide content and the D1 appendix overview are retained. Main-slide numbering, notes, oral timing, inventories and review artifacts now follow the 17 + 40 structure.
+
+## Two-branch methodology refinement
+
+Replaced only main slide 6 with separate observational/inference and industrial-assumption branches converging into the daily mass balance. The date selects the assumed BF1 load regime; it does not predict load magnitude. The slide labels the output as modeled and conditional and names monthly aggregation. No model inputs, calculations, totals or other slide bodies changed. The 57-page PDF and slide-6 preview were rebuilt and inspected; the existing appendix D1 remains intact.

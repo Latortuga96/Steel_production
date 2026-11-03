@@ -890,16 +890,26 @@ body {
 .reveal .study-location img { width: 190px; height: 200px; object-fit: contain; }
 .reveal .study-location strong { display: block; font-size: 26px; margin: 20px 0; }
 .reveal .study-location p { font-size: 24px; }
-.reveal .method-overview-flow { display: grid; grid-template-columns: 1fr 45px 1fr 45px 1.15fr; gap: 16px; align-items: start; margin: 65px 0 20px; }
-.reveal .method-overview-flow > div { border-top: 2px solid var(--rule); padding-top: 18px; }
-.reveal .method-overview-step { display: block; color: var(--heat); font: 600 40px var(--serif); margin-bottom: 15px; }
-.reveal .method-overview-flow h3 { font-size: 29px; margin: 0 0 20px; }
-.reveal .method-overview-flow p { font-size: 25px; line-height: 1.5; min-height: 80px; margin: 0 0 22px; }
-.reveal .method-overview-arrow { color: var(--heat); font-size: 40px; padding-top: 85px; text-align: center; }
-.reveal .method-overview-result { text-align: center; margin-top: 16px; }
-.reveal .method-overview-result > span { display: block; color: var(--heat); font-size: 38px; line-height: 1; }
-.reveal .method-overview-result > strong { display: block; color: var(--heat); font: 600 82px var(--serif); margin: 12px 0; }
-.reveal .method-overview-result p { font-size: 28px; line-height: 1.4; margin: 0; }
+.reveal .method-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 130px; margin: 25px 70px 0; }
+.reveal .method-node { border-top: 2px solid var(--rule); padding-top: 9px; }
+.reveal .method-node h3 { font-size: 28px; margin: 7px 0 9px; }
+.reveal .method-node p { font-size: 24px; line-height: 1.35; margin: 0; }
+.reveal .method-node .evidence-label { font-size: 17px; }
+.reveal .method-observation { border-color: var(--cool); }
+.reveal .method-inference { border-color: var(--violet); }
+.reveal .method-inputs, .reveal .method-loads { border-color: var(--heat); }
+.reveal .method-branch-arrow { font-size: 28px; line-height: 1; text-align: center; color: var(--muted); margin: 8px 0; }
+.reveal .method-convergence { display: block; width: 100%; height: 42px; margin: 10px 0 0; }
+.reveal .method-calculation { text-align: center; }
+.reveal .method-modeled { color: var(--ink); font-size: 17px; letter-spacing: .08em; font-weight: 600; }
+.reveal .method-calculation h3 { font-size: 28px; margin: 5px 0 8px; }
+.reveal .method-calculation p { font-size: 24px; line-height: 1.35; margin: 0; }
+.reveal .method-output { text-align: center; }
+.reveal .method-output-arrow { display: block; font-size: 26px; line-height: 1; margin: 9px 0 3px; color: var(--ink); }
+.reveal .method-output p { display: flex; gap: 28px; align-items: center; justify-content: center; margin: 0; }
+.reveal .method-output strong { font: 600 64px var(--serif); color: var(--heat); }
+.reveal .method-output p > span { font-size: 21px; line-height: 1.5; text-align: left; color: var(--heat); }
+.reveal .slides .method-takeaway { border-top: 1px solid var(--rule); margin: 18px 0 0; padding-top: 12px; font-size: 24px; line-height: 1.35; text-align: center; }
 .reveal .extraction-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 46px; align-items: center; }
 .reveal .extraction-copy p { font-size: 27px; }
 .reveal .extraction-copy .proxy-equation { color: var(--ink); font-size: 28px; font-weight: 600; padding: 22px 0; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }

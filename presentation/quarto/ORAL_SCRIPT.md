@@ -40,9 +40,11 @@ The supplied-image run gives different medians, 0.055 and 0.013, and has more us
 
 ## 6 · Methodology overview · 4:20–5:00
 
-These three steps connect the observations to the production scenario. First, we extract a quality-screened SWIR indicator from Sentinel-2. Second, temporal inference suggests a candidate change date. Third, we combine that date with assumed furnace capacities, operating loads, scrap, yield and a daily site ceiling.
+The workflow combines two information streams. On the left, quality-screened Sentinel-2 imagery gives a local SWIR indicator and a candidate change date. On the right, capacities, operating loads, scrap, yield and the site ceiling are assumptions.
 
-The result is 1.16 Mt for July to December. The measured quantity is the radiometric signal; the date is inferred; the industrial inputs are assumed. I will now explain each step, starting with the indicator.
+They converge in a daily mass balance. The candidate date selects which assumed BF1 load applies each day; it does not estimate the load magnitude. BF2 load stays constant in the central scenario. We cap the combined daily output and aggregate it by month. The six-month total is the 1.16 Mt conditional scenario. Both timing and industrial assumptions affect that total.
+
+I will now explain the indicator, before returning to the temporal test and the industrial calculation.
 
 ## 7 · Indicator · 5:00–6:15
 

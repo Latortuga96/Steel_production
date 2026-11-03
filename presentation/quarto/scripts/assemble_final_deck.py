@@ -175,18 +175,28 @@ Transition: explain exactly what was measured.""",
 add(
     "From Satellite Observations to Steel Production Scenarios",
     """
-<div class="method-overview-flow">
-<div><span class="method-overview-step">01</span><h3>Satellite observations</h3><p>Sentinel-2 L2A · pixel QA<br>B12 − B11 activity indicator</p><span class="evidence-label measured">MEASURED</span></div>
-<span class="method-overview-arrow" aria-hidden="true">→</span>
-<div><span class="method-overview-step">02</span><h3>Temporal inference</h3><p>Change-point detection<br>BIC · permutation tests</p><span class="evidence-label inferred">INFERRED</span></div>
-<span class="method-overview-arrow" aria-hidden="true">→</span>
-<div><span class="method-overview-step">03</span><h3>Industrial mass balance</h3><p>Furnace capacity · operating loads<br>Scrap · yield · site ceiling</p><span class="evidence-label assumed">ASSUMED</span></div>
+<div class="method-branches">
+<div class="method-branch">
+<div class="method-node method-observation"><span class="evidence-label measured">MEASURED</span><h3>Satellite observations</h3><p>Sentinel-2 L2A · pixel QA<br>Background-adjusted B12 − B11</p></div>
+<div class="method-branch-arrow" aria-hidden="true">↓</div>
+<div class="method-node method-inference"><span class="evidence-label inferred">INFERRED</span><h3>Temporal inference</h3><p>Change scan · BIC · block permutations<br>BF1 candidate: ≈5 Sep 2023 · uncertain</p></div>
 </div>
-<div class="method-overview-result"><span aria-hidden="true">↓</span><strong>1.16 Mt</strong><p>Conditional production scenario<br>July–December 2023</p></div>
+<div class="method-branch">
+<div class="method-node method-inputs"><span class="evidence-label assumed">ASSUMED</span><h3>Industrial parameters</h3><p>Furnace capacities · scrap · yield<br>Daily site steelmaking ceiling</p></div>
+<div class="method-branch-arrow" aria-hidden="true">↓</div>
+<div class="method-node method-loads"><span class="evidence-label assumed">ASSUMED</span><h3>Operating-load scenarios</h3><p>BF1: before / residual after the change<br>BF2: constant load in the central scenario</p></div>
+</div>
+</div>
+<svg class="method-convergence" viewBox="0 0 1450 48" role="img" aria-label="Candidate timing and assumed industrial inputs converge into the daily mass balance"><defs><marker id="method-merge-head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="none" stroke="#14213d" stroke-width="1.4"/></marker></defs><path d="M340 0 V18 H1110 V0 M725 18 V42" fill="none" stroke="#14213d" stroke-width="2" marker-end="url(#method-merge-head)"/></svg>
+<div class="method-calculation"><span class="method-modeled">MODELED</span><h3>Daily industrial mass balance</h3><p>Candidate date selects the assumed BF1 load regime.<br>Hot metal → charge incl. scrap → steel yield → daily site cap</p></div>
+<div class="method-output"><span class="method-output-arrow" aria-hidden="true">↓</span><p><strong>1.16 Mt</strong><span>CONDITIONAL SCENARIO<br>Monthly aggregation · July–December 2023</span></p></div>
+<p class="method-takeaway">Satellite observations suggest when activity changed;<br>assumed operating loads and industrial parameters determine the production scenario.</p>
 """,
-    """Methodology overview · 40 seconds. Read the three steps from left to right. First, quality-screened Sentinel-2 observations provide a local SWIR activity indicator. MEASURED refers to radiometry, not measured furnace output. Second, the temporal analysis suggests a candidate change date; BIC and permutation tests assess that candidate, without establishing industrial detection specificity. Third, that date enters a daily mass balance alongside assumed furnace capacities, operating loads, scrap, yield and the combined site ceiling.
+    """Methodology overview · 40 seconds. Follow the two information streams. On the left, quality-screened Sentinel-2 radiometry provides a background-adjusted SWIR indicator. The change scan, BIC and block permutations suggest a candidate activity-change date near 5 September; mask and feature sensitivity remain unresolved. This is not a validated furnace shutdown date.
 
-The output is the 1.16 Mt conditional scenario for July–December 2023. The imagery constrains the candidate timing; it does not calibrate the operating loads or validate the tonnes. Keep this slide at the architecture level: formulas and numerical assumptions follow on the detailed slides.
+On the right, capacities, scrap, yield, the daily site ceiling and the operating loads are analyst inputs. BF1 has assumed before/after regimes; BF2 load stays constant in the central scenario. The satellite does not predict these load magnitudes.
+
+Both streams enter the daily mass balance. The candidate date selects which assumed BF1 load applies on each day. Thus timing also affects the total, but does not calibrate the load. Convert hot metal to metallic charge including scrap, apply crude-steel yield, cap combined daily site output and sum the days into monthly results. The modeled H2 total is the unchanged 1.16 Mt conditional scenario, not independently validated output. Formulas and sensitivity follow in the detailed slides.
 
 Transition: start with how the SWIR indicator is extracted.""",
     ".final-main .method-overview",

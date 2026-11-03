@@ -55,3 +55,7 @@ No monthly site ground truth, verified absolute utilization, fully established 2
 ## Methodology overview restored
 
 Inserted a native HTML/CSS workflow as main slide 6, between the observation series and the detailed extraction. The three evidence levels lead to the unchanged 1.16 Mt conditional scenario. The deck now has 17 main slides and 40 appendices. Speaker notes, oral timing and main-slide references were renumbered. No scientific inputs or model outputs changed. The existing D1 overview remains in the appendix.
+
+## Two-branch methodology refinement
+
+Replaced only main slide 6 with separate observational/inference and industrial-assumption branches converging into the daily mass balance. The date selects the assumed BF1 load regime; it does not predict load magnitude. The slide labels the output as modeled and conditional and names monthly aggregation. No model inputs, calculations, totals or other slide bodies changed. The 57-page PDF and slide-6 preview were rebuilt and inspected; the existing appendix D1 remains intact.
