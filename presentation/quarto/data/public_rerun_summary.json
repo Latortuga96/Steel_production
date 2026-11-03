@@ -1,0 +1,145 @@
+{
+ "source": "qairbon_steel run on public Sentinel-2 L2A crops (AWS Element 84 COGs, tile 31TFJ), cloud mask from SCL classes 3,8,9,10",
+ "changes": {
+  "bf1": {
+   "status": "candidate",
+   "change_date": "2023-09-05",
+   "bracket_start": "2023-09-04T10:48:54",
+   "bracket_end": "2023-09-06T10:38:59",
+   "median_before": 0.09635000179211299,
+   "median_after": 0.013599995523691177,
+   "bic_improvement": 10.403779622403363,
+   "block_permutation_p": 0.038,
+   "n": 51
+  },
+  "bf2": {
+   "status": "no_change_preferred_by_bic",
+   "change_date": "2023-07-22",
+   "bracket_start": "2023-07-21T10:48:54",
+   "bracket_end": "2023-07-23T10:39:00",
+   "median_before": 0.0927333322664102,
+   "median_after": 0.3002166698376338,
+   "bic_improvement": -6.004922759665529,
+   "block_permutation_p": 0.622,
+   "n": 50
+  },
+  "steelshop": {
+   "status": "no_change_preferred_by_bic",
+   "change_date": "2023-10-07",
+   "bracket_start": "2023-10-06T10:38:54",
+   "bracket_end": "2023-10-09T10:48:49",
+   "median_before": 0.023183330272634826,
+   "median_after": 0.16738333677252135,
+   "bic_improvement": -1.6857162468352618,
+   "block_permutation_p": 0.062,
+   "n": 47
+  },
+  "sinter": {
+   "status": "candidate",
+   "change_date": "2023-10-02",
+   "bracket_start": "2023-10-01T10:38:55",
+   "bracket_end": "2023-10-04T10:48:50",
+   "median_before": 0.0067999958992004395,
+   "median_after": 0.011666666095455486,
+   "bic_improvement": 21.229649997260854,
+   "block_permutation_p": 0.002,
+   "n": 50
+  },
+  "control_west": {
+   "status": "candidate",
+   "change_date": "2023-11-04",
+   "bracket_start": "2023-10-31T10:38:56",
+   "bracket_end": "2023-11-08T10:48:49",
+   "median_before": 0.015316667656103771,
+   "median_after": 0.008966664783656597,
+   "bic_improvement": 20.757706173124653,
+   "block_permutation_p": 0.002,
+   "n": 49
+  },
+  "control_east": {
+   "status": "candidate",
+   "change_date": "2023-11-12",
+   "bracket_start": "2023-11-10T10:38:55",
+   "bracket_end": "2023-11-15T10:38:52",
+   "median_before": -0.001633334904909134,
+   "median_after": -0.011300007502237953,
+   "bic_improvement": 28.2775684564428,
+   "block_permutation_p": 0.012,
+   "n": 51
+  }
+ },
+ "coverage": [
+  {
+   "facility": "all_acquisitions",
+   "count": 73,
+   "median_gap_days": 2.499994212962963,
+   "p90_gap_days": 3.006908564814815,
+   "max_gap_days": 4.999965277777778,
+   "usable_percentage": 100.0
+  },
+  {
+   "facility": "bf1",
+   "count": 51,
+   "median_gap_days": 3.006898148148148,
+   "p90_gap_days": 6.993091435185185,
+   "max_gap_days": 10.000034722222225,
+   "usable_percentage": 69.86301369863014
+  },
+  {
+   "facility": "bf2",
+   "count": 50,
+   "median_gap_days": 3.006898148148148,
+   "p90_gap_days": 6.993104166666666,
+   "max_gap_days": 10.000034722222225,
+   "usable_percentage": 68.4931506849315
+  },
+  {
+   "facility": "control_east",
+   "count": 51,
+   "median_gap_days": 3.006898148148148,
+   "p90_gap_days": 5.00005787037037,
+   "max_gap_days": 13.006898148148148,
+   "usable_percentage": 69.86301369863014
+  },
+  {
+   "facility": "control_west",
+   "count": 49,
+   "median_gap_days": 3.006898148148148,
+   "p90_gap_days": 6.99309375,
+   "max_gap_days": 13.006898148148148,
+   "usable_percentage": 67.12328767123287
+  },
+  {
+   "facility": "sinter",
+   "count": 50,
+   "median_gap_days": 3.006898148148148,
+   "p90_gap_days": 6.993104166666666,
+   "max_gap_days": 10.000034722222225,
+   "usable_percentage": 68.4931506849315
+  },
+  {
+   "facility": "steelshop",
+   "count": 47,
+   "median_gap_days": 3.006898148148148,
+   "p90_gap_days": 6.993107638888889,
+   "max_gap_days": 13.006898148148148,
+   "usable_percentage": 64.38356164383562
+  },
+  {
+   "facility": "both_bfs",
+   "count": 50,
+   "median_gap_days": 3.006898148148148,
+   "p90_gap_days": 6.993104166666666,
+   "max_gap_days": 10.000034722222225,
+   "usable_percentage": 68.4931506849315
+  }
+ ],
+ "production": {
+  "base_h2_tonnes": 1157631.587429492,
+  "low_h2_tonnes": 583452.0547945205,
+  "high_h2_tonnes": 2318904.109589041,
+  "base_split": "2023-09-05",
+  "low_split": "2023-08-05",
+  "high_split": "no reduction"
+ }
+}

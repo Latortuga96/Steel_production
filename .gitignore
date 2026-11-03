@@ -3,6 +3,7 @@ __pycache__/
 tmp/
 *.pyc
 data/
+!presentation/quarto/data/
 references/
 output/
 outputs/*

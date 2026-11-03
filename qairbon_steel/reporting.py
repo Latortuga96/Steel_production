@@ -161,7 +161,7 @@ def build_report(config):
         ),
         p("BF1 activity change", "section"),
         p(
-            f"The two-sided rank scan finds BF1's strongest decrease near <b>{date_label(fit['change_date'])}</b>, between 4/6 September views: medians <b>{fit['median_before']:.3f} to {fit['median_after']:.3f}</b>; BIC improves {fit['bic_improvement']:.1f}. Block-permutation <b>p={fit['block_permutation_p']:.3f}</b> (eight-view blocks: {p8:.3f}). BF2 favours no change; controls shift too. An optical HMM retains high anomalies near both BFs after the BF1 decrease: heat does not establish throughput."
+            f"The two-sided rank scan finds BF1's strongest decrease near <b>{date_label(fit['change_date'])}</b>, between 4/6 September views: medians <b>{fit['median_before']:.3f} to {fit['median_after']:.3f}</b>; BIC improves {fit['bic_improvement']:.1f}. Block-permutation <b>p={fit['block_permutation_p']:.3f}</b> (eight-view blocks: {p8:.3f}). BF2 favours no change; controls shift too. The fixed optical HMM stays high after the BF1 decrease; this score calibration failure does not establish persistent heat or throughput."
         ),
         p(
             "Company records corroborate September idling [1], not an exact day. History was known to the analyst: date-independent fitting is <b>not blind validation</b>.",
@@ -207,24 +207,24 @@ def build_report(config):
         ),
         p("Physical accounting and historical assumptions", "section"),
         p(
-            "<b>Hot metal = sum(capacity x state probability x conditional load x day fraction).</b> Crude steel = min[hot metal x yield/(1-scrap), steelshop ceiling], with residual BF1 low-state load. Apply the BOF ceiling daily, then sum months. Base: 2.0 Mt hot metal/year per BF, 75% active load, 3% BF1 residual, 94% yield, 15% scrap and 4.0 Mt/year chain ceiling at 90% availability. Loads are assumed, not learned; 2023 has 365 days."
+            "<b>Primary hot metal = sum(capacity x assumed load before/after the BF1 split x day fraction).</b> Crude steel = min[hot metal x yield/(1-scrap), steelshop ceiling], with residual BF1 low-state load. Apply the BOF ceiling daily, then sum months. Base: 2.0 Mt hot metal/year per BF, 75% active load, 3% BF1 residual, 94% yield, 15% scrap and 4.0 Mt/year chain ceiling at 90% availability. Loads are assumed, not learned; 2023 has 365 days."
         ),
         p(
-            f"M1 central maps the BF1 proxy split to lower conditional load; September company evidence corroborates this scenario. A diagnostic model treats optical HMM probability as operation (assumed 14-day dwell, 3-30 days tested; nearest view within five days). It gives <b>{optical_total / 1e6:.2f} Mt</b>, but is <b>rejected as primary</b>: persistent heat conflicts with documented idling. M0, without satellites and with assumed 75% site utilization, gives <b>{m0 / 1e6:.2f} Mt</b>. The envelope varies capacities, loads, state mapping, timing, scrap, yield and BOF availability; high permits no BF1 reduction as a stress test."
+            f"M1_split central maps the BF1 proxy split to lower conditional load; September company evidence corroborates this scenario. A diagnostic model treats optical HMM probability as operation (assumed 14-day dwell, 3-30 days tested; nearest view within five days). It gives <b>{optical_total / 1e6:.2f} Mt</b>, but is <b>rejected as primary</b>: its fixed score-to-state mapping stays high despite documented idling. M0, without satellites and with assumed 75% site utilization, gives <b>{m0 / 1e6:.2f} Mt</b>. The envelope varies capacities, loads, state mapping, timing, scrap, yield and BOF availability; high permits no BF1 reduction as a stress test."
         ),
         p("Validation and uncertainty", "section"),
         p(
-            f"{test_text}, plus artifact consistency checks. The {len(core)} core mask/feature fits put the adjusted split at {adjusted_span}, raw B12 at {raw_span}; controls also shift. An assumed-prior simulation propagates engineering/state uncertainty without calibrated coverage. <b>No monthly steel labels were found: tonnage MAE/MAPE cannot be claimed.</b> The 2.4 Mt annual Mediterranee total includes Fos and Saint-Chely finishing [1]: Fos attribution is plausible, but this is no H2/monthly label and is never fitted."
+            f"{test_text}, plus artifact consistency checks. The {len(core)} core mask/feature fits put the adjusted split at {adjusted_span}, raw B12 at {raw_span}; controls also shift. An assumed-prior simulation propagates engineering/state uncertainty without calibrated coverage. <b>No monthly steel labels were found: tonnage MAE/MAPE cannot be claimed.</b> The 2.4 Mt annual Mediterranee total includes Fos and Saint-Chely finishing [1]: Fos attribution is plausible, but this is no H2/monthly label and does not fit the primary scenario."
         ),
         p(
-            "The official 4 Mt/year nominal reference is dated <b>2025</b>, provisionally applied to 2023 [5]. High stress assumes a different 4.6 Mt/year ceiling, not overload of a fixed 4 Mt plant. Historical BF/BOF ratings remain uncertain [4]; current GEM/future EAF capacities are excluded [8]. TransitionZero reports a 27% Fos discrepancy for 2018/2019, not our error [9]. Its band table is reversed: correct SWIR bands are Sentinel-2 B11/B12 and Landsat OLI B6/B7. Index orientation is unspecified; both are tested. M2 is not fitted without earlier imagery and compatible labels."
+            "The 4 Mt/year reference is dated <b>2025</b>, provisionally applied to 2023. Historical BF ratings remain uncertain. The presentation adds an optional <b>annual-total fit of 1.07-1.37 Mt</b>: common load fitted to 2.35-2.45 Mt/year, fixed yield/scrap and September split. This conditional fit is not validation or a confidence interval. A reported 2022-23 BF2 backtest records a strong decrease (p=0.014) and weak restart (p=0.19), with controls also flagged; detailed run tables are absent, so these results have not been independently reproduced. Primary estimates do not use this fit or backtest."
         ),
         p("Monitoring and transfer", "section"),
         p(
             f"Both BFs are usable on <b>{int(cov['count'])}/73 dates ({cov['usable_percentage']:.1f}%)</b>; median gap <b>{cov['median_gap_days']:.1f} days</b>, p90 <b>{cov['p90_gap_days']:.1f}</b>, maximum <b>{cov['max_gap_days']:.1f}</b>. Review activity weekly and update production scenarios monthly. The retrospective scan uses future observations; live alert delays and daily tonnage accuracy remain untested."
         ),
         p(
-            "Daytime images miss night-only/enclosed activity; thin cloud, shadow, mixing and season remain. Obtain operator monthly steel/hot-metal/scrap labels, full-year imagery and dated capacities; official H1 pixel downloads require authentication. Test sequential alerts and site-held-out calibration. Thermal/SAR evidence may test cloud/process ambiguity but was not processed here. Transfer extraction/QA to BF-BOF sites with local geometry and labels; EAF/DRI require different observation/process models."
+            "Daytime images miss night-only/enclosed activity; thin cloud, shadow, mixing and season remain. Obtain operator monthly steel/hot-metal/scrap labels, full-year imagery and dated capacities; public archive reprocessing is described in presentation/quarto/. Test sequential alerts and site-held-out calibration. Thermal/SAR evidence may test cloud/process ambiguity but was not processed here. Transfer needs configurable projection and furnace lists, local geometry and labels; EAF/DRI require different observation/process models."
         ),
         p("Sources and reproduction", "section"),
         p(

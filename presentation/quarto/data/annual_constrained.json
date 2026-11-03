@@ -1,0 +1,982 @@
+{
+ "h2_min": 1.072,
+ "h2_max": 1.367,
+ "load_min": 0.704,
+ "load_max": 0.844,
+ "h2_reference": 1.161,
+ "load_reference": 0.752,
+ "rows": [
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.744,
+   "h2_mt": 1.169
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.737,
+   "h2_mt": 1.179
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.749,
+   "h2_mt": 1.116
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.742,
+   "h2_mt": 1.128
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.753,
+   "h2_mt": 1.072
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.745,
+   "h2_mt": 1.085
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.739,
+   "h2_mt": 1.177
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.733,
+   "h2_mt": 1.187
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.743,
+   "h2_mt": 1.125
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.736,
+   "h2_mt": 1.137
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.747,
+   "h2_mt": 1.082
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.739,
+   "h2_mt": 1.095
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.709,
+   "h2_mt": 1.225
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.704,
+   "h2_mt": 1.232
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.709,
+   "h2_mt": 1.181
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.704,
+   "h2_mt": 1.19
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.709,
+   "h2_mt": 1.146
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.704,
+   "h2_mt": 1.155
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.794,
+   "h2_mt": 1.249
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.788,
+   "h2_mt": 1.259
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.795,
+   "h2_mt": 1.185
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.787,
+   "h2_mt": 1.196
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.795,
+   "h2_mt": 1.132
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.787,
+   "h2_mt": 1.144
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.789,
+   "h2_mt": 1.257
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.782,
+   "h2_mt": 1.266
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.788,
+   "h2_mt": 1.194
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.781,
+   "h2_mt": 1.205
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.788,
+   "h2_mt": 1.142
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.78,
+   "h2_mt": 1.154
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.754,
+   "h2_mt": 1.305
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.75,
+   "h2_mt": 1.311
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.75,
+   "h2_mt": 1.25
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.745,
+   "h2_mt": 1.258
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.747,
+   "h2_mt": 1.206
+  },
+  {
+   "annual_mt": 2.35,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.741,
+   "h2_mt": 1.215
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.759,
+   "h2_mt": 1.194
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.753,
+   "h2_mt": 1.204
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.765,
+   "h2_mt": 1.14
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.758,
+   "h2_mt": 1.151
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.769,
+   "h2_mt": 1.095
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.761,
+   "h2_mt": 1.108
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.754,
+   "h2_mt": 1.203
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.748,
+   "h2_mt": 1.212
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.759,
+   "h2_mt": 1.149
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.752,
+   "h2_mt": 1.161
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.762,
+   "h2_mt": 1.105
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.755,
+   "h2_mt": 1.118
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.724,
+   "h2_mt": 1.251
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.719,
+   "h2_mt": 1.258
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.724,
+   "h2_mt": 1.207
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.719,
+   "h2_mt": 1.215
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.724,
+   "h2_mt": 1.17
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.719,
+   "h2_mt": 1.18
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.811,
+   "h2_mt": 1.276
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.805,
+   "h2_mt": 1.285
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.812,
+   "h2_mt": 1.21
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.804,
+   "h2_mt": 1.221
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.812,
+   "h2_mt": 1.156
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.804,
+   "h2_mt": 1.168
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.805,
+   "h2_mt": 1.284
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.799,
+   "h2_mt": 1.293
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.805,
+   "h2_mt": 1.22
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.798,
+   "h2_mt": 1.23
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.805,
+   "h2_mt": 1.167
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.797,
+   "h2_mt": 1.179
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.771,
+   "h2_mt": 1.332
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.766,
+   "h2_mt": 1.339
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.766,
+   "h2_mt": 1.277
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.761,
+   "h2_mt": 1.285
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.762,
+   "h2_mt": 1.232
+  },
+  {
+   "annual_mt": 2.4,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.757,
+   "h2_mt": 1.24
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.775,
+   "h2_mt": 1.219
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.769,
+   "h2_mt": 1.229
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.781,
+   "h2_mt": 1.164
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.773,
+   "h2_mt": 1.175
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.785,
+   "h2_mt": 1.117
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.777,
+   "h2_mt": 1.13
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.77,
+   "h2_mt": 1.228
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.764,
+   "h2_mt": 1.237
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.775,
+   "h2_mt": 1.173
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.768,
+   "h2_mt": 1.185
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.778,
+   "h2_mt": 1.129
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.771,
+   "h2_mt": 1.141
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.739,
+   "h2_mt": 1.277
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.734,
+   "h2_mt": 1.284
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.739,
+   "h2_mt": 1.232
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.734,
+   "h2_mt": 1.24
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.74,
+   "h2_mt": 1.194
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 0,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.734,
+   "h2_mt": 1.204
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.843,
+   "h2_mt": 1.304
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.829,
+   "h2_mt": 1.312
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.843,
+   "h2_mt": 1.235
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.828,
+   "h2_mt": 1.246
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.844,
+   "h2_mt": 1.179
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-01",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.828,
+   "h2_mt": 1.192
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.831,
+   "h2_mt": 1.311
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.818,
+   "h2_mt": 1.32
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.83,
+   "h2_mt": 1.245
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.815,
+   "h2_mt": 1.255
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.83,
+   "h2_mt": 1.19
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-05",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.814,
+   "h2_mt": 1.203
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.0,
+   "load": 0.787,
+   "h2_mt": 1.36
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 0.8,
+   "bf1_residual": 0.03,
+   "load": 0.782,
+   "h2_mt": 1.367
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.0,
+   "load": 0.782,
+   "h2_mt": 1.303
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.0,
+   "bf1_residual": 0.03,
+   "load": 0.777,
+   "h2_mt": 1.311
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.0,
+   "load": 0.778,
+   "h2_mt": 1.257
+  },
+  {
+   "annual_mt": 2.45,
+   "bf2_ramp_days": 30,
+   "split": "2023-09-30",
+   "bf1_bf2_ratio": 1.2,
+   "bf1_residual": 0.03,
+   "load": 0.772,
+   "h2_mt": 1.266
+  }
+ ]
+}

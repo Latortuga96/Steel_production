@@ -1,0 +1,10 @@
+{
+  "source": "Original supplied-image run; joint BF1/BF2 QA dates",
+  "required_future_views": 8,
+  "uncensored_starts": 156,
+  "right_censored_starts": 28,
+  "median_days": 24.434780092592593,
+  "p90_days": 32.439930555555556,
+  "max_observed_days": 34.447094907407404,
+  "interpretation": "Observation-collection waits, not measured detector latency; tail is censored."
+}

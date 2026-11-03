@@ -1,0 +1,75 @@
+{
+ "v": 4,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-10-31T16:00:00Z"
+ },
+ "lists": "css",
+ "title": "Steel production at Fos-sur-Mer from Sentinel-2",
+ "order": [
+  "cover",
+  "outline",
+  "intro-context",
+  "intro-question",
+  "method-pipeline",
+  "method-features",
+  "method-temporal",
+  "method-production",
+  "data-sources",
+  "data-coverage",
+  "res-change",
+  "res-monthly",
+  "res-models",
+  "disc-statement",
+  "disc-limits",
+  "conclusion",
+  "future",
+  "refs"
+ ],
+ "cover": "cover",
+ "sections": {
+  "intro": {
+   "description": "Introduction: site, motivation and research question",
+   "start": "cover"
+  },
+  "method": {
+   "description": "Method: QA, SWIR features, temporal inference and mass balance",
+   "start": "method-pipeline"
+  },
+  "data": {
+   "description": "Data: imagery, geometry, documents and coverage",
+   "start": "data-sources"
+  },
+  "results": {
+   "description": "Results: BF1 regime change and monthly steel scenarios",
+   "start": "res-change"
+  },
+  "discussion": {
+   "description": "Discussion: what heat can and cannot measure",
+   "start": "disc-statement"
+  },
+  "conclusion": {
+   "description": "Conclusion: three take-aways",
+   "start": "conclusion"
+  },
+  "future": {
+   "description": "Future work and references",
+   "start": "future"
+  }
+ },
+ "faces": {
+  "source-serif-4": {
+   "family": "Source Serif 4",
+   "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap"
+  },
+  "ibm-plex-sans": {
+   "family": "IBM Plex Sans",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap"
+  },
+  "ibm-plex-mono": {
+   "family": "IBM Plex Mono",
+   "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap"
+  }
+ },
+ "designSystems": []
+}
