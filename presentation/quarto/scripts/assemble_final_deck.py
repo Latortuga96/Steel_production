@@ -43,7 +43,7 @@ TITLE_EDITS = {
     'Can satellites help when monthly production is unavailable?': 'Estimating steel production without monthly records',
     'BF1’s hot signal becomes rare after early September': 'Bright SWIR detections at BF1 become rare after early September',
     'BF1 declines sharply; BF2 has no equivalent regime change': 'BF1’s SWIR indicator drops; BF2 remains variable',
-    'From satellite evidence to a production scenario': 'Combine satellite timing with industrial assumptions',
+    'From satellite observations to a production scenario': 'Combine satellite timing with industrial assumptions',
     'Measuring SWIR activity around each furnace': 'Extracting a local SWIR contrast',
     '5 September leads the scan; significance is not established': 'BF1’s candidate change is near 5 September',
     'Converting assumed furnace loads into steel output': 'From assumed furnace loads to daily steel output',
@@ -119,7 +119,7 @@ add(
 <div class="opening-period">Fos-sur-Mer · July–December 2023</div>
 <div class="opening-meta"><span>Florian Teste</span><span class="opening-image-credit">Sentinel-2 L2A · 8 July 2023 · SWIR false colour</span></div>
 """,
-    """Opening · 25 seconds. This is a feasibility study for QAIrbon's steel-production monitoring objective. We first inspect the satellite evidence, then ask how far it supports a production estimate. The central tonnage is conditional on industrial assumptions, not a measured result.
+    """Opening · 25 seconds. This is a feasibility study for QAIrbon's steel-production monitoring objective. We first inspect the satellite observations, then ask how far it supports a production estimate. The central tonnage is conditional on industrial assumptions, not a measured result.
 
 The background is a real supplied Sentinel-2 acquisition, data/20230708T102601, B12/B11/B8A with fixed display stretches, projected to UTM31N at 20 m. The gradient and orange glow are decorative; this is not a temperature map. Source: supplied Copernicus Sentinel-2 L2A data.
 
@@ -194,7 +194,7 @@ add(
         "Eight acquisition dates, including BF1’s 14 October event. Public L2A archive · common stretch · 380 m chips. SWIR brightness does not measure throughput.",
         "appendix-c",
     ),
-    """Visual evidence · 50 seconds. Read dates across the original sequence and compare BF1 with BF2. Preserve all eight original dates, including the inconvenient October BF1 event; these examples illustrate the behaviour and are not the complete sample. The next slide shows all usable observations.
+    """Image sequence · 50 seconds. Read dates across the original sequence and compare BF1 with BF2. Preserve all eight original dates, including the inconvenient October BF1 event; these examples illustrate the behaviour and are not the complete sample. The next slide shows all usable observations.
 
 The displayed RGB channels are red = B12, green = B11, blue = B8A. All three bands use the 20 m B12 display grid. Fixed per-channel upper display limits are 0.55, 0.45 and 0.40, clipped identically across dates. The colour images are not a B12−B11 difference map. The numerical indicator on the following slides is calculated separately from the bands.
 
@@ -223,7 +223,7 @@ Transition: explain exactly what was measured.""",
 )
 
 add(
-    "From satellite evidence to a production scenario",
+    "From satellite observations to a production scenario",
     """
 <div class="workflow-canvas">
 <div class="workflow-evidence">
@@ -424,30 +424,33 @@ Clouds remove observations, seasonal sun angles change reflected radiance, and 2
 add(
     "How to test the method at another BF–BOF plant",
     """
-<ol class="transfer-steps transfer-workflow" aria-label="Transfer workflow, steps 1 to 6">
-<li><strong>Select plants</strong><span>Identify furnace count, route and operating history.</span></li>
-<li><strong>Verify assets</strong><span>Obtain dated footprints, capacity basis and site boundaries.</span></li>
-<li><strong>Process consistently</strong><span>Set the projection and targets; apply Sentinel-2 QA.</span></li>
-<li><strong>Test the indicators</strong><span>Check neighbouring assets, seasonality and matched controls.</span></li>
-<li><strong>Calibrate with labels</strong><span>Link activity to site-level production and process records.</span></li>
-<li><strong>Validate across sites</strong><span>Hold out entire plants; test false alarms and detection delay.</span></li>
-</ol>
-<p class="main-takeaway">Reuse the extraction and daily calculations. Check the assumptions at each site.</p>
+<p class="transfer-protocol">Proposed protocol · <strong>reserve the test plant before calibration</strong>.</p>
+<div class="transfer-phases">
+<div class="transfer-phase transfer-prepare"><span class="transfer-phase-number">01</span><h3>Prepare the site data</h3><ul><li>Map furnaces and process route.</li><li>Verify footprints, capacity units and production boundaries.</li><li>Apply the same pixel QA and SWIR extraction.</li></ul><div class="transfer-deliverable">Site inputs + activity series</div></div>
+<svg class="transfer-phase-arrow" viewBox="0 0 60 24" aria-hidden="true"><path d="M4 12 H52 M43 3 L52 12 L43 21" fill="none" stroke="#14213d" stroke-width="2"/></svg>
+<div class="transfer-phase transfer-calibrate"><span class="transfer-phase-number">02</span><h3>Calibrate on training plants</h3><ul><li>Fit the load mapping using process and production records.</li><li>Test seasonality and matched industrial controls.</li><li>Freeze thresholds and model settings.</li></ul><div class="transfer-deliverable">Frozen method</div></div>
+<svg class="transfer-phase-arrow" viewBox="0 0 60 24" aria-hidden="true"><path d="M4 12 H52 M43 3 L52 12 L43 21" fill="none" stroke="#14213d" stroke-width="2"/></svg>
+<div class="transfer-phase transfer-evaluate"><span class="transfer-phase-number">03</span><h3>Evaluate on the held-out plant</h3><ul><li>Measure monthly tonnage error.</li><li>Measure false alerts and event-detection delay.</li><li>Report missing data and uncertainty.</li></ul><div class="transfer-deliverable">Measured test performance</div></div>
+</div>
 """
     + caption(
-        "EAF and DRI plants need different indicators and production models.",
+        "Reuse the extraction and daily accounting code. Test the load mapping and activity interpretation at each site. EAF and DRI require different indicators and production models.",
         "appendix-g",
     ),
-    """Transferability · 60 seconds. Distinguish reusable software from transferable scientific validity. Raster alignment, quality masks and daily accounting are reusable. Furnace layouts, coordinate systems, heat sources, nominal rating definitions and utilization mappings need local configuration and evidence. Existing site-specific projection and furnace identifiers must be generalized before a broad deployment.
+    """Transfer test · 60 seconds. Read the proposed protocol from left to right. Reserve the evaluation plant before selecting thresholds, features or load mappings. Training and test plants need clearly matched production boundaries and comparable BF–BOF processes.
 
-Evaluation should hold out entire sites, not only randomly split nearby dates that share weather and industrial conditions. EAF steelmaking is episodic and electricity-driven; DRI uses different process observables. Each route needs its own SWIR interpretation and mass balance. Start with production records and non-event periods. Calibrate across sites before testing live monitoring. Transition: bring together the satellite evidence, auditable model and next validation test.""",
+First, prepare dated footprints, capacities with verified units, process routes and consistently screened imagery. The output is a site configuration and activity series. Second, calibrate using training plants only: use production/process records for the load mapping, and industrial controls plus non-event periods for seasonality and detection rules. Freeze the method before looking at the held-out outcomes.
+
+Third, evaluate the reserved plant: monthly production errors, false alerts, event recall and detection delay, with missing-data coverage and uncertainty. This phase would produce measured performance; it has not been completed in this study. Reusing extraction and daily accounting does not establish cross-site accuracy. EAF and DRI require different observables and industrial mappings.
+
+Transition: return to the observed activity change and the conditional steel scenario.""",
 )
 
 add(
     "Satellite activity evidence and an auditable production scenario",
     """
 <div class="conclusion-lines">
-<p><span class="evidence-label measured">MEASURED</span><strong>Satellite evidence</strong> · A QA-screened SWIR indicator shows BF1’s early-September decline.</p>
+<p><span class="evidence-label measured">MEASURED</span><strong>Satellite observations</strong> · A QA-screened SWIR indicator shows BF1’s early-September decline.</p>
 <p><span class="evidence-label assumed">MODELED</span><strong>Production scenario</strong> · The daily model gives <strong>≈1.16 Mt</strong> under the stated industrial assumptions; the sensitivity analysis identifies which inputs matter most.</p>
 <p><span class="evidence-label inferred">NEXT TEST</span><strong>Validation</strong> · Monthly accuracy needs independent site records; reliable alerts need event and non-event tests.</p>
 </div>
@@ -550,6 +553,8 @@ def reuse(index, prefix, anchor, notes, extra=""):
         "Changing the candidate date: adjusted feature",
     )
     inherited_edits = {
+        'This is evidence of an **optical activity change**, not a confirmed shutdown day or a calibrated operating state.': 'The series suggests an **optical activity change**; the shutdown day and operating state remain unconfirmed.',
+        'No transfer evidence': 'No cross-site evaluation',
         '[Promising, not yet explored]{.h3}': '[Proposed tests]{.h3}',
         'When during the year did it fall, and by how much each month? The reports do not say.': 'Monthly changes are not reported.',
         'Controls have no hot pixels, **but the change test flags them too**.': 'The change test also flags controls with no hot pixels.',
@@ -566,7 +571,7 @@ reuse(
     32,
     "A1",
     "appendix-a",
-    "Sources. Supplied imagery anchors the original run. Public L2A reprocessing and source documents provide separate evidence. OSM identifies mapped buildings, not process activity or annual capacity. Preserve distinctions between reported values and analyst assumptions.",
+    "Sources. Supplied imagery anchors the original run. Public L2A reprocessing and source documents provide separate observations and reported context. OSM identifies mapped buildings, not process activity or annual capacity. Preserve distinctions between reported values and analyst assumptions.",
 )
 reuse(
     33,
@@ -645,7 +650,7 @@ reuse(
 appendix(
     "C7 · Timing depends on the variable and spatial mask",
     """
-| Evidence | Date sensitivity | Status |
+| Input / test | Date sensitivity | Status |
 |---|---|---|
 | Project adjusted proxy, mask variants | 27 Aug–7 Sep | Reproduced project sensitivity table |
 | Project raw B12 | 15 Sep–25 Oct | Reproduced project sensitivity table |
@@ -673,7 +678,7 @@ reuse(
     8,
     "D2",
     "appendix-d-daily",
-    "Site ceiling applies after combining both furnaces and before monthly aggregation. BF1 residual load is assumed, not evidence that an idled furnace produced 3% of nominal output.",
+    "Site ceiling applies after combining both furnaces and before monthly aggregation. BF1 residual load is assumed, not a measurement of an idled furnace producing 3% of nominal output.",
 )
 reuse(
     9,

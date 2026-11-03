@@ -957,24 +957,18 @@ body {
 .reveal .mitigation-table { width: 100%; font-size: 28px; margin-top: 65px; }
 .reveal .mitigation-table td { padding: 28px 20px; vertical-align: top; width: 33%; line-height: 1.4; }
 .reveal .mitigation-table th { padding: 0 20px 20px; color: var(--heat); }
-.reveal .transfer-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 85px; padding-left: 42px; margin: 35px 0; }
-.reveal .transfer-steps li { font-size: 29px; padding-left: 10px; }
-.reveal .transfer-steps strong { display: block; margin-bottom: 8px; }
-.reveal .transfer-steps span { display: block; font-size: 26px; line-height: 1.4; }
-.reveal .transfer-workflow { grid-template-columns: repeat(3, 1fr); column-gap: 85px; row-gap: 85px; list-style: none; padding-left: 0; counter-reset: transfer; margin: 55px 0 35px; }
-.reveal .transfer-workflow li { position: relative; border-top: 2px solid var(--rule); padding: 18px 0 0; counter-increment: transfer; }
-.reveal .transfer-workflow li::before { content: counter(transfer); display: block; color: var(--heat); font: 600 32px var(--serif); margin-bottom: 8px; }
-.reveal .transfer-workflow li:nth-child(1) { grid-area: 1 / 1; }
-.reveal .transfer-workflow li:nth-child(2) { grid-area: 1 / 2; }
-.reveal .transfer-workflow li:nth-child(3) { grid-area: 1 / 3; }
-.reveal .transfer-workflow li:nth-child(4) { grid-area: 2 / 3; }
-.reveal .transfer-workflow li:nth-child(5) { grid-area: 2 / 2; }
-.reveal .transfer-workflow li:nth-child(6) { grid-area: 2 / 1; }
-.reveal .transfer-workflow li:not(:last-child)::after { content: "→"; position: absolute; right: -62px; top: 75px; color: var(--heat); font-size: 38px; }
-.reveal .transfer-workflow li:nth-child(3)::after { content: "↓"; right: 50%; top: auto; bottom: -65px; }
-.reveal .transfer-workflow li:nth-child(4)::after, .reveal .transfer-workflow li:nth-child(5)::after { content: "←"; right: auto; left: -62px; }
-.reveal .transfer-workflow strong { font-size: 27px; }
-.reveal .transfer-workflow span { font-size: 25px; }
+.reveal .slides .transfer-protocol { font-size: 28px; margin: 35px 0 40px; }
+.reveal .transfer-phases { display: grid; grid-template-columns: 1fr 60px 1fr 60px 1fr; gap: 16px; align-items: stretch; margin: 0 0 35px; }
+.reveal .transfer-phase { display: flex; flex-direction: column; border-top: 3px solid var(--rule); padding: 20px 0 0; }
+.reveal .transfer-prepare { border-color: var(--cool); }
+.reveal .transfer-calibrate { border-color: var(--heat); }
+.reveal .transfer-evaluate { border-color: var(--ink); }
+.reveal .transfer-phase-number { font: 600 42px var(--serif); color: var(--heat); margin-bottom: 18px; }
+.reveal .transfer-phase h3 { font-size: 29px; line-height: 1.3; min-height: 78px; margin: 0 0 20px; }
+.reveal .transfer-phase ul { margin: 0 0 28px 21px; padding: 0; }
+.reveal .transfer-phase li { font-size: 25px; line-height: 1.4; margin-bottom: 18px; padding-left: 3px; }
+.reveal .transfer-phase-arrow { width: 60px; height: 24px; align-self: center; }
+.reveal .transfer-deliverable { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 18px; font-size: 24px; font-weight: 600; color: var(--ink); }
 .reveal .conclusion-lines { margin-top: 55px; }
 .reveal .conclusion-lines p { font-size: 30px; line-height: 1.5; margin-bottom: 35px; }
 .reveal .final-insight { margin: 45px 0 0; padding: 24px 0 0; border-top: 3px solid var(--heat); border-left: 0; width: 96%; background: none; box-shadow: none; color: var(--ink); font: 36px/1.35 var(--serif); }

@@ -100,3 +100,7 @@ Skill evaluation: all applicable meaning, voice, clarity, specificity, filler, a
 ## Slide 8 input-to-result explanation
 
 Rebuilt slide 8 around the actual date-inference question: one SWIR value per usable date from slide 7, rank the contrasts, compare admissible splits and carry the candidate into the assumed-load model. Added a deterministic supplied-run BF1 rank-series plot from 57 frozen observations; dots are ranks and the horizontal segments are fitted mean ranks. The existing 5 September candidate and statistical results are unchanged. The public hot-pixel chart and control comparison moved to appendix C7, with their run identity and limitations preserved. Main slide 8 now uses only supplied-run observations. Updated oral notes and figure inventory; the complete deck remains 17 main + 40 appendix pages. The build now creates eight figures rather than seven.
+
+## Terminology and slide 15 workflow
+
+Replaced the requested English term in live slide prose and notes with specific references to observations, source records or cross-site evaluation. Internal CSS class names remain implementation details. Replaced slide 15’s six-step zigzag with three left-to-right phases: prepare site data, calibrate on training plants, then evaluate the reserved test plant. Each phase names its output. The slide marks this as a proposed protocol and reserves the test plant before calibration. Existing numerical results and scientific qualifications are unchanged.

@@ -1,6 +1,6 @@
 # Interview questions and suggested answers
 
-Main slides 1–17. Appendix anchors identify supporting evidence; page numbers are listed in FIGURE_INVENTORY.md. All answers distinguish observed radiometry from assumed industrial output.
+Main slides 1–17. Appendix anchors identify supporting analyses; page numbers are listed in FIGURE_INVENTORY.md. All answers distinguish observed radiometry from assumed industrial output.
 
 For the six scientific objections in the latest review, use the [detailed defense guide](DEFENSE_GUIDE.md) and [French memory sheet](DEFENSE_CHEAT_SHEET.md). They include radiance/product-level distinctions, the HMM mechanism and exact reproduction scope.
 
@@ -8,7 +8,7 @@ For the six scientific objections in the latest review, use the [detailed defens
 
 2. **What does the satellite add if loads determine tonnes?** It suggests a transition date and distinguishes activity behaviour across furnaces. It does not supply utilization, scrap or yield. Main 5, 9–11.
 
-3. **Why 75% load and 3% residual?** Both are analyst scenario choices. The supplied data do not establish BF2's actual load. The documented 55–90% range tests sensitivity around 75%; it is not an observed range or evidence that the central value was correct. The 3% allowance lets the low-activity scenario retain some output without claiming measured shutdown production. Operator records are needed to justify these loads for Fos-sur-Mer. Main 9, 11; D5–D6.
+3. **Why 75% load and 3% residual?** Both are analyst scenario choices. The supplied data do not establish BF2's actual load. The documented 55–90% range tests sensitivity around 75%; it is neither an observed range nor a validation of the central value. The 3% allowance lets the low-activity scenario retain some output without claiming measured shutdown production. Operator records are needed to justify these loads for Fos-sur-Mer. Main 9, 11; D5–D6.
 
 4. **Did you fit the primary result to the annual 2.4 Mt?** No. Annual-constrained fitting is a separate experiment producing 1.07–1.37 Mt under additional assumptions. Neither fit nor compatibility validates monthly output. Main 12; E1, G3.
 
@@ -52,7 +52,7 @@ For the six scientific objections in the latest review, use the [detailed defens
 
 24. **How strong is the historical BF2 backtest?** Reported December decline has stronger support (ΔBIC 21, p .014) than April restart (ΔBIC 5.6, p .19). Known months and constrained windows are retrospective; detailed result tables are missing here. C6.
 
-25. **Which additional sensors would you test?** Night-time thermal (VIIRS/ECOSTRESS), higher-resolution observations and Landsat SWIR could add different evidence; SAR could track stockpile changes; plume observations would add a different signal. Sampling, weather, scale and process attribution still require calibration. Main 14; G4.
+25. **Which additional sensors would you test?** Night-time thermal (VIIRS/ECOSTRESS), higher-resolution imagery and Landsat SWIR could add complementary measurements; SAR could track stockpile changes; plume observations would add a different signal. Sampling, weather, scale and process attribution still require calibration. Main 14; G4.
 
 26. **What would make this transferable?** Reliable route/asset definitions, per-site projection and capacity configuration, consistent QA, matched controls and industrial labels. Hold out entire sites. EAF and DRI need distinct observables and mappings. Main 15.
 

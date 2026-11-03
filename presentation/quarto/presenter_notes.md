@@ -4,7 +4,7 @@ Main investigation: 17 slides, followed by themed appendices. All timings are su
 
 ## 1.  {.final-main .opening-cover .remote-cover background-color="#14213D" background-image="figures/cover_swir.png" background-size="auto 130%" background-position="right center" background-repeat="no-repeat"}
 
-Opening · 25 seconds. This is a feasibility study for QAIrbon's steel-production monitoring objective. We first inspect the satellite evidence, then ask how far it supports a production estimate. The central tonnage is conditional on industrial assumptions, not a measured result.
+Opening · 25 seconds. This is a feasibility study for QAIrbon's steel-production monitoring objective. We first inspect the satellite observations, then ask how far it supports a production estimate. The central tonnage is conditional on industrial assumptions, not a measured result.
 
 The background is a real supplied Sentinel-2 acquisition, data/20230708T102601, B12/B11/B8A with fixed display stretches, projected to UTM31N at 20 m. The gradient and orange glow are decorative; this is not a temperature map. Source: supplied Copernicus Sentinel-2 L2A data.
 
@@ -28,7 +28,7 @@ Transition: inspect the same targets across time.
 
 ## 4. Bright SWIR detections at BF1 become rare after early September {.final-main}
 
-Visual evidence · 50 seconds. Read dates across the original sequence and compare BF1 with BF2. Preserve all eight original dates, including the inconvenient October BF1 event; these examples illustrate the behaviour and are not the complete sample. The next slide shows all usable observations.
+Image sequence · 50 seconds. Read dates across the original sequence and compare BF1 with BF2. Preserve all eight original dates, including the inconvenient October BF1 event; these examples illustrate the behaviour and are not the complete sample. The next slide shows all usable observations.
 
 The displayed RGB channels are red = B12, green = B11, blue = B8A. All three bands use the 20 m B12 display grid. Fixed per-channel upper display limits are 0.55, 0.45 and 0.40, clipped identically across dates. The colour images are not a B12−B11 difference map. The numerical indicator on the following slides is calculated separately from the bands.
 
@@ -114,9 +114,13 @@ Clouds remove observations, seasonal sun angles change reflected radiance, and 2
 
 ## 15. How to test the method at another BF–BOF plant {.final-main}
 
-Transferability · 60 seconds. Distinguish reusable software from transferable scientific validity. Raster alignment, quality masks and daily accounting are reusable. Furnace layouts, coordinate systems, heat sources, nominal rating definitions and utilization mappings need local configuration and evidence. Existing site-specific projection and furnace identifiers must be generalized before a broad deployment.
+Transfer test · 60 seconds. Read the proposed protocol from left to right. Reserve the evaluation plant before selecting thresholds, features or load mappings. Training and test plants need clearly matched production boundaries and comparable BF–BOF processes.
 
-Evaluation should hold out entire sites, not only randomly split nearby dates that share weather and industrial conditions. EAF steelmaking is episodic and electricity-driven; DRI uses different process observables. Each route needs its own SWIR interpretation and mass balance. Start with production records and non-event periods. Calibrate across sites before testing live monitoring. Transition: bring together the satellite evidence, auditable model and next validation test.
+First, prepare dated footprints, capacities with verified units, process routes and consistently screened imagery. The output is a site configuration and activity series. Second, calibrate using training plants only: use production/process records for the load mapping, and industrial controls plus non-event periods for seasonality and detection rules. Freeze the method before looking at the held-out outcomes.
+
+Third, evaluate the reserved plant: monthly production errors, false alerts, event recall and detection delay, with missing-data coverage and uncertainty. This phase would produce measured performance; it has not been completed in this study. Reusing extraction and daily accounting does not establish cross-site accuracy. EAF and DRI require different observables and industrial mappings.
+
+Transition: return to the observed activity change and the conditional steel scenario.
 
 ## 16. Satellite activity and a conditional 1.16 Mt steel scenario {.final-main}
 
@@ -136,7 +140,7 @@ Navigate by question. The 17-slide main investigation ends before this page. All
 
 ## 19. A1 · Data sources {#appendix-a .final-appendix visibility="uncounted"}
 
-Sources. Supplied imagery anchors the original run. Public L2A reprocessing and source documents provide separate evidence. OSM identifies mapped buildings, not process activity or annual capacity. Preserve distinctions between reported values and analyst assumptions.
+Sources. Supplied imagery anchors the original run. Public L2A reprocessing and source documents provide separate observations and reported context. OSM identifies mapped buildings, not process activity or annual capacity. Preserve distinctions between reported values and analyst assumptions.
 
 ## 20. A2 · 73 acquisitions before pixel screening {#appendix-a-acquisitions .final-appendix visibility="uncounted"}
 
@@ -196,7 +200,7 @@ Imagery supplies an exploratory activity-transition date; capacity, utilization,
 
 ## 34. D2 · From assumed load to daily steel output {#appendix-d-daily .final-appendix visibility="uncounted"}
 
-Site ceiling applies after combining both furnaces and before monthly aggregation. BF1 residual load is assumed, not evidence that an idled furnace produced 3% of nominal output.
+Site ceiling applies after combining both furnaces and before monthly aggregation. BF1 residual load is assumed, not a measurement of an idled furnace producing 3% of nominal output.
 
 ## 35. D3 · Daily rates and monthly production scenarios {#appendix-d-monthly .final-appendix visibility="uncounted"}
 

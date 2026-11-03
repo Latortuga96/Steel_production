@@ -12,9 +12,9 @@ Use the short answers aloud, then open the supporting detail if challenged. The 
 
 **If asked whether radiance solves the problem:** A radiance comparison would test an alternative observable. Solar reflection, atmospheric effects, mixed pixels and uncertain source geometry would still need modeling. Neither two bands nor a different unit automatically identifies temperature or throughput. Compare the alternatives on identical dates, masks and independent event labels; check metadata, sun geometry, saturation and spatial alignment.
 
-**If asked whether the hotspot belongs to the furnace:** “I cannot establish that from the footprint alone. The BF1 hotspot is near the extraction edge and may include hot-material handling. I describe it as evidence in the furnace's neighbourhood. I would inspect the source location across dates, use higher-resolution industrial layouts and compare nearby industrial surfaces with similar materials and viewing conditions.” OSM identifies mapped assets; it does not establish which process produced a pixel's signal.
+**If asked whether the hotspot belongs to the furnace:** “I cannot establish that from the footprint alone. The BF1 hotspot is near the extraction edge and may include hot-material handling. I describe it as a SWIR signal in the furnace's neighbourhood. I would inspect the source location across dates, use higher-resolution industrial layouts and compare nearby industrial surfaces with similar materials and viewing conditions.” OSM identifies mapped assets; it does not establish which process produced a pixel's signal.
 
-Evidence: main slides 3–7; appendix B2–B3; [feature extraction](../../qairbon_steel/features.py), [reflectance preparation](../../qairbon_steel/preprocess.py).
+References: main slides 3–7; appendix B2–B3; [feature extraction](../../qairbon_steel/features.py), [reflectance preparation](../../qairbon_steel/preprocess.py).
 
 ## 2. Why are the controls more significant, and how would you handle seasonality?
 
@@ -36,7 +36,7 @@ The implementation reports G = n log(SSE₀/SSE₁) and ΔBIC = G − 2 log(n), 
 
 **Next experiment:** Select industrial controls and no-event periods independently of the observed split. Learn seasonal adjustments and choose amplitude/persistence rules using training periods only. Freeze the entire procedure, including mask/feature selection, before testing held-out sites and periods. Report false alerts per site-month, event recall and precision, with uncertainty and missing-data coverage. A few selected controls cannot calibrate a false-alarm rate.
 
-Evidence: main slide 8; appendix C7, F1; [change-point implementation](../../qairbon_steel/temporal.py), [scientific QA](SCIENTIFIC_QA.md).
+References: main slide 8; appendix C7, F1; [change-point implementation](../../qairbon_steel/temporal.py), [scientific QA](SCIENTIFIC_QA.md).
 
 ## 3. How did you calibrate BF2's 75% load?
 
@@ -48,7 +48,7 @@ The 381 kt is the **full endpoint-to-endpoint span**, not ±33%, a confidence in
 
 The daily calculation converts assumed hot metal into steel equivalents using scrap as a fraction of total metallic charge and metallic yield, combines furnaces, then applies the site ceiling. Capacity units and the exact 2023 capacity basis still require verification. Internally consistent accounting cannot establish that the inputs describe actual production.
 
-Evidence: main slides 9–12; [assumptions](../../metadata/assumptions.yaml), [sensitivity endpoints](data/final/one_at_a_time_sensitivity.csv), [accounting implementation](../../qairbon_steel/scenario_analysis.py).
+References: main slides 9–12; [assumptions](../../metadata/assumptions.yaml), [sensitivity endpoints](data/final/one_at_a_time_sensitivity.csv), [accounting implementation](../../qairbon_steel/scenario_analysis.py).
 
 ## 4. Why does the HMM remain active when hot pixels disappear?
 
@@ -62,19 +62,19 @@ Forward/backward smoothing also uses future observations. It is retrospective. T
 
 **Next experiment:** Obtain independently labeled operating and idle periods, including hot-material handling. Compare the continuous indicator, a simple threshold baseline and a calibrated state model. Evaluate probability calibration and event discrimination on held-out data. Use causal filtering, rather than retrospective smoothing, for any proposed online alert.
 
-Evidence: appendix C5, E2–E3; [HMM and emissions](../../qairbon_steel/states.py), [feature definitions](../../qairbon_steel/features.py).
+References: appendix C5, E2–E3; [HMM and emissions](../../qairbon_steel/states.py), [feature definitions](../../qairbon_steel/features.py).
 
 ## 5. Can the system reliably detect a shutdown within one week?
 
 **Answer, about 30 seconds:** “That performance has not been tested. I can refresh an indicator when usable imagery arrives. In this supplied collection, gaps between jointly usable views reach about ten days. The offline change test also needs eight observations after a candidate split, and the HMM uses future observations. A weekly display is feasible as a reporting schedule; reliable one-week shutdown detection requires a separate causal evaluation.”
 
-Eight usable future views take a median approximately 24.4 days for the collection's eligible starts. This is a data-collection statistic, not a measured alert delay. Missing acquisitions, clouds and minimum evidence requirements all affect latency.
+Eight usable future views take a median approximately 24.4 days for the collection's eligible starts. This is a data-collection statistic, not a measured alert delay. Missing acquisitions, clouds and minimum observation requirements all affect latency.
 
 The 5 September candidate is the midpoint between observations on 4 and 6 September. That bracket concerns the sampled signal change. Public reports identify the shutdown month, so they do not validate a one-day industrial event date. The broader exploratory profile support is not a confidence interval.
 
 **Next experiment:** Replay acquisitions chronologically with only information available at each date. Set the decision rule before testing. Measure delay from independently dated events, false alerts per site-time and missed events; retain uncertainty when event labels give only intervals. Show the last usable observation date and QA status in a monitoring product.
 
-Evidence: main slide 13; [acquisition QA](data/final/acquisition_qa_timeline.csv), [temporal checks](data/final/project_temporal_checks.csv).
+References: main slide 13; [acquisition QA](data/final/acquisition_qa_timeline.csv), [temporal checks](data/final/project_temporal_checks.csv).
 
 ## 6. What is validated, and what would you test on a second plant?
 
@@ -82,14 +82,14 @@ Evidence: main slide 13; [acquisition QA](data/final/acquisition_qa_timeline.csv
 
 ### What was recalculated?
 
-| Evidence | Work completed | What it supports |
+| Result / check | Work completed | What it supports |
 |---|---|---|
 | Supplied-image pipeline | Reran 949 rasters across 73 acquisitions; froze observations, scene QA, change and sensitivity results, and scenarios | Reproduction of the supplied-data analysis |
 | Daily/monthly accounting and tornado | Recomputed furnace contributions and all 20 OAT endpoints; checked against the engineering model | Consistent arithmetic under stated assumptions |
 | Software checks | 45 passing tests; clean source-copy run matches 11 tables within 1e−12 tolerances | Software behavior and reproduction in the same dependency environment |
 | Public-run observations | Recounted/recalculated descriptive values from committed observations and summary; no fresh raw-pixel reprocessing | Traceable summaries of the retained public run |
-| Public eight-view p = .274, buffer/full-feature sensitivity | Retained earlier reported results; complete experiment tables absent | Historical sensitivity evidence with incomplete reproduction |
-| Historical BF2 backtest | Retained earlier results; detailed W1/W2 tables and full historical scenes absent | Retrospective reported evidence, not independently rerun validation |
+| Public eight-view p = .274, buffer/full-feature sensitivity | Retained earlier reported results; complete experiment tables absent | Historical sensitivity results with incomplete reproduction |
+| Historical BF2 backtest | Retained earlier results; detailed W1/W2 tables and full historical scenes absent | Retrospective reported results, not independently rerun validation |
 | Annual-constrained exercise | Reran the separate fit | Conditional annual-constrained scenario; no independent monthly validation |
 | Charts and PDF | Checked deterministic new plots, original figure hashes and rendered layout | Artifact integrity and readability |
 
@@ -102,7 +102,7 @@ The 11-table clean comparison does not include a numerical JSON change-point com
 3. Separate training sites/periods from the held-out plant. Fit any seasonal corrections, emission models, thresholds and industrial calibration using training data only. Freeze the pipeline before evaluating the held-out plant; do not select features using its event date.
 4. Compare quantity MAE and bias with transparent production baselines using identical periods and unit boundaries. Compare event precision/recall, false alerts per site-month and causal detection delay, with coverage and uncertainty. Report interval-censored event labels honestly. Agree operational acceptance criteria before inspecting test outcomes.
 
-Evidence: [scientific QA](SCIENTIFIC_QA.md), [clean reproduction](review/clean_reproduction.json), [historical backtest scope](backtest/RESULTS.md).
+References: [scientific QA](SCIENTIFIC_QA.md), [clean reproduction](review/clean_reproduction.json), [historical backtest scope](backtest/RESULTS.md).
 
 ## Ten-minute mock interview
 

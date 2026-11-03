@@ -126,15 +126,15 @@ Those three tests also define how I would evaluate the method at another plant.
 
 ## 15 · Transfer · 16:05–16:55
 
-Follow the arrows. Select comparable BF–BOF plants, verify their assets, process imagery consistently, test the indicators and controls, calibrate with production records, then validate across held-out sites.
+Reserve the test plant before calibration, then read the workflow from left to right. First, prepare verified site inputs and a consistently screened activity series. Second, use training plants and their production/process records to calibrate the load mapping and detection rules, then freeze the method. Third, evaluate the reserved plant using monthly tonnage error, false alerts and event-detection delay, with missing-data coverage.
 
-The extraction and daily accounting can be reused. Footprints, capacity definitions and activity-to-load relationships need evidence at each site. EAF and DRI processes require different indicators and production mappings.
+This is a proposed test protocol. The extraction and daily calculations are reusable; cross-site accuracy has not been measured. EAF and DRI need different indicators and production mappings.
 
 ## 16 · Closing · 16:55–17:40
 
 This study produced a quality-screened satellite activity indicator, an analyzed candidate change near BF1, and an auditable daily production model. Under the stated industrial inputs, its July–December scenario totals about 1.16 million tonnes. The sensitivity analysis identifies BF2 load as the largest driver within the tested bounds.
 
-The imagery provides evidence of an activity change consistent with the reported September event. Monthly site records are needed to measure tonnage accuracy; event and non-event tests are needed to evaluate alerts.
+The imagery shows an activity change consistent with the reported September event. Monthly site records are needed to measure tonnage accuracy; event and non-event tests are needed to evaluate alerts.
 
 “Heat can roughly date a furnace change. The tonnes came from assumed loads; the imagery only set the date.”
 
