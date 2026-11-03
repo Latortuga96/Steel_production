@@ -2,6 +2,8 @@
 
 Main slides 1–16. Appendix anchors identify supporting evidence; page numbers are listed in FIGURE_INVENTORY.md. All answers distinguish observed radiometry from assumed industrial output.
 
+For the six scientific objections in the latest review, use the [detailed defense guide](DEFENSE_GUIDE.md) and [French memory sheet](DEFENSE_CHEAT_SHEET.md). They include radiance/product-level distinctions, the HMM mechanism and exact reproduction scope.
+
 1. **How close is 1.16 Mt to reality?** We cannot measure the error without monthly site production records. The 1.16 Mt result depends on the stated assumptions. Annual compatibility is a weak plausibility check. Main 9, 11; G3.
 
 2. **What does the satellite add if loads determine tonnes?** It suggests a transition date and distinguishes activity behaviour across furnaces. It does not supply utilization, scrap or yield. Main 5, 8–10.
@@ -12,7 +14,7 @@ Main slides 1–16. Appendix anchors identify supporting evidence; page numbers 
 
 5. **Why not divide annual production by two?** That assumes equal production across semesters despite furnace events. The difference between 1.16 and 1.20 Mt is not a prediction error. Main 2, 11; G2–G3.
 
-6. **Why SWIR?** Hot surfaces can contribute strongly in these bands. But L2A values combine reflected solar radiation, possible thermal emission and processing effects. They are not calibrated temperature. Main 6; B1.
+6. **Why SWIR contrast rather than TOA radiance?** The supplied L2A data support an exploratory local contrast, with no demonstrated advantage over radiance. Reflected sunlight, possible thermal emission and processing effects contribute. L1C contains TOA reflectance and metadata for radiance conversion; L2A is surface reflectance. Compare matched products against independent labels before choosing a physical model. Main 6; B1; defense guide question 1.
 
 7. **What is the exact indicator?** Mean of the three largest target B12−B11 values minus the background-ring median. Target extends 40 m beyond the footprint; background is an 80–180 m ring with exclusions. Main 6; B2–B3.
 
@@ -30,9 +32,9 @@ Main slides 1–16. Appendix anchors identify supporting evidence; page numbers 
 
 14. **What about the October BF1 event?** The 14 October observation remains in the chart. It could reflect hot-material handling, contamination or other activity; the scene is cloudy and has possible saturation. BF1 cannot be described as optically dark throughout the period after the split. Main 4–5; C1.
 
-15. **Why not use the HMM operating probability directly?** The optical hot-state probability remains high and does not track the assumed operating regimes. Treating it as operation yields roughly 1.63 Mt, which shows how much the assumed mapping affects output. E2–E3; C5.
+15. **Why does the HMM stay high without hot pixels?** It uses a continuous normalized contrast, not the binary hot-pixel count. Fixed emissions can favor the high state even at moderate positive scores; persistence and future observations in retrospective smoothing also affect it. Its probabilities are uncalibrated against operation. Using them as operation yields roughly 1.63 Mt, showing mapping sensitivity. E2–E3; C5; defense guide question 4.
 
-16. **Do the control results undermine the method?** They weaken specificity: vegetated controls also show statistically detectable shifts. Their smaller amplitude does not establish a false-alarm rate. Test non-event periods and matched controls prospectively. Main 7, 13; C1, C7.
+16. **Why are the controls more significant?** Rank-based scores measure separation, not physical amplitude. Small regular shifts can score above larger intermittent changes. Each area's test selects its own best date; control splits are in November. Specificity remains unresolved. Calibrate the full procedure on non-event periods and matched industrial controls, then test it prospectively. Main 7, 13; C1, C7; defense guide question 2.
 
 17. **How is hot metal converted into crude steel?** Divide hot metal by one minus scrap's fraction of total metallic charge, then multiply by metallic yield. Combine furnace contributions before the daily site cap. Main 8; D2, D6.
 

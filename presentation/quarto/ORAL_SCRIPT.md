@@ -124,6 +124,8 @@ Thank you. I can go into the extraction masks, control results, daily calculatio
 
 ## Short answers to rehearse
 
+Use the [scientific defense guide](DEFENSE_GUIDE.md) for the six likely objections and follow-up questions. The [French memory sheet](DEFENSE_CHEAT_SHEET.md) summarizes the numbers and limits. Rehearse the ten-minute interview after the main talk.
+
 **Why 75%?** “It is a scenario assumption. The image intensity does not identify absolute load. I vary it between the documented 55% and 90% inputs, and I would use operator records to calibrate it.”
 
 **Is the change significant?** “Not established: the project p-values are 0.056 and 0.122 for the two block lengths, and the controls also change.”

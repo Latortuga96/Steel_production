@@ -11,6 +11,8 @@ English scientific presentation: **16 main slides and 40 technical appendix slid
 | `slides-preview.pdf` | Final complete presentation |
 | `presenter_notes.md`, `notes_presentateur.md` | English notes, including caveats and transitions |
 | `questions_jury.md` | 27 interview questions and suggested answers |
+| `DEFENSE_GUIDE.md` | Six scientific objections: spoken English answers, technical follow-ups, source/code references and reproduction scope |
+| `DEFENSE_CHEAT_SHEET.md` | French memory sheet with numbers, limits and short answers |
 | `ORAL_SCRIPT.md` | English rehearsal script with a 17-minute schedule and focused answers for slides 7–10 |
 | `EDITORIAL_REVIEW.md` | No-ai-slop copy edits and the five targeted feedback corrections |
 | `review/main-contact-sheet.png` | All 16 main slides |
