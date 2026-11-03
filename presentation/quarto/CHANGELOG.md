@@ -31,3 +31,11 @@ Added main slide 6, “From Satellite Observations to Steel Production Scenarios
 ## Two-branch methodology refinement
 
 Replaced only main slide 6 with separate observational/inference and industrial-assumption branches converging into the daily mass balance. The date selects the assumed BF1 load regime; it does not predict load magnitude. The slide labels the output as modeled and conditional and names monthly aggregation. No model inputs, calculations, totals or other slide bodies changed. The 57-page PDF and slide-6 preview were rebuilt and inspected; the existing appendix D1 remains intact.
+
+## Slide 6 design and writing pass
+
+Recomposed the workflow as two input blocks on the left, an explicit daily calculation in the centre and the conditional total on the right. Blue marks observations, purple the inferred date, orange the assumptions. Orthogonal vector connectors merge the two inputs. The central model shows load-regime selection, conversion and daily site capping; monthly aggregation connects it to the unchanged 1.16 Mt total.
+
+Applied the no-ai-slop skill to the slide and its speaker notes: shortened the title, removed the repeated closing summary, used concrete process verbs and retained the specific scientific qualifications. The scientific-writing skill was not found among available or local skills; a direct scientific review checked product level, candidate-date uncertainty, assumed loads, conversion order, aggregation and the absence of monthly ground truth. No new findings, inputs or calculations were introduced. The complete edited slide is in slides.qmd and its preview is review/slides/slide-06.png.
+
+Writing checks passed: preserved meaning and numbers; no promotional claims, filler, invented calibration or probability interpretation. Notes match the new spatial order. Only slide 6 was redesigned; appendix D1 and other slides remain unchanged.

@@ -4,5 +4,6 @@
   "modified_slide": 6,
   "all_other_source_slides_byte_identical": true,
   "max_differing_color_channels_per_other_page_at_72dpi": 0,
-  "interpretation": "All other source slides and their PDF rasterizations at 72 dpi are unchanged."
+  "no_ai_slop": "Slide and notes edited and checked against skill eval",
+  "scientific_writing_skill": "Unavailable; direct review against implementation and documented assumptions completed"
 }

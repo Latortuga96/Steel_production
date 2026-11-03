@@ -40,7 +40,7 @@ The supplied-image run gives different medians, 0.055 and 0.013, and has more us
 
 ## 6 · Methodology overview · 4:20–5:00
 
-The workflow combines two information streams. On the left, quality-screened Sentinel-2 imagery gives a local SWIR indicator and a candidate change date. On the right, capacities, operating loads, scrap, yield and the site ceiling are assumptions.
+The workflow combines two information streams. The upper-left block contains the quality-screened Sentinel-2 indicator and its inferred candidate change date. The lower-left block contains assumed capacities, operating loads, scrap, yield and the site ceiling. Both feed the daily calculation in the centre.
 
 They converge in a daily mass balance. The candidate date selects which assumed BF1 load applies each day; it does not estimate the load magnitude. BF2 load stays constant in the central scenario. We cap the combined daily output and aggregate it by month. The six-month total is the 1.16 Mt conditional scenario. Both timing and industrial assumptions affect that total.
 

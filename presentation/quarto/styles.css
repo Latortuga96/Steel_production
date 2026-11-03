@@ -890,26 +890,38 @@ body {
 .reveal .study-location img { width: 190px; height: 200px; object-fit: contain; }
 .reveal .study-location strong { display: block; font-size: 26px; margin: 20px 0; }
 .reveal .study-location p { font-size: 24px; }
-.reveal .method-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 130px; margin: 25px 70px 0; }
-.reveal .method-node { border-top: 2px solid var(--rule); padding-top: 9px; }
-.reveal .method-node h3 { font-size: 28px; margin: 7px 0 9px; }
-.reveal .method-node p { font-size: 24px; line-height: 1.35; margin: 0; }
-.reveal .method-node .evidence-label { font-size: 17px; }
-.reveal .method-observation { border-color: var(--cool); }
-.reveal .method-inference { border-color: var(--violet); }
-.reveal .method-inputs, .reveal .method-loads { border-color: var(--heat); }
-.reveal .method-branch-arrow { font-size: 28px; line-height: 1; text-align: center; color: var(--muted); margin: 8px 0; }
-.reveal .method-convergence { display: block; width: 100%; height: 42px; margin: 10px 0 0; }
-.reveal .method-calculation { text-align: center; }
-.reveal .method-modeled { color: var(--ink); font-size: 17px; letter-spacing: .08em; font-weight: 600; }
-.reveal .method-calculation h3 { font-size: 28px; margin: 5px 0 8px; }
-.reveal .method-calculation p { font-size: 24px; line-height: 1.35; margin: 0; }
-.reveal .method-output { text-align: center; }
-.reveal .method-output-arrow { display: block; font-size: 26px; line-height: 1; margin: 9px 0 3px; color: var(--ink); }
-.reveal .method-output p { display: flex; gap: 28px; align-items: center; justify-content: center; margin: 0; }
-.reveal .method-output strong { font: 600 64px var(--serif); color: var(--heat); }
-.reveal .method-output p > span { font-size: 21px; line-height: 1.5; text-align: left; color: var(--heat); }
-.reveal .slides .method-takeaway { border-top: 1px solid var(--rule); margin: 18px 0 0; padding-top: 12px; font-size: 24px; line-height: 1.35; text-align: center; }
+.reveal .workflow-canvas { display: grid; grid-template-columns: 490px 90px 425px 105px 1fr; align-items: center; margin-top: 48px; min-height: 520px; }
+.reveal .workflow-evidence { display: grid; gap: 26px; }
+.reveal .workflow-source { padding: 20px 24px; border-left: 4px solid; }
+.reveal .workflow-satellite { border-color: var(--cool); background: #edf1f4; }
+.reveal .workflow-industry { border-color: var(--heat); background: #f5ede5; }
+.reveal .workflow-source .evidence-label { font-size: 17px; }
+.reveal .workflow-source h3 { font-size: 28px; margin: 8px 0 12px; }
+.reveal .workflow-source p { font-size: 24px; line-height: 1.4; margin: 0; }
+.reveal .workflow-date { margin-top: 17px; padding-top: 14px; border-top: 1px solid #cdd6df; }
+.reveal .workflow-date .evidence-label { display: block; margin-bottom: 7px; }
+.reveal .workflow-date strong { font-size: 24px; display: block; margin-bottom: 6px; }
+.reveal .workflow-date p { font-size: 21px; }
+.reveal .workflow-loads { font-size: 22px; line-height: 1.4; margin-top: 15px; }
+.reveal .workflow-merge { display: block; width: 90px; height: 520px; }
+.reveal .workflow-model { align-self: stretch; margin: 27px 0; padding: 24px 23px; background: #14213d; color: #fffdf8; }
+.reveal .workflow-model-label { display: block; font-size: 17px; color: #d4d9e4; letter-spacing: .05em; }
+.reveal .workflow-model h3 { color: #fffdf8; font-size: 29px; margin: 15px 0 25px; }
+.reveal .workflow-model ol { list-style: none; margin: 0; padding: 0; counter-reset: model-step; }
+.reveal .workflow-model li { counter-increment: model-step; position: relative; padding: 0 0 22px 36px; margin: 0; }
+.reveal .workflow-model li::before { content: counter(model-step, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-size: 17px; color: #f4a778; }
+.reveal .workflow-model li strong { display: block; color: #fffdf8; font-size: 25px; margin-bottom: 8px; }
+.reveal .workflow-model li span { display: block; color: #e0e3ea; font-size: 23px; line-height: 1.4; }
+.reveal .workflow-model li:last-child { padding-bottom: 0; }
+.reveal .workflow-sum { padding: 0 12px; text-align: center; }
+.reveal .workflow-sum span { display: block; font-size: 18px; line-height: 1.4; margin-bottom: 13px; }
+.reveal .workflow-sum svg { display: block; width: 100%; height: 24px; }
+.reveal .workflow-total { padding-left: 18px; }
+.reveal .workflow-total-label { color: var(--heat); display: block; font-size: 18px; line-height: 1.5; letter-spacing: .05em; }
+.reveal .workflow-total > strong { display: block; font: 600 92px/1.1 var(--serif); color: var(--heat); margin: 12px 0 22px; }
+.reveal .workflow-total > strong span { display: block; font-size: 46px; }
+.reveal .workflow-total p { font-size: 25px; line-height: 1.5; margin: 0; }
+.reveal .slides .workflow-caveat { font-size: 23px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 19px; margin-top: 28px; }
 .reveal .extraction-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 46px; align-items: center; }
 .reveal .extraction-copy p { font-size: 27px; }
 .reveal .extraction-copy .proxy-equation { color: var(--ink); font-size: 28px; font-weight: 600; padding: 22px 0; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }

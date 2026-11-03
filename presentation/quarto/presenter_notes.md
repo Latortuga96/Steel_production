@@ -42,15 +42,15 @@ The public-rerun chart shows BF1 median 0.096 to 0.014, BF2 0.301 to 0.205 at th
 
 Transition: explain exactly what was measured.
 
-## 6. From Satellite Observations to Steel Production Scenarios {.final-main .method-overview}
+## 6. From satellite evidence to a production scenario {.final-main .method-overview}
 
-Methodology overview · 40 seconds. Follow the two information streams. On the left, quality-screened Sentinel-2 radiometry provides a background-adjusted SWIR indicator. The change scan, BIC and block permutations suggest a candidate activity-change date near 5 September; mask and feature sensitivity remain unresolved. This is not a validated furnace shutdown date.
+Methodology overview · 40 seconds. Start with the two inputs on the left. The upper block contains measured Sentinel-2 radiometry and the candidate change timing inferred from its SWIR series. The date near 5 September remains uncertain; sensitivity to masks and features and the control results prevent a validated shutdown claim.
 
-On the right, capacities, scrap, yield, the daily site ceiling and the operating loads are analyst inputs. BF1 has assumed before/after regimes; BF2 load stays constant in the central scenario. The satellite does not predict these load magnitudes.
+The lower block contains assumed capacities, operating loads, scrap, yield and the daily site ceiling. BF1 has before/after load regimes; BF2 load stays constant in the central scenario. These loads were not estimated from the satellite signal.
 
-Both streams enter the daily mass balance. The candidate date selects which assumed BF1 load applies on each day. Thus timing also affects the total, but does not calibrate the load. Convert hot metal to metallic charge including scrap, apply crude-steel yield, cap combined daily site output and sum the days into monthly results. The modeled H2 total is the unchanged 1.16 Mt conditional scenario, not independently validated output. Formulas and sensitivity follow in the detailed slides.
+Follow both connections into the central daily calculation. The candidate date selects BF1's assumed load regime. The model converts hot metal into charge including scrap, applies metallic yield, combines furnace contributions and caps site output each day. Monthly aggregation gives the six-month total of 1.16 Mt at the right. Both timing and industrial assumptions affect this conditional result. Monthly production accuracy is unknown.
 
-Transition: start with how the SWIR indicator is extracted.
+Transition: explain how the SWIR indicator is extracted.
 
 ## 7. Measuring SWIR activity around each furnace {.final-main}
 
