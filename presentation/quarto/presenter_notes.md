@@ -62,7 +62,7 @@ The masks shown are calculated on the supplied reference grid, then reprojected 
 
 L2A products express surface reflectance; hot-target emission can contaminate reflectance-like values. No radiometric calibration turns this indicator into physical temperature or load. Transition: collect one indicator value per usable date, then scan the series for a change.
 
-## 8. Locating BF1’s activity change in the SWIR series {.final-main}
+## 8. A rank-based scan suggests a BF1 change around 5 September {.final-main}
 
 Change timing · 75 seconds. Connect this slide to the previous extraction: each usable acquisition supplies one background-adjusted SWIR contrast. The chart uses the supplied-image BF1 series only, 57 observations. Slide 5 showed the public-run radiometric series; the two runs and their values remain separate.
 

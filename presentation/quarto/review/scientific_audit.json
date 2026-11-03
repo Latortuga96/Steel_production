@@ -229,7 +229,7 @@
         8
       ],
       "status": "new deterministic calculation / plot",
-      "sha256": "07854902d736273d6396e547f9f3febdee748dda14b8ea61015d621b4eef1bf3"
+      "sha256": "7de609593522babcf838a9784d75f2ad8b61b1a821163c572930e952b9627b48"
     },
     {
       "figure": "figures/final/activity_timeseries.svg",
@@ -302,6 +302,6 @@
       "sha256": "912e3ec15ac1c3e098dc08958a3c3a2d51ab5e420724cc3dbdd1e64c8ecfc57b"
     }
   ],
-  "final_pdf_sha256": "e682e55983e7b50ca7b33faf251dd154ffd683bd133f5e56de4fc1da0132e316",
+  "final_pdf_sha256": "151138cd48407e250a42fa11436d81912087ecc096ec9b26fe545779c92cff83",
   "visual_review": "See SCIENTIFIC_QA.md; automated checks alone do not establish visual or scientific validity."
 }

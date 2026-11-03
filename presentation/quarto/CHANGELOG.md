@@ -71,3 +71,7 @@ Replaced the three text columns with an editable diagram: site inputs split into
 ## V8 review clarifications
 
 Slide 8 now names the rank/57 scale change and displays the unvalidated-detector qualification prominently. Slide 15 states that independent monthly production records are required and currently unavailable, with event/non-event evaluation as the fallback without them. Notes and defense material identify records to seek and describe training-only calibration in a repeated leave-one-plant-out experiment. No new analysis, result, figure or dataset was introduced.
+
+## Slide 8 projection readability
+
+Targeted hierarchy change only: short scan explanation at left, larger rank-series plot at right, prominent candidate-date panel and compact interpretation panel below. The plot labels normalized ranks versus raw proxy and uses thicker candidate/mean lines. Statistical values, candidate date, frozen observations and inference are unchanged. Diagnostics remain in appendix C7; no new figure or analysis was added.

@@ -1006,13 +1006,23 @@ body {
 .reveal .swir-why p { font-size: 23px; line-height: 1.4; margin: 0; }
 
 /* Trace the temporal inference from its input to the date used downstream. */
-.reveal .slides .change-input { font-size: 27px; margin: 10px 0 25px; }
-.reveal .change-explanation { display: grid; grid-template-columns: 405px 1fr; gap: 40px; align-items: start; }
-.reveal .change-steps h3 { font-size: 25px; margin: 16px 0 10px; color: var(--ink); }
-.reveal .change-steps h3:first-child { margin-top: 0; }
-.reveal .change-steps p { font-size: 24px; line-height: 1.35; margin: 0 0 18px; }
-.reveal .change-date { font: 600 42px var(--serif); color: var(--violet); display: block; margin: 5px 0 10px; }
-.reveal .slides .change-next { font-size: 27px; border-top: 1px solid var(--rule); padding-top: 15px; margin: 20px 0 15px; }
+.reveal .change-readable-layout { display: grid; grid-template-columns: 330px 1fr; gap: 42px; align-items: start; margin-top: 28px; }
+.reveal .change-method h3 { font-size: 28px; margin: 0 0 14px; }
+.reveal .change-method .change-source { font-size: 23px; line-height: 1.35; color: var(--muted); margin: 0 0 25px; }
+.reveal .change-method ol { list-style: none; counter-reset: scan-step; padding: 0; margin: 0; }
+.reveal .change-method li { counter-increment: scan-step; position: relative; padding-left: 32px; margin: 0 0 23px; }
+.reveal .change-method li::before { content: counter(scan-step); position: absolute; left: 0; color: var(--violet); font-size: 24px; font-weight: 600; }
+.reveal .change-method li strong { display: block; font-size: 25px; margin-bottom: 8px; }
+.reveal .change-method li span { display: block; font-size: 23px; line-height: 1.35; }
+.reveal .change-result-band { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; margin: 15px 0 20px; }
+.reveal .change-candidate { background: #f0edf5; border-left: 4px solid var(--violet); padding: 18px 23px; }
+.reveal .change-candidate > span { display: block; font-size: 17px; letter-spacing: .04em; color: var(--violet); }
+.reveal .change-candidate > strong { display: block; font: 600 43px var(--serif); color: var(--ink); margin: 10px 0; }
+.reveal .change-candidate p { font-size: 23px; margin: 0; }
+.reveal .change-interpretation { padding: 15px 0; }
+.reveal .change-interpretation h3 { font-size: 23px; margin: 0 0 8px; }
+.reveal .change-interpretation > strong { font-size: 27px; color: var(--ink); }
+.reveal .change-interpretation p { font-size: 23px; line-height: 1.4; margin: 10px 0 0; }
 .reveal .change-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; margin-top: 20px; }
 .reveal .change-secondary h3 { font-size: 24px; }
 .reveal .change-secondary p { font-size: 22px; line-height: 1.4; }

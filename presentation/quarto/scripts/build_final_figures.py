@@ -224,18 +224,18 @@ def change_explanation(observations, change):
     d["rank"] = d[change["feature"]].rank(method="average") / len(d)
     split = pd.Timestamp(change["change_date"])
     fig, ax = plt.subplots(figsize=(12.5, 5.6))
-    fig.subplots_adjust(left=.11, right=.98, bottom=.16, top=.83)
+    fig.subplots_adjust(left=.15, right=.98, bottom=.16, top=.83)
     ax.axvspan(d.date.min(), split, color=BF1, alpha=.06, lw=0)
     ax.axvspan(split, d.date.max(), color=BF2, alpha=.04, lw=0)
     ax.scatter(d.date, d["rank"], s=58, color=BF1, edgecolor=PAPER, linewidth=.8, zorder=3)
-    ax.axvline(split, color=TIMING, lw=2, linestyle="--", zorder=2)
+    ax.axvline(split, color=TIMING, lw=3.2, linestyle="--", zorder=2)
     for keep, lo, hi in [(d.date < split, d.date.min(), split), (d.date >= split, split, d.date.max())]:
-        ax.hlines(d.loc[keep,"rank"].mean(), lo, hi, color=INK, lw=2, zorder=4)
+        ax.hlines(d.loc[keep,"rank"].mean(), lo, hi, color=INK, lw=3, zorder=4)
     ax.text(.02, 1.17, "BF1 · supplied images · 57 usable dates", transform=ax.transAxes,
-            fontsize=23, weight="bold", color=INK)
+            fontsize=23, weight=600, color=INK)
     ax.annotate("5 Sep candidate", xy=(split, 1.01), xycoords=("data", "axes fraction"),
                 xytext=(12, 7), textcoords="offset points", color=TIMING, fontsize=19)
-    ax.set_ylabel("SWIR contrast rank", fontsize=21)
+    ax.set_ylabel("Ranked SWIR activity (0–1)\nnot raw proxy", fontsize=20)
     ax.set_ylim(-.03,1.05)
     ax.set_yticks([0,.5,1])
     ax.set_xlim(pd.Timestamp("2023-06-27"),pd.Timestamp("2024-01-02"))
@@ -243,7 +243,7 @@ def change_explanation(observations, change):
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     ax.tick_params(labelsize=20)
     style(ax)
-    ax.text(.01,-.23,"Dots: ranked observations. Lines: mean rank before / after the candidate.",
+    ax.text(.01,-.23,"Dots: ranked values · dark lines: before / after mean ranks.",
             transform=ax.transAxes, fontsize=17, color=MUTED)
     save(fig,"bf1_change_scan")
 

@@ -148,14 +148,14 @@ The masks shown are calculated on the supplied reference grid, then reprojected 
 L2A products express surface reflectance; hot-target emission can contaminate reflectance-like values. No radiometric calibration turns this indicator into physical temperature or load. Transition: collect one indicator value per usable date, then scan the series for a change.
 :::
 
-## Locating BF1’s activity change in the SWIR series {.final-main}
+## A rank-based scan suggests a BF1 change around 5 September {.final-main}
 
-<div class="evidence-labels"><span class="evidence-label inferred">INFERRED</span></div><p class="change-input">From slide 7: SWIR contrasts → <strong>normalized ranks (rank / 57)</strong>.</p>
-<div class="change-explanation"><div class="change-steps">
-<h3>1 · Rank the SWIR values</h3><p>Rank values from low to high, then divide by 57. This removes amplitude information.</p>
-<h3>2 · Scan possible dates</h3><p>Compare a before / after split with no change. Require ≥8 views per side.</p>
-<h3>3 · Keep the leading candidate</h3><strong class="change-date">≈5 September</strong><p>Between the 4 and 6 September views.</p>
-</div><div><img class="evidence-figure" src="figures/final/bf1_change_scan.svg" alt="Ranked supplied-image BF1 SWIR contrasts across July–December; the 5 September candidate separates the two fitted mean ranks" style="height:435px"></div></div><p class="change-next"><strong>Exploratory candidate; the shutdown detector is not validated.</strong></p><div class="evidence-caption">Next: the date selects an assumed BF1 load regime. Supplied run · ΔBIC = 9.2; block-permutation p = 0.056 / 0.122 (4 / 8 views). Significance is not established; controls also change. Public diagnostics: Appendix C7. <a href="#appendix-c-sensitivity">Technical detail ↗</a></div>
+<div class="change-readable-layout"><div class="change-method">
+<h3>How the scan works</h3><p class="change-source">Input: one SWIR contrast per usable date, from slide 7.</p>
+<ol><li><strong>Rank the values</strong><span>Reduce the influence of extremes; use rank / 57.</span></li><li><strong>Scan split dates</strong><span>Compare one change with no change; ≥8 views per side.</span></li><li><strong>Keep the leading split</strong><span>Select the best before / after separation.</span></li></ol>
+</div><div><img class="evidence-figure" src="figures/final/bf1_change_scan.svg" alt="BF1 ranked SWIR observations, not raw proxy values; thicker 5 September candidate line and before/after fitted mean ranks" style="height:450px"></div></div>
+<div class="change-result-band"><div class="change-candidate"><span>INFERRED · CANDIDATE CHANGE DATE</span><strong>≈5 September 2023</strong><p>Between the 4 and 6 September views</p></div><div class="change-interpretation"><h3>Interpretation</h3><strong>Not statistically established</strong><p>ΔBIC = 9.2 · p = 0.056 / 0.122 (4 / 8-view blocks)<br>Candidate only; controls also show changes.</p></div></div>
+<div class="evidence-caption">Next: the candidate date selects BF1’s assumed load regime. Control and sensitivity diagnostics: Appendix C7. <a href="#appendix-c-sensitivity">Technical detail ↗</a></div>
 
 ::: {.notes}
 Change timing · 75 seconds. Connect this slide to the previous extraction: each usable acquisition supplies one background-adjusted SWIR contrast. The chart uses the supplied-image BF1 series only, 57 observations. Slide 5 showed the public-run radiometric series; the two runs and their values remain separate.
