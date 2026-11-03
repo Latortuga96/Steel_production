@@ -6,7 +6,7 @@ M0,2023-07,central,254794.52054794517,,339726.02739726024,{},capacity-only assum
 M1,2023-07,high,390684.9315068494,351616.43835616455,390684.9315068493,"{""bf1"": 1.0, ""bf2"": 1.0}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-07,high,322739.7260273972,,339726.02739726024,{},capacity-only assumed utilization; no satellite inputs
 M1_split,2023-07,low,158821.91780821918,,,{},conditional higher/lower load at imagery-only split; not calibrated
-M1_split,2023-07,central,281772.7639000805,,,{},conditional higher/lower load at imagery-only split; not calibrated
+M1_split,2023-07,central,281772.7639000806,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1_split,2023-07,high,390684.9315068493,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1,2023-08,low,118972.55971065519,118972.55971065519,242054.79452054796,"{""bf1"": 0.7480750212051472, ""bf2"": 0.7499999255755204}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-08,low,169863.01369863012,,339726.02739726024,{},capacity-only assumed utilization; no satellite inputs
@@ -14,8 +14,8 @@ M1,2023-08,central,281512.39824885706,254559.08352290263,305753.4246575342,"{""b
 M0,2023-08,central,254794.52054794517,,339726.02739726024,{},capacity-only assumed utilization; no satellite inputs
 M1,2023-08,high,390684.9315068494,351616.43835616455,390684.9315068493,"{""bf1"": 1.0, ""bf2"": 1.0}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-08,high,322739.7260273972,,339726.02739726024,{},capacity-only assumed utilization; no satellite inputs
-M1_split,2023-08,low,110602.7397260274,,,{},conditional higher/lower load at imagery-only split; not calibrated
-M1_split,2023-08,central,281772.7639000805,,,{},conditional higher/lower load at imagery-only split; not calibrated
+M1_split,2023-08,low,110602.73972602742,,,{},conditional higher/lower load at imagery-only split; not calibrated
+M1_split,2023-08,central,281772.7639000806,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1_split,2023-08,high,390684.9315068493,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1,2023-09,low,111134.57686989855,111134.57686989855,234246.57534246577,"{""bf1"": 0.7201044476566285, ""bf2"": 0.7257024626053191}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-09,low,164383.56164383562,,328767.12328767125,{},capacity-only assumed utilization; no satellite inputs
@@ -24,7 +24,7 @@ M0,2023-09,central,246575.34246575343,,328767.12328767125,{},capacity-only assum
 M1,2023-09,high,378082.191780822,340273.9726027399,378082.19178082194,"{""bf1"": 1.0, ""bf2"": 1.0}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-09,high,312328.76712328766,,328767.12328767125,{},capacity-only assumed utilization; no satellite inputs
 M1_split,2023-09,low,81369.86301369863,,,{},conditional higher/lower load at imagery-only split; not calibrated
-M1_split,2023-09,central,159247.0588235294,,,{},conditional higher/lower load at imagery-only split; not calibrated
+M1_split,2023-09,central,159247.05882352943,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1_split,2023-09,high,378082.19178082194,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1,2023-10,low,114310.27500621282,114310.2750062128,242054.79452054796,"{""bf1"": 0.7458656607972834, ""bf2"": 0.6965146676675723}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-10,low,169863.01369863012,,339726.02739726024,{},capacity-only assumed utilization; no satellite inputs
@@ -32,8 +32,8 @@ M1,2023-10,central,273678.23573202535,247475.00039598034,305753.4246575342,"{""b
 M0,2023-10,central,254794.52054794517,,339726.02739726024,{},capacity-only assumed utilization; no satellite inputs
 M1,2023-10,high,390684.9315068494,351616.43835616455,390684.9315068493,"{""bf1"": 1.0, ""bf2"": 1.0}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-10,high,322739.7260273972,,339726.02739726024,{},capacity-only assumed utilization; no satellite inputs
-M1_split,2023-10,low,84082.19178082192,,,{},conditional higher/lower load at imagery-only split; not calibrated
-M1_split,2023-10,central,146521.83722804187,,,{},conditional higher/lower load at imagery-only split; not calibrated
+M1_split,2023-10,low,84082.19178082193,,,{},conditional higher/lower load at imagery-only split; not calibrated
+M1_split,2023-10,central,146521.83722804193,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1_split,2023-10,high,390684.9315068493,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1,2023-11,low,112703.6470740824,112703.6470740824,234246.57534246577,"{""bf1"": 0.7251480590086193, ""bf2"": 0.7405024385256742}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-11,low,164383.56164383562,,328767.12328767125,{},capacity-only assumed utilization; no satellite inputs
@@ -42,7 +42,7 @@ M0,2023-11,central,246575.34246575343,,328767.12328767125,{},capacity-only assum
 M1,2023-11,high,378082.191780822,340273.9726027399,378082.19178082194,"{""bf1"": 1.0, ""bf2"": 1.0}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-11,high,312328.76712328766,,328767.12328767125,{},capacity-only assumed utilization; no satellite inputs
 M1_split,2023-11,low,81369.86301369863,,,{},conditional higher/lower load at imagery-only split; not calibrated
-M1_split,2023-11,central,141795.32634971797,,,{},conditional higher/lower load at imagery-only split; not calibrated
+M1_split,2023-11,central,141795.326349718,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1_split,2023-11,high,378082.19178082194,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1,2023-12,low,109537.45537379934,109537.45537379934,242054.79452054796,"{""bf1"": 0.700495767350961, ""bf2"": 0.6800797223233153}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-12,low,169863.01369863012,,339726.02739726024,{},capacity-only assumed utilization; no satellite inputs
@@ -50,6 +50,6 @@ M1,2023-12,central,265226.45561329956,239832.43326734533,305753.4246575342,"{""b
 M0,2023-12,central,254794.52054794517,,339726.02739726024,{},capacity-only assumed utilization; no satellite inputs
 M1,2023-12,high,390684.9315068494,351616.43835616455,390684.9315068493,"{""bf1"": 1.0, ""bf2"": 1.0}",uncalibrated conditional optical-to-operating-state mapping
 M0,2023-12,high,322739.7260273972,,339726.02739726024,{},capacity-only assumed utilization; no satellite inputs
-M1_split,2023-12,low,84082.19178082192,,,{},conditional higher/lower load at imagery-only split; not calibrated
-M1_split,2023-12,central,146521.83722804187,,,{},conditional higher/lower load at imagery-only split; not calibrated
+M1_split,2023-12,low,84082.19178082193,,,{},conditional higher/lower load at imagery-only split; not calibrated
+M1_split,2023-12,central,146521.83722804193,,,{},conditional higher/lower load at imagery-only split; not calibrated
 M1_split,2023-12,high,390684.9315068493,,,{},conditional higher/lower load at imagery-only split; not calibrated

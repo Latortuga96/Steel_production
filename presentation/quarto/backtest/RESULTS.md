@@ -1,5 +1,14 @@
 # Backtest results (pre-registered in PREREGISTRATION.md, commit b5ac00a)
 
+## Verification status
+
+These are the results recorded on the Claude branch, not independently reproduced in the correction pass.
+The committed figure and this account are available, but the underlying W1/W2 run tables and
+`data/backtest_summary.json` / `data/backtest_observations.csv` were not committed.
+Archive those files and each run's `imagery_only_changes.json`, `observations.csv`, input inventory
+and configuration hashes before treating the numerical backtest as reproducible evidence.
+The current presentation explicitly labels this evidence as reported. It does not validate tonnes.
+
 Data: 109 public Sentinel-2 L2A acquisitions, 1 Oct 2022 – 30 Jun 2023, tile 31TFJ. Settings exactly as pre-registered.
 The `run` command stops at the production step (written for July–December 2023) after the change-detection
 outputs are saved; only those outputs are evaluated.

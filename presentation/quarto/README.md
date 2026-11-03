@@ -1,12 +1,14 @@
 # Quarto slides
 
-Scientific presentation of the project in English: a 27-slide main talk plus a 9-slide appendix, structured to answer the four questions of the technical-test brief, 16:9 (1600 × 900).
+Scientific presentation in English: a 22-slide main talk, 14 appendix slides and an appendix divider, structured around the four questions of the technical-test brief, 16:9 (1600 × 900).
 The story runs Introduction → Method → Data → Results → Discussion → Conclusion → Future work.
 Every number on a slide carries a tag that says how we know it: **Measured**, **Inferred** or **Assumed**.
 
 | File | Contents |
 |---|---|
 | `slides.qmd` | Slides and speaker notes (press `S` in the browser) |
+| `notes_presentateur.md` | French presenter notes for all 37 PDF pages, timings and cautions |
+| `questions_jury.md` | 24 likely questions, suggested answers and appendix references |
 | `styles.css` | Theme: colours, type and layout classes |
 | `figures/` | Charts (SVG), maps and Sentinel-2 image chips (JPG/PNG) |
 | `scripts/make_figures.py` | Rebuilds the charts from `outputs/`, `metadata/` and `data/` |
@@ -14,7 +16,7 @@ Every number on a slide carries a tag that says how we know it: **Measured**, **
 | `scripts/make_maps.py` | Builds the study-area maps and image chips from those crops |
 | `data/acquisitions.csv` | The 73 acquisition dates with scene cloud cover |
 | `data/public_rerun_*.{csv,json}` | Scene-level features, states and change results from the pipeline rerun on public data |
-| `data/annual_constrained.json`, `scripts/annual_constrained.py` | Optional band: common load fitted to the reported 2.4 Mt (1.08–1.26 Mt Jul–Dec) |
+| `data/annual_constrained.json`, `scripts/annual_constrained.py` | Optional band: common load fitted to the reported 2.4 Mt (1.07–1.37 Mt Jul–Dec) |
 | `backtest/` | Pre-registered backtest on the Dec 2022 / Apr 2023 BF2 events: plan, configs and results |
 | `scripts/backtest_summary.py`, `data/backtest_*` | Applies the pre-registered criteria and draws the backtest figure |
 | `slides-preview.pdf` | Preview export of the rendered deck |
@@ -52,6 +54,7 @@ change-detection outputs, which are all the backtest uses. Results: `backtest/RE
 Use Quarto 1.4 or later.
 
 ```sh
+python presentation/quarto/scripts/annual_constrained.py
 python presentation/quarto/scripts/make_figures.py   # optional: needs matplotlib
 quarto render presentation/quarto/slides.qmd         # writes slides.html
 quarto preview presentation/quarto/slides.qmd        # live preview
@@ -61,4 +64,12 @@ To export a PDF, open `slides.html?print-pdf` in Chrome and print to PDF.
 Fonts (Inter, Source Serif 4, JetBrains Mono) load from Google Fonts, so render and present with a network connection,
 or install the fonts locally.
 
-Fill in the placeholders on the title slide: `[Presenter name]`, `[Affiliation]`, `[Event]`, `[Date]`.
+The title slide is filled in. Update its date when scheduling the talk.
+
+## Correction and evidence scope
+
+- Primary model: imagery split → assumed loads → daily capped mass balance → monthly totals. The HMM is a separate rejected diagnostic.
+- Annual-fit band: 1.072–1.367 Mt, reproduced by `annual_constrained.py`; fixed yield/scrap, common load and selected event/capacity scenarios. It is not a confidence interval.
+- Backtest: reported results only; detailed W1/W2 run tables were absent. See the verification status in `backtest/RESULTS.md`.
+- Monitoring waits: run `python presentation/quarto/scripts/monitoring_waits.py` after the original analysis. The committed CSV includes all 184 start dates, including 28 right-censored starts; summary median 24.4 d, p90 32.4 d, maximum observed 34.4 d. This is time to gather eight views, not online alert latency.
+- Site-level operator measurements are needed to validate tonnes. National totals and shipping records are context.

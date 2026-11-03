@@ -755,3 +755,8 @@ body {
 .reveal .card:not(.heat):not(.cool):not(.violet):not(.qcard) { border-top: 4px solid transparent; }
 
 .reveal .compact .card { padding: 22px 30px; }
+
+/* Page numbers already identify printed slides; suppress the repeated footer. */
+@media print {
+  .reveal .footer { display: none !important; }
+}

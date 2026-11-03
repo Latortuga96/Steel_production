@@ -1,5 +1,8 @@
 # Scientific presentation
 
+Use **quarto/slides.qmd** and **quarto/slides-preview.pdf** for the current presentation.
+The 18-slide `project/` version below is an archived draft; its model description and interpretations are superseded.
+
 Source files of the 18-slide Slides-artifact version of the English presentation of the project
 (Introduction, Method, Data, Results, Discussion, Conclusion, Future work).
 

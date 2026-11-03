@@ -137,6 +137,16 @@ def test_invalid_physics_rejected(parameters):
         engineering_months(parameters, None)
 
 
+def test_ceiling_before_split_cannot_be_offset_by_later_spare_capacity(parameters):
+    parameters["steelshop_availability"] = 0.75
+    september = engineering_months(parameters, "2023-09-05").query("month == '2023-09'").iloc[0]
+    assert september.crude_steel_tonnes == pytest.approx(155765.99516518935)
+    assert september.steelshop_ceiling_binding
+    assert september.crude_steel_tonnes < min(
+        september.steel_from_charge_tonnes, september.steelshop_ceiling_tonnes
+    )
+
+
 def test_less_hot_metal_does_not_force_half_site_output(parameters):
     d = engineering_months(parameters, "2023-10-01")
     # Both September and November have 30 days, but residual BF1 and scrap matter.

@@ -56,7 +56,27 @@ def engineering_months(parameters, change_date, start="2023-07-01", end="2024-01
         shop_ceiling = (
             p["steelshop_crude_capacity_tpy"] / year_days * days * p["steelshop_availability"]
         )
-        crude = min(crude_from_charge, shop_ceiling)
+        # Cap each regime separately: spare capacity after the split cannot
+        # recover upstream metal lost to the ceiling before the split.
+        conversion = p["metallic_to_crude_yield"] / (1 - p["scrap_fraction_of_metallic_charge"])
+        daily_ceiling = shop_ceiling / days
+        before = (
+            (
+                p["bf1_hot_metal_capacity_tpy"] * p["bf1_utilization_before"]
+                + p["bf2_hot_metal_capacity_tpy"] * p["bf2_utilization"]
+            )
+            / year_days
+            * conversion
+        )
+        after = (
+            (
+                p["bf1_hot_metal_capacity_tpy"] * p["bf1_utilization_after"]
+                + p["bf2_hot_metal_capacity_tpy"] * p["bf2_utilization"]
+            )
+            / year_days
+            * conversion
+        )
+        crude = high_days * min(before, daily_ceiling) + low_days * min(after, daily_ceiling)
         # If the downstream ceiling binds, excess iron is not claimed as steel output.
         rows.append(
             {
@@ -70,7 +90,7 @@ def engineering_months(parameters, change_date, start="2023-07-01", end="2024-01
                 "steel_from_charge_tonnes": crude_from_charge,
                 "steelshop_ceiling_tonnes": shop_ceiling,
                 "crude_steel_tonnes": crude,
-                "steelshop_ceiling_binding": bool(shop_ceiling < crude_from_charge),
+                "steelshop_ceiling_binding": bool(crude < crude_from_charge - 1e-7),
             }
         )
     return pd.DataFrame(rows)
