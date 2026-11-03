@@ -286,7 +286,7 @@
       "generator": "scripts/build_final_figures.py:435 (qa_timeline)",
       "inputs": "Frozen supplied-run observations and scene_qa.csv; no public QA pooling",
       "pages": [
-        13
+        22
       ],
       "status": "new deterministic calculation / plot",
       "sha256": "ace303e135d7c4beab9cb3839dc1d9e90e295fb94dbf7c6f892492b04e79c6ab"
@@ -312,6 +312,6 @@
       "sha256": "912e3ec15ac1c3e098dc08958a3c3a2d51ab5e420724cc3dbdd1e64c8ecfc57b"
     }
   ],
-  "final_pdf_sha256": "0066f65857bbc0fe1c3eafc306388ece248e798d816283195ea61246cb709ca4",
+  "final_pdf_sha256": "59aa2b6890693a12ca53cfa15aefb2a3759ff734ef6f95a2cff0d9ad6295d938",
   "visual_review": "See SCIENTIFIC_QA.md; automated checks alone do not establish visual or scientific validity."
 }

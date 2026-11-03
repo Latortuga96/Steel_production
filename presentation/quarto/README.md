@@ -59,3 +59,5 @@ The historical BF2 backtest remains a reported result: detailed W1/W2 tables and
 Original chart/map scripts remain in `scripts/`: `make_figures.py`, `make_main_activity.py`, `make_maps.py`, `make_cover_image.py`, `backtest_summary.py` and `fetch_public_s2.py`. Rebuilding these optional legacy assets can change historical figure files; the final build deliberately retains them unchanged. Historical fetching/backtest instructions are preserved in `archive/previous_readme.md`.
 
 Main slide 10 annotates September’s four pre-switch and 26 post-switch days. Main slide 11 shows the five largest one-input sensitivity spans; the complete ten-input tornado is retained in appendix E7. Total PDF length is 58 pages.
+
+Slides 12–14 separate annual reporting context, observation availability versus detector latency, and the three validation tests. The complete supplied-image acquisition QA timeline is in appendix A4.

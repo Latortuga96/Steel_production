@@ -366,59 +366,52 @@ Purple varies the candidate date only, between 12 August and 14 September from t
 )
 
 add(
-    "Annual reporting puts the scenario in context",
-    labels("REPORTED", "ASSUMED", "INFERRED")
-    + """
-<div class="annual-comparison"><div><strong>2.40 Mt</strong><span>REPORTED · full-year 2023<br>Méditerranée reporting unit [1]</span></div><div><strong>1.16 Mt</strong><span>SCENARIO · July–December<br>Fos-sur-Mer study</span></div><div><strong>1.24 Mt</strong><span>IMPLIED · January–June<br>only if reporting boundaries match</span></div></div>
-<p class="main-takeaway">An annual total cannot validate six monthly estimates.</p>
-<p>The reported and modeled site boundaries may differ. The 4.0 Mt/year capacity reference dates from 2025; its exact 2023 value is unverified [5].</p>
-"""
-    + caption(
-        "Monthly site records are unavailable. The annual total provides context and was not used to fit the primary scenario.",
-        "appendix-g",
-    ),
-    """Plausibility · 55 seconds. Identify 2.4 Mt as the published reporting-unit total. It gives no monthly ground truth. Subtraction gives 1.242 Mt for H1 only if boundaries match. The primary model was not scaled to force annual agreement. The conditional annual-fit experiment is a separate exercise with a separate range.
-
-Even an exact annual match would allow many incompatible monthly trajectories. Source [1] is the 2023 corporate annual report, pages 97 and 99. The 2025 industrial dossier [5] supplies a later 4 Mt/year reference; it cannot prove the precise 2023 BOF capacity. No 2024 estimates or unverified benchmarks are introduced. Transition: use the acquisition record to assess the available monitoring cadence.""",
-)
-
-add(
-    "57 usable observations show the available monitoring cadence",
-    labels("MEASURED")
-    + image(
-        "final/acquisition_qa_timeline.svg",
-        430,
-        "All 73 supplied acquisitions with furnace QA outcomes, monthly usable counts and the longest gap",
-    )
-    + """
-<div class="cadence-line"><strong>57/73 joint usable</strong><span>3 d median gap</span><span>5 d 90th percentile</span><span>10 d maximum</span></div>
-<p>The split scan needs <strong>≥8 usable views on each side</strong>. Collecting eight future views takes ≈3.5 weeks at the observed median. Alert delay has not been tested.</p>
-"""
-    + caption(
-        "Project run · 14 cloud-related rejections and 2 other QA/missing dates. Public rerun: 50 joint dates. Historical backtest: gaps up to 22 days. We propose weekly indicator updates. Reliable weekly shutdown alerts still need testing.",
-        "appendix-a",
-    ),
-    """Monitoring · 65 seconds. Read acquired versus both-pass rows to distinguish orbit visits from usable observations. The monthly counts are 13, 10, 10, 9, 7 and 8. The 14 cloud-related rejected dates have cloud/bright-cloud contamination in target QA; two other dates fail other QA or coverage. Scene-wide cloud cover alone is not the acceptance rule.
-
-Project-run usable gaps have median 3.007 days, 90th percentile 5.000 days and maximum 10.001 days. The public rerun has 50 joint dates; the longer reported backtest experienced a 22-day gap. The retrospective one-change method needs at least eight points each side, with an observed median future collection time of 24.4 days for eight views. This is not an operational latency distribution: there is no validated sequential alerting algorithm here.
-
-Propose weekly activity review with stale-data flags and monthly scenario updates, while separately developing and evaluating false-alarm and detection-delay behaviour. Transition: turn the quantity, observability and detection gaps into three testable priorities.""",
-)
-
-add(
-    "Three priorities for validating production estimates",
+    "Comparing the scenario with annual reporting",
     """
-<table class="mitigation-table"><thead><tr><th>Limitation</th><th>Consequence</th><th>How to address it</th></tr></thead><tbody>
-<tr><td>No monthly production labels</td><td>Tonnage errors cannot be measured.</td><td>Obtain site records; evaluate held-out months and sites.</td></tr>
-<tr><td>SWIR activity is not throughput</td><td>Loads, downtime, scrap and yield remain assumed.</td><td>Calibrate against process records; combine complementary sensors.</td></tr>
-<tr><td>False alarms are uncalibrated</td><td>Control shifts and feature selection weaken date certainty.</td><td>Use non-event periods, matched controls and prospective alert tests.</td></tr>
-</tbody></table>
-<p class="main-takeaway">Clouds, seasonality, 20 m mixing and hot-material handling further limit interpretation.</p>
+<div class="annual-two-values"><div><span>REPORTED · FULL YEAR 2023</span><strong>2.40 Mt</strong><p>Méditerranée reporting unit [1]</p></div><div><span>MODELED · JULY–DECEMBER 2023</span><strong>1.16 Mt</strong><p>Fos-sur-Mer conditional scenario</p></div></div>
+<div class="annual-residual"><strong>Conditional residual: 2.40 − 1.16 = 1.24 Mt for January–June</strong><p>Only if reporting boundaries match. This is subtraction, not an independent estimate.</p></div>
+<p class="annual-reading">The published total provides reporting context.<br><strong>It cannot establish monthly production accuracy.</strong></p>
 """
-    + caption("Proposed tests; no validation results are available yet.", "appendix-f"),
-    """Validation priorities · 60 seconds. Prioritize missing ground truth, the physical gap between SWIR and tonnage, and uncalibrated detection specificity. Each one needs a different experiment: industrial labels for quantity error, process calibration for observability, and event/non-event tests for detection.
+    + caption("The reported and modeled boundaries may differ. The primary scenario was not fitted to the annual total. Monthly site production records remain unavailable.", "appendix-g-plausibility"),
+    """Annual comparison · 55 seconds. There are two different quantities at the top: a published full-year reporting-unit total and our modeled six-month site scenario. Their reporting boundaries have not been shown to match. The comparison therefore supplies context, not a verified reconciliation.
 
-Clouds remove observations, seasonal sun angles change reflected radiance, and 20 m pixels mix assets. Slag or other hot-material handling can also produce a signal without ongoing furnace production. Night-time thermal, higher-resolution imagery, SAR and plume observations each need validation against the process being monitored. Full constraints and prior approaches remain in Appendices F and G. Transition: apply those tests at another BF–BOF plant.""",
+The smaller residual is just 2.40 minus the rounded 1.16: approximately 1.24 Mt for January–June, conditional on common boundaries. It is not an independent H1 estimate. Even an exact annual match could hide large monthly errors. The primary model was not fitted to the annual total; the annual-constrained experiment is separate.
+
+The later 4.0 Mt/year capacity reference dates from 2025, not a verified exact 2023 rating. Those source details remain in Appendix G3. Transition: quantity accuracy is one requirement; monitoring also depends on when usable observations arrive.""",
+)
+
+add(
+    "Observation availability and detection delay",
+    """
+<h3 class="monitor-section-heading">Observation availability · supplied images, July–December 2023</h3>
+<div class="monitor-kpis"><div><strong>57/73</strong><span>dates usable for both furnaces</span></div><div><strong>3 days</strong><span>median gap between usable dates</span></div><div><strong>10 days</strong><span>maximum usable gap in this period</span></div></div>
+<div class="monitor-detection"><h3>Detection in the current retrospective method</h3><div><p><strong>≥8 usable views on each side</strong><br>Required by this single-change scan.</p><p><strong>≈3.5 weeks to collect 8 future views</strong><br>Observed median collection time, not alert delay.</p></div></div>
+<p class="monitor-conclusion">Weekly indicator review is a proposal.<br><strong>Reliable alert latency has not been measured.</strong></p>
+"""
+    + caption("Cadence describes the observations; latency describes a detection system. The eight-view rule belongs to this offline test, not all possible detectors. Complete acquisition QA: Appendix A4.", "appendix-a-frequency"),
+    """Monitoring cadence · 65 seconds. After the annual comparison, introduce the second operational question: whether usable observations arrive often enough for activity monitoring. Read only the three availability figures first. Of 73 supplied acquisitions, 57 pass joint furnace QA; usable gaps have a median of 3.007 days and a maximum of 10.001 days. These describe this collection, not guaranteed future coverage. The complete timeline is in Appendix A4.
+
+Now separate data availability from detection. Our offline single-change scan requires at least eight observations on each side of a split. Eight future views take a median 24.4 days among eligible starts, about 3.5 weeks. This is collection time, not a measured alert latency. Other causal detectors could have different requirements; their false alerts, missed events and delays would need testing.
+
+Weekly indicator review is a proposal with data-age/QA flags, not a validated weekly shutdown-alert service. Transition: the uncertainty in quantity and the untested alert behaviour lead to three separate validation tests.""",
+)
+
+add(
+    "Testing activity detection, load assumptions and monthly output",
+    """
+<div class="validation-tests">
+<div class="validation-test validation-activity"><span>01 · ACTIVITY CHANGE</span><h3>Test the detector</h3><p class="validation-current"><strong>Current result</strong>BF1 SWIR decline and an early-September change candidate.</p><p><strong>Required data</strong>Dated events, non-event periods and matched industrial controls.</p><div class="validation-metric">Measure false alerts,<br>event recall and delay.</div></div>
+<div class="validation-test validation-loads"><span>02 · INDUSTRIAL LOADS</span><h3>Calibrate the mapping</h3><p class="validation-current"><strong>Current model</strong>Furnace loads, scrap and yield are assumed.</p><p><strong>Required data</strong>Plant process records linked to the satellite observations.</p><div class="validation-metric">Test the activity-to-load<br>mapping on held-out data.</div></div>
+<div class="validation-test validation-tonnes"><span>03 · MONTHLY TONNAGE</span><h3>Measure prediction error</h3><p class="validation-current"><strong>Current result</strong>Conditional 1.16 Mt scenario; no monthly site ground truth.</p><p><strong>Required data</strong>Independent monthly production with matching site boundaries.</p><div class="validation-metric">Measure held-out MAE,<br>RMSE and bias.</div></div>
+</div>
+<p class="validation-next">Next: keep a plant out of calibration and evaluate these tests there.</p>
+"""
+    + caption("Proposed tests, not completed validations. Clouds, seasonality, mixed pixels and hot-material handling remain potential confounders.", "appendix-f"),
+    """Validation plan · 60 seconds. Link each test to the preceding results. First, the SWIR decline and candidate date require independent event/non-event logs and matched controls; evaluate event recall, false alerts and causal detection delay. Month-only event labels constrain date accuracy and delay claims.
+
+Second, the load assumptions require production/process measurements to test whether activity can identify utilization and other industrial inputs. A fitted mapping is not automatically transferable; evaluate it on held-out periods and sites. Scrap and metallic yield may need independent process records rather than inference from SWIR alone.
+
+Third, the 1.16 Mt scenario requires independent monthly production records with matching reporting boundaries. Compare held-out MAE, RMSE and bias with transparent baselines. These are three different validation questions, not results already established by the code checks. Transition: the next slide shows how to reserve an entire plant for that evaluation.""",
 )
 
 add(
@@ -587,11 +580,14 @@ reuse(
     "appendix-a-coverage",
     "Joint usable dates are 57 of 73, distributed 13/10/10/9/7/8 across months. A rejected target observation does not imply the furnace was off.",
 )
-reuse(
-    15,
-    "A4",
+appendix(
+    "A4 · Acquisition QA and offline collection time",
+    image("final/acquisition_qa_timeline.svg", 430,
+          "Complete supplied-image acquisition QA timeline with all 73 acquisitions, per-furnace acceptance and the longest gap")
+    + '<div class="qa-appendix-facts"><p><strong>Supplied collection</strong><br>57/73 joint usable · gap median 3.007 d<br>90th percentile 5.000 d · maximum 10.001 d</p><p><strong>Eight future usable views</strong><br>24.4 d median collection time at eligible starts<br>Not a measured alert delay</p></div>'
+    + caption("14 cloud-related rejected dates; 2 other QA/missing. Public rerun: 50 joint usable dates. Reported historical backtest: gaps up to 22 days. Missing views remain unknown."),
+    "Acquisitions average about 2.5 days apart across 73 scenes in 184 days; joint usable views have a median gap about three days. The original weekly indicator and monthly scenario proposals remain unvalidated. Extra Landsat SWIR views and causal detectors are future tests, not demonstrated latency improvements. Eight future views take a median 24.4 days among eligible uncensored starts. Historical gaps up to 22 days are retained reported results.",
     "appendix-a-frequency",
-    "Eight future views take a median 24.4 days among uncensored starts in this collection; the 3.5-week number is collection time, not operational alert latency. The method is retrospective, and historical gaps reach 22 days.",
 )
 
 reuse(

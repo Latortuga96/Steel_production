@@ -102,29 +102,29 @@ The next comparison places this conditional result in its annual reporting conte
 
 ## 12 · Annual context · 12:50–13:50
 
-The published 2023 reporting-unit total is 2.4 million tonnes. Subtracting our second-half scenario leaves about 1.24 million for the first half, if the reporting boundaries match.
+The two large numbers have different roles. The 2.40 Mt is a published full-year total for the Méditerranée reporting unit. The 1.16 Mt is our modeled July–December site scenario. We have not shown that their boundaries match.
 
-That is a plausibility check with two restrictions. First, the reporting unit is not proven identical to our modeled boundary. Second, an annual total permits many different monthly trajectories. Even exact annual agreement would not tell us whether September or October was correct.
+The smaller 1.24 Mt is simply 2.40 minus 1.16, conditional on matching boundaries. It is not an independent first-half estimate. The annual report supplies context, but even exact annual agreement would leave monthly errors unknown. The primary model was not fitted to that annual figure.
 
-The later reference capacity comes from a 2025 document. I have not treated it as a verified exact 2023 rating or fitted the primary scenario to the annual total.
+Quantity accuracy is one requirement. Monitoring also depends on when usable observations arrive.
 
-The acquisition record tells us how often an activity indicator could be refreshed.
+## 13 · Observation cadence and detection delay · 13:50–15:05
 
-## 13 · Monitoring frequency · 13:50–15:05
+In the supplied collection, 57 of 73 acquisitions pass QA for both furnaces. The median gap between usable dates is about three days; the maximum is about ten days. The full acquisition timeline remains in appendix A4.
 
-The first row shows all 73 supplied acquisitions. The lower rows show which observations pass QA for each furnace and for both together. There are 57 joint usable dates. The usable gap is about three days at the median, five days at the 90th percentile and ten days at its maximum in this period.
+These numbers describe observation availability. Our current retrospective scan separately requires eight usable observations on each side of a change. Collecting eight future views takes about 24.4 days at the observed median. This is collection time, not a measured alert delay, and a different detector could have different requirements.
 
-That supports a proposal to review an activity indicator weekly, with an indication of how old the latest usable view is. Shutdown alerts need a separate evaluation.
+Weekly indicator review is a proposal with data-age and QA flags. Reliable shutdown-alert latency remains untested. That distinction, together with the missing monthly production records, leads to three validation tasks.
 
-The retrospective change method needs at least eight views on each side of a candidate. Collecting eight future views took about 24.4 days at the observed median. This does not measure alert delay: we have not tested a sequential alerting system against real event dates and false alarms. The longer historical backtest also had gaps up to 22 days.
+## 14 · Three validation tests · 15:05–16:05
 
-## 14 · Validation priorities · 15:05–16:05
+First, test the activity-change detector. The observed BF1 decline and candidate date need independent event logs, non-event periods and matched industrial controls. Measure event recall, false alerts and causal detection delay, accounting for date-label uncertainty.
 
-Three tests are needed next. Monthly production records would let us measure tonnage errors. Process records would let us test how SWIR activity relates to load, scrap and yield. Event and non-event periods would let us measure false alarms and detection delay.
+Second, test the activity-to-load mapping. We currently assume loads, scrap and yield; process measurements are needed to calibrate and test those inputs on held-out data.
 
-Additional sensors may help, but each brings its own sampling and attribution limits. I would judge them by whether they improve those held-out tests, rather than by adding more inputs to the current scenario.
+Third, measure monthly tonnage error. The 1.16 Mt scenario needs independent monthly site records with matching boundaries. Compare held-out MAE, RMSE and bias against simple baselines.
 
-Those three tests also define how I would evaluate the method at another plant.
+These are proposed tests. The next slide shows how to keep an entire plant out of calibration and use it for evaluation.
 
 ## 15 · Transfer · 16:05–16:55
 
