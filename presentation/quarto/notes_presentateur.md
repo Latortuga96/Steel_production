@@ -1,6 +1,6 @@
 # Notes du présentateur
 
-Parcours principal : slides 1–22, environ 17–20 minutes selon les échanges. Notes en français ; slides en anglais. Les annexes sont réservées aux questions.
+Parcours principal : slides 1–20, environ 16–18 minutes selon les échanges. Notes en français ; slides en anglais. Les annexes sont réservées aux questions.
 
 Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. Le PDF standard ne contient pas les notes ; ce fichier en fournit une copie lisible.
 
@@ -12,39 +12,19 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Vigilance.** Annoncer dès le départ que 1,16 Mt est un scénario conditionnel, pas une mesure validée. Ne pas annoncer une précision que nous ne connaissons pas.
 
-**Transition.** Partir du changement industriel qui motive la question.
+**Transition.** Présenter le besoin client et les consignes du test.
 
-## Slide 2 — Le problème · 30 s
+## Slide 2 — Le besoin client et les consignes · 60 s
 
-**Le problème · 30 s**
+**Le besoin client et les consignes · 60 s**
 
-**À dire.** Les documents situent la mise à l’arrêt de BF1 en septembre, sans jour précis. Les images peuvent-elles retrouver un changement et aider à décrire la production sur le semestre ?
+**À dire.** Des clients potentiels de QAIrbon souhaitent un produit capable d’estimer la production d’acier. Le test demande d’en étudier la faisabilité sur Fos-sur-Mer entre juillet et décembre 2023, à partir des images Sentinel-2 fournies. Je dois estimer les tonnes, apporter des éléments de qualité, déterminer la fréquence de suivi et discuter les limites et la généralisation. Je commence par le site et les données, puis le traitement et les résultats.
 
-**Vigilance.** La documentation était connue de l’analyste. La comparaison finale ne constitue donc pas une validation aveugle. Dire « aucune série mensuelle de site trouvée », plutôt que prétendre qu’aucune ne peut exister.
+**Vigilance.** Aucun label mensuel de production du site n’a été trouvé : je distingue donc les observations satellites, les changements inférés et les charges supposées. Les résultats chiffrés seront présentés après la méthode. L’arrêt BF1 est un événement analysé, pas le besoin initial du client.
 
-**Transition.** Donner les quatre réponses avant le détail.
+**Transition.** Localiser l’usine et ses installations pour comprendre ce qui est observable.
 
-## Slide 3 — Les quatre réponses · 60 s
-
-**Les quatre réponses · 60 s**
-
-**À dire.** Retenir quatre messages : 1,16 Mt sous hypothèses ; une observation exploitable tous les trois jours en médiane ; un lien chaleur-production non calibré ; un transfert plausible aux sites BF–BOF mais non testé.
-
-**Vigilance.** Les 3,5 semaines concernent la collecte de huit vues, pas un délai d’alerte mesuré. Le backtest est rapporté dans la branche, ses tables détaillées manquent. La bande annuelle est ajustée, pas validée.
-
-**Transition.** Expliquer la séparation entre observer, inférer et supposer.
-
-## Slide 4 — La logique · 35 s
-
-**La logique · 35 s**
-
-**À dire.** Nous mesurons des anomalies SWIR, recherchons une rupture dans leur série, puis utilisons un bilan matière avec des charges explicites. Ce sont trois niveaux de connaissance différents.
-
-**Vigilance.** Le satellite ne fournit ni température fiable ni taux d’utilisation. La baisse du tonnage après la rupture est fixée par les charges supposées.
-
-**Transition.** Localiser les installations.
-
-## Slide 5 — Localisation · 25 s
+## Slide 3 — Localisation · 25 s
 
 **Localisation · 25 s**
 
@@ -54,7 +34,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Passer de la carte régionale aux deux fours.
 
-## Slide 6 — Vue du site · 40 s
+## Slide 4 — Vue du site · 40 s
 
 **Vue du site · 40 s**
 
@@ -64,7 +44,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Décrire le traitement de chaque acquisition.
 
-## Slide 7 — Le traitement · 60 s
+## Slide 5 — Le traitement · 60 s
 
 **Le traitement · 60 s**
 
@@ -74,7 +54,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Rendre le calcul industriel concret.
 
-## Slide 8 — Bilan matière · 75 s
+## Slide 6 — Bilan matière · 75 s
 
 **Bilan matière · 75 s**
 
@@ -84,7 +64,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Montrer ce qui est réellement visible dans les images.
 
-## Slide 9 — Images avant/après · 45 s
+## Slide 7 — Images avant/après · 45 s
 
 **Images avant/après · 45 s**
 
@@ -94,7 +74,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Regarder toutes les dates et les témoins.
 
-## Slide 10 — Séries temporelles · 60 s
+## Slide 8 — Séries temporelles · 60 s
 
 **Séries temporelles · 60 s**
 
@@ -104,7 +84,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Quantifier le changement sans exagérer sa certitude.
 
-## Slide 11 — Rupture · 60 s
+## Slide 9 — Rupture · 60 s
 
 **Rupture · 60 s**
 
@@ -114,7 +94,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Montrer comment une date devient un scénario de tonnes.
 
-## Slide 12 — Résultats mensuels · 60 s
+## Slide 10 — Résultats mensuels · 60 s
 
 **Résultats mensuels · 60 s**
 
@@ -124,7 +104,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Distinguer les trois plages présentées.
 
-## Slide 13 — Incertitude · 75 s
+## Slide 11 — Incertitude · 75 s
 
 **Incertitude · 75 s**
 
@@ -134,7 +114,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Expliquer ce que les contrôles valident effectivement.
 
-## Slide 14 — Assurance qualité · 60 s
+## Slide 12 — Assurance qualité · 60 s
 
 **Assurance qualité · 60 s**
 
@@ -144,7 +124,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Présenter le backtest avec son statut de preuve.
 
-## Slide 15 — Backtest rapporté · 60 s
+## Slide 13 — Backtest rapporté · 60 s
 
 **Backtest rapporté · 60 s**
 
@@ -154,7 +134,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Énoncer la conclusion centrale de la méthode.
 
-## Slide 16 — Message central · 20 s
+## Slide 14 — Message central · 20 s
 
 **Message central · 20 s**
 
@@ -164,7 +144,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Répondre à la fréquence de surveillance.
 
-## Slide 17 — Fréquence · 60 s
+## Slide 15 — Fréquence · 60 s
 
 **Fréquence · 60 s**
 
@@ -174,7 +154,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Classer les limitations selon leur impact sur les tonnes.
 
-## Slide 18 — Limites et remèdes · 60 s
+## Slide 16 — Limites et remèdes · 60 s
 
 **Limites et remèdes · 60 s**
 
@@ -184,7 +164,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Expliquer ce qui serait réutilisable ailleurs.
 
-## Slide 19 — Généralisation · 50 s
+## Slide 17 — Généralisation · 50 s
 
 **Généralisation · 50 s**
 
@@ -194,7 +174,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Conclure en répondant directement aux consignes.
 
-## Slide 20 — Conclusion · 35 s
+## Slide 18 — Conclusion · 35 s
 
 **Conclusion · 35 s**
 
@@ -204,7 +184,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Proposer un ordre de travail concret.
 
-## Slide 21 — Prochaines étapes · 50 s
+## Slide 19 — Prochaines étapes · 50 s
 
 **Prochaines étapes · 50 s**
 
@@ -214,7 +194,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Ouvrir les questions et garder les annexes disponibles.
 
-## Slide 22 — Questions · 10 s
+## Slide 20 — Questions · 10 s
 
 **Questions · 10 s**
 
@@ -224,17 +204,17 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Utiliser les annexes à la demande, sans les dérouler toutes.
 
-## Slide 23 — Annexes
+## Slide 21 — Annexes
 
 **Annexes**
 
 **À dire.** Les annexes détaillent les données, la physique, les masques, les modèles et la cohérence annuelle. Choisir seulement la slide qui répond à la question.
 
-**Vigilance.** La numérotation physique du PDF inclut les annexes ; le parcours principal s’arrête après 22 slides.
+**Vigilance.** La numérotation physique du PDF inclut les annexes ; le parcours principal s’arrête après 20 slides.
 
 **Transition.** Revenir à la question précise du jury.
 
-## Slide 24 — Plan détaillé
+## Slide 22 — Plan détaillé
 
 **Plan détaillé**
 
@@ -244,7 +224,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Ouvrir directement la preuve demandée.
 
-## Slide 25 — Historique annuel
+## Slide 23 — Historique annuel
 
 **Historique annuel**
 
@@ -254,7 +234,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Montrer la chronologie industrielle si nécessaire.
 
-## Slide 26 — Chronologie
+## Slide 24 — Chronologie
 
 **Chronologie**
 
@@ -264,7 +244,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Distinguer mécanisme physique et indicateur calculé.
 
-## Slide 27 — Physique du SWIR
+## Slide 25 — Physique du SWIR
 
 **Physique du SWIR**
 
@@ -274,7 +254,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Décrire l’échantillonnage spatial exact.
 
-## Slide 28 — Masques et fond
+## Slide 26 — Masques et fond
 
 **Masques et fond**
 
@@ -284,7 +264,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Expliquer les modèles temporels.
 
-## Slide 29 — Modèles temporels
+## Slide 27 — Modèles temporels
 
 **Modèles temporels**
 
@@ -294,7 +274,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Préciser le rôle de chaque source.
 
-## Slide 30 — Sources
+## Slide 28 — Sources
 
 **Sources**
 
@@ -304,7 +284,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Décrire le calendrier et les bandes.
 
-## Slide 31 — Acquisitions
+## Slide 29 — Acquisitions
 
 **Acquisitions**
 
@@ -314,7 +294,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Passer à la couverture effective.
 
-## Slide 32 — Couverture
+## Slide 30 — Couverture
 
 **Couverture**
 
@@ -324,7 +304,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Expliquer les différences entre les deux traitements.
 
-## Slide 33 — Retraitement public
+## Slide 31 — Retraitement public
 
 **Retraitement public**
 
@@ -334,7 +314,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Montrer les signaux mensuels si la question porte sur leur variabilité.
 
-## Slide 34 — Médianes mensuelles
+## Slide 32 — Médianes mensuelles
 
 **Médianes mensuelles**
 
@@ -344,7 +324,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Comparer les trois scénarios de production.
 
-## Slide 35 — Comparaison des modèles
+## Slide 33 — Comparaison des modèles
 
 **Comparaison des modèles**
 
@@ -354,7 +334,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Utiliser le total annuel comme contrôle de cohérence.
 
-## Slide 36 — Cohérence annuelle
+## Slide 34 — Cohérence annuelle
 
 **Cohérence annuelle**
 
@@ -364,7 +344,7 @@ Dans la présentation HTML, appuyer sur **S** pour ouvrir la vue présentateur. 
 
 **Transition.** Revenir à ce qui est démontré et à ce qui manque.
 
-## Slide 37 — Portée des conclusions
+## Slide 35 — Portée des conclusions
 
 **Portée des conclusions**
 

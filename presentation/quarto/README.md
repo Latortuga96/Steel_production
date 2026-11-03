@@ -1,13 +1,13 @@
 # Quarto slides
 
-Scientific presentation in English: a 22-slide main talk, 14 appendix slides and an appendix divider, structured around the four questions of the technical-test brief, 16:9 (1600 × 900).
+Scientific presentation in English: a 20-slide main talk, 14 appendix slides and an appendix divider, structured around the four questions of the technical-test brief, 16:9 (1600 × 900).
 The story runs Introduction → Method → Data → Results → Discussion → Conclusion → Future work.
 Every number on a slide carries a tag that says how we know it: **Measured**, **Inferred** or **Assumed**.
 
 | File | Contents |
 |---|---|
 | `slides.qmd` | Slides and speaker notes (press `S` in the browser) |
-| `notes_presentateur.md` | French presenter notes for all 37 PDF pages, timings and cautions |
+| `notes_presentateur.md` | French presenter notes for all 35 PDF pages, timings and cautions |
 | `questions_jury.md` | 24 likely questions, suggested answers and appendix references |
 | `styles.css` | Theme: colours, type and layout classes |
 | `figures/` | Charts (SVG), maps and Sentinel-2 image chips (JPG/PNG) |

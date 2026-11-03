@@ -47,118 +47,36 @@ Florian Teste · QAIrbon technical test · 1 November 2026
 
 **Vigilance.** Annoncer dès le départ que 1,16 Mt est un scénario conditionnel, pas une mesure validée. Ne pas annoncer une précision que nous ne connaissons pas.
 
-**Transition.** Partir du changement industriel qui motive la question.
+**Transition.** Présenter le besoin client et les consignes du test.
 :::
 
-## {background-color="#F7F5F0"}
-
-[The story in one moment]{.eyebrow}
-
-::: {.statement}
-September 2023. One of [Fos-sur-Mer’s]{.nowrap} two blast furnaces goes quiet.
-:::
+## Steel production at Fos-sur-Mer, July–December 2023
 
 ::: {.lead}
-How much steel did that cost? Nobody publishes the answer month by month. Can we read it from orbit?
+QAIrbon’s potential customers want a product that estimates steel production. This test examines its feasibility at ArcelorMittal Fos-sur-Mer, a plant with two blast furnaces.
 :::
 
-::: {.notes}
-**Le problème · 30 s**
-
-**À dire.** Les documents situent la mise à l’arrêt de BF1 en septembre, sans jour précis. Les images peuvent-elles retrouver un changement et aider à décrire la production sur le semestre ?
-
-**Vigilance.** La documentation était connue de l’analyste. La comparaison finale ne constitue donc pas une validation aveugle. Dire « aucune série mensuelle de site trouvée », plutôt que prétendre qu’aucune ne peut exister.
-
-**Transition.** Donner les quatre réponses avant le détail.
-:::
-
-## Four questions, four short answers
-
-[The brief, answered up front]{.eyebrow}
-
-:::: {.grid2 .answers}
-::: {.card .qcard}
-[Q1 · Production, Jul–Dec 2023]{.kicker-in}
-
-**1.16 Mt** crude steel (≈ 2.3 Mt/yr, 57 % of the 4.0 Mt/yr reference; 1.07–1.37 Mt under an annual-total fit, with fixed yield and scrap). About 282 kt/month in Jul–Aug, about 145 kt/month after BF1 goes quiet in early Sep. **Reported backtest: two BF2 changes in the expected direction** (month precision; controls also flagged); **tonnes rest on assumed loads**.
-:::
-
-::: {.card .qcard}
-[Q2 · Monitoring frequency]{.kicker-in}
-
-A usable view of each furnace **every 3 days** in Jul–Dec (90 % within 5 days); **every 5–6 days in winter**, gaps up to 3 weeks. Enough for a **weekly activity index** and a **monthly production update**. About 3.5 weeks to collect eight usable views; live alert delay untested.
-:::
-
-::: {.card .qcard}
-[Q3 · Limitations → remedies]{.kicker-in}
-
-No monthly ground truth, heat is not throughput, loads are assumed, one daytime snapshot. Remedies: **labels to calibrate** (operator measurements; national totals for context), a **calibrated detector** (controls still flagged), more views.
-:::
-
-::: {.card .qcard}
-[Q4 · Other sites]{.kicker-in}
-
-**Likely for blast-furnace sites, not yet tested elsewhere.** Needs a configurable projection and furnace list, plus per-site footprints and capacities. **Electric-arc and DRI plants need other signals.**
-:::
-::::
-
-::: {.notes}
-**Les quatre réponses · 60 s**
-
-**À dire.** Retenir quatre messages : 1,16 Mt sous hypothèses ; une observation exploitable tous les trois jours en médiane ; un lien chaleur-production non calibré ; un transfert plausible aux sites BF–BOF mais non testé.
-
-**Vigilance.** Les 3,5 semaines concernent la collecte de huit vues, pas un délai d’alerte mesuré. Le backtest est rapporté dans la branche, ses tables détaillées manquent. La bande annuelle est ajustée, pas validée.
-
-**Transition.** Expliquer la séparation entre observer, inférer et supposer.
-:::
-
-## Approach: detect, infer, quantify
-
-[01 · Introduction · Approach]{.eyebrow}
-
-:::: {.grid3}
-::: {.card .cool}
-[Detect]{.tag .measured}
-
-[Measure heat at each furnace]{.h3}
-
-Use Sentinel-2 shortwave-infrared bands B11 and B12 to see hot surfaces near each blast furnace.
-:::
-
-::: {.card .violet}
-[Infer]{.tag .inferred}
-
-[Find regime changes]{.h3}
-
-Locate changes in furnace activity from imagery alone, without using known event dates.
-:::
-
-::: {.card .heat}
-[Quantify]{.tag .assumed}
-
-[Estimate crude steel]{.h3}
-
-Convert regimes into monthly tonnage scenarios with explicit, auditable assumptions.
-:::
-::::
+- Estimate **crude-steel production** over the six months and assess the evidence supporting it.
+- Establish a realistic **monitoring frequency**.
+- Explain the **limitations**, possible improvements and **transfer to other sites**.
 
 ::: {.lead}
-SWIR monitoring of steel plants has been shown before [7]. One rule for this talk: every number is tagged by how we know it. [Measured]{.tag .measured} [Inferred]{.tag .inferred} [Assumed]{.tag .assumed}
+Starting point: **73 supplied Sentinel-2 acquisitions**. No monthly site production measurements were supplied or found, so absolute tonnage accuracy cannot be established here.
 :::
 
 ::: {.notes}
-**La logique · 35 s**
+**Le besoin client et les consignes · 60 s**
 
-**À dire.** Nous mesurons des anomalies SWIR, recherchons une rupture dans leur série, puis utilisons un bilan matière avec des charges explicites. Ce sont trois niveaux de connaissance différents.
+**À dire.** Des clients potentiels de QAIrbon souhaitent un produit capable d’estimer la production d’acier. Le test demande d’en étudier la faisabilité sur Fos-sur-Mer entre juillet et décembre 2023, à partir des images Sentinel-2 fournies. Je dois estimer les tonnes, apporter des éléments de qualité, déterminer la fréquence de suivi et discuter les limites et la généralisation. Je commence par le site et les données, puis le traitement et les résultats.
 
-**Vigilance.** Le satellite ne fournit ni température fiable ni taux d’utilisation. La baisse du tonnage après la rupture est fixée par les charges supposées.
+**Vigilance.** Aucun label mensuel de production du site n’a été trouvé : je distingue donc les observations satellites, les changements inférés et les charges supposées. Les résultats chiffrés seront présentés après la méthode. L’arrêt BF1 est un événement analysé, pas le besoin initial du client.
 
-**Transition.** Localiser les installations.
+**Transition.** Localiser l’usine et ses installations pour comprendre ce qui est observable.
 :::
 
 ## Study area: an integrated steelworks on the Gulf of Fos
 
-[01 · Introduction · Study area]{.eyebrow}
+
 
 :::: {.grid-map}
 ::: {}
@@ -197,7 +115,7 @@ Sentinel-2 L2A true colour, 8 July 2023, tile 31TFJ (Copernicus data [8], public
 
 ## Inside the site: two furnaces and visible heat
 
-[01 · Introduction · Study area]{.eyebrow}
+
 
 <img src="figures/map_site.jpg" alt="Two Sentinel-2 views of the steelworks on 8 July 2023 with outlines of BF1, BF2, steelshop, sinter plant and two control areas. In the shortwave-infrared view, bright orange hotspots appear next to BF1 and at the steelshop." style="width:100%;max-height:560px;object-fit:contain">
 
@@ -217,7 +135,7 @@ Sentinel-2, 8 July 2023, both panels shown on the 20 m grid (B2–B4 are native 
 
 ## From pixels to tonnes in six steps
 
-[02 · Method · Pipeline]{.eyebrow}
+
 
 :::: {.grid3 .compact}
 ::: {.card}
@@ -291,7 +209,7 @@ Known event dates never enter features or change fitting. They are compared only
 
 ## A transparent mass balance converts regimes into steel
 
-[02 · Method · Production model]{.eyebrow}
+
 
 ::: {.flow}
 ::: {.box}
@@ -363,7 +281,7 @@ The ceiling is not binding in the central case. All parameters, sources and alte
 
 ## Seen from orbit: BF1 often hot before September, rarely after
 
-[04 · Results · Imagery]{.eyebrow} [Measured]{.tag .measured}
+[Measured]{.tag .measured}
 
 <img src="figures/chips_bf.jpg" alt="Sixteen Sentinel-2 SWIR image chips, 380 m wide, of BF1 (top row) and BF2 (bottom row) on eight dates from 8 July to 18 December 2023. BF1 shows a bright hotspot on 8 July, heat outside its zone on 20 August, nothing on most later dates, and a bright hotspot again on 14 October. BF2 shows intermittent hot pixels throughout." style="width:100%;max-height:520px;object-fit:contain">
 
@@ -383,7 +301,7 @@ Public-data rerun; dates spread evenly in time, not picked for heat. Dates with 
 
 ## Scene by scene: the largest drop is at BF1
 
-[04 · Results · Time series]{.eyebrow} [Measured]{.tag .measured} [Inferred]{.tag .inferred}
+[Measured]{.tag .measured} [Inferred]{.tag .inferred}
 
 <img src="figures/fig_timeseries.svg" alt="Scene-by-scene SWIR activity proxy from July to December 2023, full range. BF1: values up to 1.0 before 5 September, median 0.096, then mostly near zero, median 0.014, with a strong event of 1.04 and 6 hot pixels on 14 October and smaller ones in early November. BF2: scattered values from 0 to 1.1 throughout. Vegetated controls on the same scale: near zero. Bottom: the BF1 optical-model probability of a hot state stays near 1 all period." style="width:100%;height:540px;object-fit:contain;object-position:left top">
 
@@ -403,7 +321,7 @@ Public-data rerun. Shaded: documented idling month, added after fitting. Control
 
 ## BF1 drop fits the idling; significance not established
 
-[04 · Results · Change detection]{.eyebrow} [Inferred]{.tag .inferred}
+[Inferred]{.tag .inferred}
 
 :::: {.grid4}
 ::: {.card .kpi}
@@ -459,7 +377,7 @@ Company records confirm the September idling, at month precision. The analyst kn
 
 ## Central output falls to about half after the split
 
-[04 · Results · Q1 · Production under assumed loads]{.eyebrow} [Assumed]{.tag .assumed}
+[Assumed]{.tag .assumed}
 
 :::: {.split .center-v}
 ::: {}
@@ -495,7 +413,7 @@ Split date: **−0.10 / +0.01 Mt** for the adjusted feature (4.4 kt per day); la
 
 ## How sure is 1.16 Mt?
 
-[04 · Results · Q1 · Uncertainty]{.eyebrow} [Assumed]{.tag .assumed}
+[Assumed]{.tag .assumed}
 
 <img src="figures/fig_bands.svg" alt="Three ranges for July–December 2023 crude steel around the central 1.16 Mt: scenario extremes 0.56 to 2.32 Mt; split date across all features 1.06 to 1.45 Mt; fitted to the annual report 1.07 to 1.37 Mt." style="width:100%;max-height:360px;object-fit:contain;object-position:left top">
 
@@ -532,7 +450,7 @@ Common load (70–84 %) fitted to annual output; yield and scrap fixed; Septembe
 
 ## Quality assurance: what is checked, and what is not
 
-[04 · Results · Q1 · Quality assurance]{.eyebrow}
+
 
 :::: {.grid3 .compact}
 ::: {.card}
@@ -588,7 +506,7 @@ Same code on the public Sentinel-2 archive (same site): same best split with the
 
 ## Reported backtest: a strong decrease, a weak restart
 
-[04 · Results · Q1 · Performance test]{.eyebrow} [Inferred]{.tag .inferred}
+[Inferred]{.tag .inferred}
 
 <img src="figures/fig_backtest.svg" alt="Sentinel-2 SWIR activity at BF2 and BF1 from October 2022 to June 2023. BF2 is hot until mid-December, almost never hot until early April, then hot again; the pre-registered scan places splits on 14 December and 5 April, inside the documented months. BF1 stays intermittently hot throughout." style="width:100%;height:360px;object-fit:contain;object-position:left top">
 
@@ -614,7 +532,7 @@ Recorded results, not independently reproduced: detailed run tables are missing 
 
 ## {.heat-bg background-color="#C2410C"}
 
-[05 · Discussion · The central lesson]{.eyebrow}
+
 
 ::: {.statement}
 Heat can roughly date a furnace change. The tonnes came from *assumed loads*; the imagery only set the *date*.
@@ -632,7 +550,7 @@ Heat can roughly date a furnace change. The tonnes came from *assumed loads*; th
 
 ## Q2 · Observations every 3 days; weekly review proposed
 
-[05 · Discussion · Q2 · Monitoring frequency]{.eyebrow}
+
 
 :::: {.grid4}
 ::: {.card .kpi}
@@ -689,7 +607,7 @@ Add Landsat 8/9 SWIR (30 m); sequential detection, calibrated on controls for fa
 
 ## Q3 · Limitations, ranked, and what would alleviate them
 
-[05 · Discussion · Q3 · Limitations]{.eyebrow}
+
 
 | Limitation (by impact on tonnes) | Effect on the estimate | Remedy |
 |---|---|---|
@@ -712,7 +630,7 @@ Add Landsat 8/9 SWIR (30 m); sequential detection, calibrated on controls for fa
 
 ## Q4 · Likely for blast-furnace sites, after two code changes and a test
 
-[05 · Discussion · Q4 · Other sites]{.eyebrow}
+
 
 :::: {.grid3}
 ::: {.card .qcard}
@@ -757,7 +675,7 @@ Plan: parameterise projection and furnaces → list BF–BOF plants from GEM →
 
 ## Answers to the four questions
 
-[06 · Conclusion]{.eyebrow}
+
 
 :::: {.grid4}
 ::: {.card .qcard}
@@ -813,7 +731,7 @@ Reproducible: 41 synthetic unit tests; a clean rerun reproduces 11 output tables
 
 ## Approaches tried, and promising ones not yet explored
 
-[07 · Future work · Alternatives and next steps]{.eyebrow}
+
 
 :::: {.grid2}
 ::: {.card .qcard}
@@ -909,7 +827,7 @@ Details for questions: methods, data, model comparison, reprocessing.
 
 **À dire.** Les annexes détaillent les données, la physique, les masques, les modèles et la cohérence annuelle. Choisir seulement la slide qui répond à la question.
 
-**Vigilance.** La numérotation physique du PDF inclut les annexes ; le parcours principal s’arrête après 22 slides.
+**Vigilance.** La numérotation physique du PDF inclut les annexes ; le parcours principal s’arrête après 20 slides.
 
 **Transition.** Revenir à la question précise du jury.
 :::
@@ -974,7 +892,7 @@ Details for questions: methods, data, model comparison, reprocessing.
 
 ## Steel output is only reported yearly, and 2023 was weak {visibility="uncounted"}
 
-[01 · Introduction · Context]{.eyebrow}
+
 
 :::: {.split .center-v}
 ::: {}
@@ -1006,7 +924,7 @@ In 2023 output fell to **2.4 Mt**, about 60 % of the later 4.0 Mt/yr reference c
 
 ## A plant in transition: one furnace back, one down {visibility="uncounted"}
 
-[01 · Introduction · Study area]{.eyebrow}
+
 
 <img src="figures/fig_timeline.svg" alt="Timeline from October 2022 to January 2024: BF2 idled in December 2022, BF2 restarts in April 2023, the study window covers July to December 2023, and BF1 is idled in September 2023, month known but day not published." style="width:100%">
 
@@ -1042,7 +960,7 @@ Event dates are kept out of all fitting. They are compared only after the imager
 
 ## Hot surfaces stand out in shortwave infrared {visibility="uncounted"}
 
-[02 · Method · Physics]{.eyebrow}
+
 
 :::: {.split .center-v}
 ::: {}
@@ -1076,7 +994,7 @@ In radiance, B12 exceeds B11 below about 1270 °C. But the features use reflecta
 
 ## Each furnace has its own zone and background {visibility="uncounted"}
 
-[02 · Method · Sampling]{.eyebrow}
+
 
 :::: {.split-r .center-v}
 ::: {}
