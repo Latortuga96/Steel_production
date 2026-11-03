@@ -55,3 +55,7 @@ Reworded six titles to foreground the tested sensitivity, annual context, observ
 ## Full-deck editorial pass
 
 Applied no-ai-slop to the live main deck and appendices, prioritizing titles. Removed rhetorical setups, repeated numbering and abstract wording; shortened selected body copy. Preserved the scientific distinctions, figures, numbers, source references, slide order and user-requested closing quotation. See EDITORIAL_REVIEW.md for every title change and the skill evaluation.
+
+## Slide 8 input-to-result explanation
+
+Rebuilt slide 8 around the actual date-inference question: one SWIR value per usable date from slide 7, rank the contrasts, compare admissible splits and carry the candidate into the assumed-load model. Added a deterministic supplied-run BF1 rank-series plot from 57 frozen observations; dots are ranks and the horizontal segments are fitted mean ranks. The existing 5 September candidate and statistical results are unchanged. The public hot-pixel chart and control comparison moved to appendix C7, with their run identity and limitations preserved. Main slide 8 now uses only supplied-run observations. Updated oral notes and figure inventory; the complete deck remains 17 main + 40 appendix pages. The build now creates eight figures rather than seven.

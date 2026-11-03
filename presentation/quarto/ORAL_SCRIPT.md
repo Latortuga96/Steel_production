@@ -60,13 +60,13 @@ This gives a local radiometric contrast. L2A values can contain reflected sunlig
 
 ## 8 · Change detection and controls · 6:15–8:05
 
-The method scans possible dates, using ranks to reduce the influence of extreme values. It compares a one-change model with no change through BIC. Every candidate needs at least eight usable views on each side. Block permutations then repeat the scan on reordered blocks of observations.
+The previous slide gives one background-adjusted SWIR value per usable acquisition. Here we ask when that series changed. This chart uses the 57 usable BF1 observations from the supplied images; the earlier full-series plot used the separate public rerun.
 
-For the supplied images, the leading BF1 split is around 5 September, with a BIC gain of 9.2. The p-value is 0.056 with four-view blocks and 0.122 with eight-view blocks. I therefore do not claim formal significance.
+First, rank the indicator values from low to high. Each dot is one observation's rank, not its temperature or production. The model scans possible dates and compares a before/after split with no change, requiring at least eight observations on each side. The horizontal lines show the fitted mean ranks before and after the leading candidate.
 
-The hot-pixel bars offer another description of the public observations: BF1 falls from 11 of 22 dates to 2 of 29, whereas BF2 changes from 14 of 22 to 16 of 28. This uses a split selected on the same data.
+The leading candidate is near 5 September, between the 4 and 6 September views. The BIC gain is 9.2. Block-permutation p-values are 0.056 and 0.122, so significance is not established. Controls also show changes, and masks and features move the candidate date.
 
-Now point to the control table. Both vegetated controls also show changes, with BIC gains above BF1’s and small four-block p-values. Their proxy shifts are smaller, but the test still flags them. We have not calibrated a false-alarm rate. The public BF1 p-value also rises from 0.038 to the retained result of 0.274 with longer blocks. That result’s original experiment table is missing, which I disclose in the appendix.
+Appendix C7 retains the separate public-rerun hot-pixel counts and control table. They are supporting diagnostics, not the input used to fit this supplied-run date. We now carry the candidate date into the daily industrial model to select between assumed BF1 load regimes.
 
 ## 9 · Daily steel calculation · 8:05–9:55
 

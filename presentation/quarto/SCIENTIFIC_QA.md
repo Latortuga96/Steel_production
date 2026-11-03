@@ -79,3 +79,7 @@ Reworded six titles to foreground the tested sensitivity, annual context, observ
 ## Full-deck no-ai-slop verification
 
 Reviewed the live text and all 57 rendered pages after editing 41 titles and selected body copy. Figure references and explicit appendix anchors match the previous source; original figure hashes, daily accounting and sensitivity audits pass. Statistical significance remains explicitly unestablished on slide 8, and the conditional production and missing-ground-truth qualifications remain visible. No model inputs, data files or figure generators changed. Layout checks report 57 pages, 17 main slides, no overflow or broken links. EDITORIAL_REVIEW.md lists all title edits and the user-directed exception for the closing quotation.
+
+## Slide 8 input-to-result explanation
+
+Rebuilt slide 8 around the actual date-inference question: one SWIR value per usable date from slide 7, rank the contrasts, compare admissible splits and carry the candidate into the assumed-load model. Added a deterministic supplied-run BF1 rank-series plot from 57 frozen observations; dots are ranks and the horizontal segments are fitted mean ranks. The existing 5 September candidate and statistical results are unchanged. The public hot-pixel chart and control comparison moved to appendix C7, with their run identity and limitations preserved. Main slide 8 now uses only supplied-run observations. Updated oral notes and figure inventory; the complete deck remains 17 main + 40 appendix pages. The build now creates eight figures rather than seven.

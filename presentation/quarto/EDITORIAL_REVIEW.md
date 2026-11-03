@@ -96,3 +96,7 @@ Reviewed all 57 live slide texts and titles. Made 41 title edits: shortened abst
 
 
 Skill evaluation: all applicable meaning, voice, clarity, specificity, filler, attribution and formatting checks passed. Scientific negatives remain where they state a material limitation. Technical feature names remain unchanged. The closing quotation is retained under the user's earlier explicit instruction; it is an exception to the skill's preference against aphoristic endings. Source records and bibliography wording retain their attributed context. No model data, calculations or figure files were rewritten. The full edited deliverables are slides.qmd and slides-preview.pdf.
+
+## Slide 8 input-to-result explanation
+
+Rebuilt slide 8 around the actual date-inference question: one SWIR value per usable date from slide 7, rank the contrasts, compare admissible splits and carry the candidate into the assumed-load model. Added a deterministic supplied-run BF1 rank-series plot from 57 frozen observations; dots are ranks and the horizontal segments are fitted mean ranks. The existing 5 September candidate and statistical results are unchanged. The public hot-pixel chart and control comparison moved to appendix C7, with their run identity and limitations preserved. Main slide 8 now uses only supplied-run observations. Updated oral notes and figure inventory; the complete deck remains 17 main + 40 appendix pages. The build now creates eight figures rather than seven.

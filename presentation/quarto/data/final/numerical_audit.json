@@ -120,6 +120,7 @@
     "skipped": 0
   },
   "generated_figures": [
+    "bf1_change_scan",
     "activity_timeseries",
     "hot_pixel_contrast",
     "monthly_furnace_contributions",

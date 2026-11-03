@@ -60,15 +60,17 @@ Indicator construction · 65 seconds. Start at the white dated OSM footprint. Th
 
 The masks shown are calculated on the supplied reference grid, then reprojected only for this display. On this clear scene BF1 has 40/40 and BF2 43/43 clear target pixels. Original public-grid masks in the appendix have 44 and 46 target pixels; grid differences explain why they are not interchangeable. The 80% threshold is checked per target, not from the scene-wide cloud percentage alone.
 
-L2A products express surface reflectance; hot-target emission can contaminate reflectance-like values. No radiometric calibration turns this indicator into physical temperature or load. Transition: distinguish a leading split from calibrated detection.
+L2A products express surface reflectance; hot-target emission can contaminate reflectance-like values. No radiometric calibration turns this indicator into physical temperature or load. Transition: collect one indicator value per usable date, then scan the series for a change.
 
-## 8. BF1’s candidate change is near 5 September {.final-main}
+## 8. Locating BF1’s activity change in the SWIR series {.final-main}
 
-Evidence strength · 75 seconds. Fit ranks to reduce the influence of extreme values; compare no change with one split through BIC, then test block-permuted sequences while repeating the date scan. A positive BIC gain supports this candidate within that comparison. Primary p-values do not establish formal significance, and trying masks/features creates further selection.
+Change timing · 75 seconds. Connect this slide to the previous extraction: each usable acquisition supplies one background-adjusted SWIR contrast. The chart uses the supplied-image BF1 series only, 57 observations. Slide 5 showed the public-run radiometric series; the two runs and their values remain separate.
 
-The paired bars are recounted from the committed public-rerun table at the same selected date. BF1 hot-pixel presence falls from 11/22 to 2/29; BF2 from 14/22 to 16/28. The split was selected from these same data, so the contrast gives no independent validation. Hot-pixel presence also lacks calibration to furnace operating state.
+The temporal model ranks these contrasts from low to high, reducing the effect of extreme magnitudes. Each dot shows the rank of one observation, not its temperature or production. Horizontal lines are the fitted mean ranks on each side of the candidate. The model scans admissible dates, with at least eight usable observations per side, and compares one split with no change. It does not infer an operating load.
 
-The public four-block result 0.038 is sensitive to block length: the retained eight-block result is 0.274, whose original experiment table is not archived. Vegetated controls show detectable changes too. Agreement under the default mask shows that the split survives reprocessing. It does not test accuracy against an independent record. Transition: imagery supplies a candidate date, while industrial assumptions supply scale.
+The leading BF1 candidate is near 5 September, the midpoint of the 4 and 6 September acquisitions. Delta BIC is 9.2, while block-permutation p-values .056 and .122 do not establish significance. Controls also change, and feature/mask choices move the candidate. All public hot-pixel counts and control statistics remain in Appendix C7; these descriptive comparisons are not independent validation.
+
+Transition: carry the candidate date into the industrial model to select between assumed before/after BF1 loads.
 
 ## 9. From assumed furnace loads to daily steel output {.final-main}
 

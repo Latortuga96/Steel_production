@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "original_figures_preserved_and_used": 21,
-  "new_python_figures": 7,
+  "new_python_figures": 8,
   "native_mass_balance": "page 9; quantities calculated from assumptions; screenshot preview supplied",
   "main_slides": 17,
   "appendix_slides": 40,
@@ -222,6 +222,16 @@
       "sha256": "8a6e4ee6b8bd81fcc540eaeb29dbc4bc0da210f44dea3c02125e76fd2ec0143e"
     },
     {
+      "figure": "figures/final/bf1_change_scan.svg",
+      "generator": "scripts/build_final_figures.py:219 (change_explanation)",
+      "inputs": "Frozen supplied-image BF1 contrasts, average ranks / n, existing candidate date and fitted mean ranks",
+      "pages": [
+        8
+      ],
+      "status": "new deterministic calculation / plot",
+      "sha256": "07854902d736273d6396e547f9f3febdee748dda14b8ea61015d621b4eef1bf3"
+    },
+    {
       "figure": "figures/final/activity_timeseries.svg",
       "generator": "scripts/build_final_figures.py:103 (time_series)",
       "inputs": "Committed public-rerun usable observations; medians recomputed at selected BF1 split",
@@ -233,17 +243,17 @@
     },
     {
       "figure": "figures/final/hot_pixel_contrast.svg",
-      "generator": "scripts/build_final_figures.py:219 (hot_pixel_comparison)",
+      "generator": "scripts/build_final_figures.py:251 (hot_pixel_comparison)",
       "inputs": "Committed public-rerun observations; hot-pixel presence recounted with explicit denominators",
       "pages": [
-        8
+        32
       ],
       "status": "new deterministic calculation / plot",
       "sha256": "974862d7d498d19de48d5e773051a300a0f4ac9cf3852d81f5b6a20b057e222c"
     },
     {
       "figure": "figures/final/monthly_furnace_contributions.svg",
-      "generator": "scripts/build_final_figures.py:267 (production)",
+      "generator": "scripts/build_final_figures.py:299 (production)",
       "inputs": "Supplied-run candidate date + metadata/assumptions.yaml + authoritative daily engineering balance",
       "pages": [
         10
@@ -253,7 +263,7 @@
     },
     {
       "figure": "figures/final/sensitivity_tornado.svg",
-      "generator": "scripts/build_final_figures.py:307 (tornado)",
+      "generator": "scripts/build_final_figures.py:339 (tornado)",
       "inputs": "Assumption low/base/high bounds + project BF1 exploratory split profile; one input varied at a time",
       "pages": [
         11
@@ -263,7 +273,7 @@
     },
     {
       "figure": "figures/final/acquisition_qa_timeline.svg",
-      "generator": "scripts/build_final_figures.py:370 (qa_timeline)",
+      "generator": "scripts/build_final_figures.py:402 (qa_timeline)",
       "inputs": "Frozen supplied-run observations and scene_qa.csv; no public QA pooling",
       "pages": [
         13
@@ -273,7 +283,7 @@
     },
     {
       "figure": "figures/final/site_truecolour_swir.svg",
-      "generator": "scripts/build_final_figures.py:538 (scene_images)",
+      "generator": "scripts/build_final_figures.py:570 (scene_images)",
       "inputs": "Supplied 8 July bands; dated OSM footprints; projected metric display",
       "pages": [
         3
@@ -283,7 +293,7 @@
     },
     {
       "figure": "figures/final/spatial_extraction.svg",
-      "generator": "scripts/build_final_figures.py:538 (scene_images)",
+      "generator": "scripts/build_final_figures.py:570 (scene_images)",
       "inputs": "Actual supplied reference-grid masks and pixel QA; 8 July scene",
       "pages": [
         7
@@ -292,6 +302,6 @@
       "sha256": "912e3ec15ac1c3e098dc08958a3c3a2d51ab5e420724cc3dbdd1e64c8ecfc57b"
     }
   ],
-  "final_pdf_sha256": "d1cf3272c2db5524b0f4e58efc9827d96719de9e61988d7bd6c9dfea88bcb54b",
+  "final_pdf_sha256": "594c80ef1a6e96a8298f1d66e35685446927b2c31c61bc8de56ee636ba6c7103",
   "visual_review": "See SCIENTIFIC_QA.md; automated checks alone do not establish visual or scientific validity."
 }

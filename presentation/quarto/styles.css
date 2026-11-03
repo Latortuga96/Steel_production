@@ -1001,3 +1001,16 @@ body {
 .reveal .swir-why { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: start; border-left: 3px solid var(--cool); background: #edf1f4; padding: 14px 20px; margin: 10px 0 15px; }
 .reveal .swir-why h3 { font-size: 25px; margin: 0; color: var(--cool); }
 .reveal .swir-why p { font-size: 23px; line-height: 1.4; margin: 0; }
+
+/* Trace the temporal inference from its input to the date used downstream. */
+.reveal .slides .change-input { font-size: 27px; margin: 10px 0 25px; }
+.reveal .change-explanation { display: grid; grid-template-columns: 405px 1fr; gap: 40px; align-items: start; }
+.reveal .change-steps h3 { font-size: 25px; margin: 16px 0 10px; color: var(--ink); }
+.reveal .change-steps h3:first-child { margin-top: 0; }
+.reveal .change-steps p { font-size: 24px; line-height: 1.35; margin: 0 0 18px; }
+.reveal .change-date { font: 600 42px var(--serif); color: var(--violet); display: block; margin: 5px 0 10px; }
+.reveal .slides .change-next { font-size: 27px; border-top: 1px solid var(--rule); padding-top: 15px; margin: 20px 0 15px; }
+.reveal .change-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; margin-top: 20px; }
+.reveal .change-secondary h3 { font-size: 24px; }
+.reveal .change-secondary p { font-size: 22px; line-height: 1.4; }
+.reveal .change-secondary .control-comparison { font-size: 21px; }

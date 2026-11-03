@@ -18,7 +18,7 @@ English scientific presentation: **17 main slides and 40 technical appendix slid
 | `review/main-contact-sheet.png` | All 17 main slides |
 | `review/all-contact-*.jpg` | Complete presentation contact sheets |
 | `review/slides/` | Every page at 1600 x 900 |
-| `review/plots/` | Seven new plot previews |
+| `review/plots/` | Eight generated plot previews |
 | `CHANGELOG.md` | Story and visualization changes |
 | `SCIENTIFIC_QA.md` | Numerical checks and remaining scientific limitations |
 | `FIGURE_INVENTORY.md` | Exact figure generators, inputs and final slide locations |
@@ -50,7 +50,7 @@ New charts use bundled Inter font outlines for deterministic SVG appearance, whi
 
 ## Runs and provenance
 
-The supplied 73-acquisition pipeline was rerun. The public-rerun observations and summary are retained committed inputs, not new public pixel reprocessing. The two runs have 57 and 50 jointly usable dates, respectively. The new scatter series and hot-pixel contrast use the public run; QA cadence and new spatial masks use supplied data. Every new figure identifies its run in the deck and inventory.
+The supplied 73-acquisition pipeline was rerun. The public-rerun observations and summary are retained committed inputs, not new public pixel reprocessing. The two runs have 57 and 50 jointly usable dates, respectively. The two-furnace scatter series and appendix hot-pixel contrast use the public run. The explanatory BF1 rank-series plot on main slide 8, QA cadence and spatial masks use supplied data. Every new figure identifies its run in the deck and inventory.
 
 The primary model uses the imagery-only BF1 candidate date, then assumed capacities, loads, scrap and yield, with a daily site ceiling. Annual production is plausibility context, not a calibration target for the central scenario. The separate annual-constrained experiment can be regenerated with `python presentation/quarto/scripts/annual_constrained.py`.
 

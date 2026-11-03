@@ -216,6 +216,38 @@ def time_series(observations, summary):
     return medians
 
 
+def change_explanation(observations, change):
+    """Show the ranked supplied-run BF1 series actually used by the split scan."""
+    d = observations[(observations.facility == "bf1") & observations.usable].copy()
+    d = d.dropna(subset=[change["feature"]]).sort_values("date")
+    assert len(d) == change["n"]
+    d["rank"] = d[change["feature"]].rank(method="average") / len(d)
+    split = pd.Timestamp(change["change_date"])
+    fig, ax = plt.subplots(figsize=(12.5, 5.6))
+    fig.subplots_adjust(left=.11, right=.98, bottom=.16, top=.83)
+    ax.axvspan(d.date.min(), split, color=BF1, alpha=.06, lw=0)
+    ax.axvspan(split, d.date.max(), color=BF2, alpha=.04, lw=0)
+    ax.scatter(d.date, d["rank"], s=58, color=BF1, edgecolor=PAPER, linewidth=.8, zorder=3)
+    ax.axvline(split, color=TIMING, lw=2, linestyle="--", zorder=2)
+    for keep, lo, hi in [(d.date < split, d.date.min(), split), (d.date >= split, split, d.date.max())]:
+        ax.hlines(d.loc[keep,"rank"].mean(), lo, hi, color=INK, lw=2, zorder=4)
+    ax.text(.02, 1.17, "BF1 · supplied images · 57 usable dates", transform=ax.transAxes,
+            fontsize=23, weight="bold", color=INK)
+    ax.annotate("5 Sep candidate", xy=(split, 1.01), xycoords=("data", "axes fraction"),
+                xytext=(12, 7), textcoords="offset points", color=TIMING, fontsize=19)
+    ax.set_ylabel("SWIR contrast rank", fontsize=21)
+    ax.set_ylim(-.03,1.05)
+    ax.set_yticks([0,.5,1])
+    ax.set_xlim(pd.Timestamp("2023-06-27"),pd.Timestamp("2024-01-02"))
+    ax.xaxis.set_major_locator(mdates.MonthLocator())
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+    ax.tick_params(labelsize=20)
+    style(ax)
+    ax.text(.01,-.23,"Dots: ranked observations. Lines: mean rank before / after the candidate.",
+            transform=ax.transAxes, fontsize=17, color=MUTED)
+    save(fig,"bf1_change_scan")
+
+
 def hot_pixel_comparison(observations, split):
     split = pd.Timestamp(split)
     rows = []
@@ -662,6 +694,7 @@ def main():
     public_summary = json.loads((HERE / "data/public_rerun_summary.json").read_text())
     changes = json.loads((DATA / "project_imagery_only_changes.json").read_text())["results"]
     assumptions = yaml.safe_load((ROOT / "metadata/assumptions.yaml").read_text())
+    change_explanation(project, changes["bf1"])
     medians = time_series(public, public_summary)
     contrast = hot_pixel_comparison(public, public_summary["changes"]["bf1"]["change_date"])
     daily, monthly = production(assumptions, changes["bf1"])
