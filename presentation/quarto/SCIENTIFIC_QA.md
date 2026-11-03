@@ -99,3 +99,7 @@ Slide 8 now names the rank/57 scale change and displays the unvalidated-detector
 ## Slide 8 projection readability
 
 Targeted hierarchy change only: short scan explanation at left, larger rank-series plot at right, prominent candidate-date panel and compact interpretation panel below. The plot labels normalized ranks versus raw proxy and uses thicker candidate/mean lines. Statistical values, candidate date, frozen observations and inference are unchanged. Diagnostics remain in appendix C7; no new figure or analysis was added.
+
+## Slide 8 method before case result
+
+Changed the headline to the general activity-change method and replaced date selection as step three with statistical support checks: BIC against no change, block permutations and mask/feature sensitivity. BF1 is labeled as a case-study output in early September; the 4–6 September acquisition bracket is retained, while the 5 September annotation remains on the unchanged chart as its representative midpoint. Reduced the result-panel typography and updated oral notes. The ranks, dates, statistics and production scenarios are unchanged. No blind-validation claim is introduced.

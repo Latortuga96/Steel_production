@@ -277,23 +277,25 @@ L2A products express surface reflectance; hot-target emission can contaminate re
 )
 
 add(
-    "A rank-based scan suggests a BF1 change around 5 September",
+    "Detecting changes in satellite-derived activity",
     """
 <div class="change-readable-layout"><div class="change-method">
 <h3>How the scan works</h3><p class="change-source">Input: one SWIR contrast per usable date, from slide 7.</p>
-<ol><li><strong>Rank the values</strong><span>Reduce the influence of extremes; use rank / 57.</span></li><li><strong>Scan split dates</strong><span>Compare one change with no change; ≥8 views per side.</span></li><li><strong>Keep the leading split</strong><span>Select the best before / after separation.</span></li></ol>
+<ol><li><strong>Rank observations</strong><span>Rank SWIR values to limit the influence of extremes.</span></li><li><strong>Scan possible splits</strong><span>One change vs no change; ≥8 views per side.</span></li><li><strong>Assess support</strong><span>BIC + block permutations; vary masks and features.</span></li></ol>
 </div><div>"""
     + image("final/bf1_change_scan.svg", 450,
             "BF1 ranked SWIR observations, not raw proxy values; thicker 5 September candidate line and before/after fitted mean ranks")
     + """</div></div>
-<div class="change-result-band"><div class="change-candidate"><span>INFERRED · CANDIDATE CHANGE DATE</span><strong>≈5 September 2023</strong><p>Between the 4 and 6 September views</p></div><div class="change-interpretation"><h3>Interpretation</h3><strong>Not statistically established</strong><p>ΔBIC = 9.2 · p = 0.056 / 0.122 (4 / 8-view blocks)<br>Candidate only; controls also show changes.</p></div></div>
+<div class="change-result-band"><div class="change-candidate"><span>CASE STUDY RESULT · BF1</span><strong>Candidate: early September 2023</strong><p>Best split between the 4 and 6 September views</p></div><div class="change-interpretation"><h3>Interpretation</h3><strong>Not statistically established</strong><p>ΔBIC = 9.2 · p = 0.056 / 0.122 (4 / 8-view blocks)<br>Candidate only; controls also show changes.</p></div></div>
 """
     + caption("Next: the candidate date selects BF1’s assumed load regime. Control and sensitivity diagnostics: Appendix C7.", "appendix-c-sensitivity"),
-    """Change timing · 75 seconds. Connect this slide to the previous extraction: each usable acquisition supplies one background-adjusted SWIR contrast. The chart uses the supplied-image BF1 series only, 57 observations. Slide 5 showed the public-run radiometric series; the two runs and their values remain separate.
+    """Change-detection method · 75 seconds. Explain the reusable procedure before its BF1 result. The purpose is to identify activity changes without supplying an event date to the fit, not to recover a known shutdown date. The analyst knew the reported history, so this remains retrospective rather than blind validation.
 
-Slide 5 displays the original radiometric contrast; this chart displays normalized ranks. The temporal model ranks the 57 supplied-run contrasts from low to high, then divides the average ranks by 57. Values range from 1/57 to 1 when ranks are untied. This limits the influence of extreme magnitudes, but removes information about absolute SWIR amplitude. Each dot shows the rank of one observation, not its temperature or production. Horizontal lines are the fitted mean ranks on each side of the candidate. The model scans admissible dates, with at least eight usable observations per side, and compares one split with no change. It does not infer an operating load.
+Connect this slide to the previous extraction: each usable acquisition supplies one background-adjusted SWIR contrast. The chart uses the supplied-image BF1 series only, 57 observations. Slide 5 showed the public-run radiometric series; the two runs and their values remain separate.
 
-The leading BF1 candidate is near 5 September, the midpoint of the 4 and 6 September acquisitions. Delta BIC is 9.2, while block-permutation p-values .056 and .122 do not establish significance. Controls also change, and feature/mask choices move the candidate. All public hot-pixel counts and control statistics remain in Appendix C7; these descriptive comparisons are not independent validation.
+Slide 5 displays the original radiometric contrast; this chart displays normalized ranks. The temporal model ranks the 57 supplied-run contrasts from low to high, then divides the average ranks by 57. Values range from 1/57 to 1 when ranks are untied. This limits the influence of extreme magnitudes, but removes information about absolute SWIR amplitude. Each dot shows the rank of one observation, not its temperature or production. Horizontal lines are the fitted mean ranks on each side of the candidate. The model scans admissible splits, with at least eight usable observations per side, and minimizes the within-segment squared loss on the ranks. It then compares the one-change model against no change using BIC, assesses the scan with block permutations, and checks sensitivity to masks/features. These checks determine how far a candidate can be interpreted; selecting a date alone does not validate an industrial event. The method does not infer operating load.
+
+For the BF1 case study, the leading split lies between the 4 and 6 September acquisitions. The chart marks 5 September as a representative midpoint, not an observed shutdown time. Delta BIC is 9.2, while block-permutation p-values .056 and .122 do not establish significance. Controls also change, and feature/mask choices move the candidate. All public hot-pixel counts and control statistics remain in Appendix C7; these descriptive comparisons are not independent validation.
 
 Transition: carry the candidate date into the industrial model to select between assumed before/after BF1 loads.""",
 )

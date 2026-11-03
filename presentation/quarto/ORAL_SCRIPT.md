@@ -60,13 +60,15 @@ This gives a local radiometric contrast. L2A values can contain reflected sunlig
 
 ## 8 · Change detection and controls · 6:15–8:05
 
-The previous slide gives one background-adjusted SWIR value per usable acquisition. Here we ask when that series changed. This chart uses the 57 usable BF1 observations from the supplied images; the earlier full-series plot used the separate public rerun.
+The previous slide gives one background-adjusted SWIR contrast per usable acquisition. This slide explains the method for finding an activity change, before looking at the BF1 case study.
 
-Slide 5 uses the original SWIR contrast; this plot uses normalized ranks. First, rank the 57 indicator values from low to high and divide the ranks by 57. The ranking limits the influence of extremes, but does not preserve their physical amplitude. Each dot is one observation's rank, not its temperature or production. The model scans possible dates and compares a before/after split with no change, requiring at least eight observations on each side. The horizontal lines show the fitted mean ranks before and after the leading candidate.
+First, rank observations to reduce the influence of extreme magnitudes. The graph uses normalized ranks, not the original SWIR amplitude: each of the 57 supplied-run ranks is divided by 57. The earlier raw-value chart uses the separate public rerun.
 
-The leading candidate is near 5 September, between the 4 and 6 September views. The BIC gain is 9.2. Block-permutation p-values are 0.056 and 0.122, so significance is not established. Controls also show changes, and masks and features move the candidate date.
+Second, scan possible before/after splits with at least eight usable observations on each side. Fit the two segment levels on ranks and select the split with the lowest within-segment loss. Third, compare the one-change model with no change using BIC, evaluate block permutations and examine mask/feature sensitivity. Choosing a date is an output of that procedure, not a substitute for these checks.
 
-Appendix C7 retains the separate public-rerun hot-pixel counts and control table. They are supporting diagnostics, not the input used to fit this supplied-run date. We now carry the candidate date into the daily industrial model to select between assumed BF1 load regimes.
+On BF1, the best-scoring split lies between the 4 and 6 September views. The chart marks their approximate midpoint as 5 September. The BIC gain is 9.2; p-values are 0.056 and 0.122, so significance is not established. Controls also shift. The output is an early-September activity-change candidate, not a confirmed shutdown day.
+
+No event date enters this primary fit, but I knew the reported history, so this is not blind validation. Appendix C7 retains the public hot-pixel and control diagnostics. The next slide uses the candidate date to select between assumed industrial loads.
 
 ## 9 · Daily steel calculation · 8:05–9:55
 

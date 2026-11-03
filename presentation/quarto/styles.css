@@ -1017,7 +1017,7 @@ body {
 .reveal .change-result-band { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; margin: 15px 0 20px; }
 .reveal .change-candidate { background: #f0edf5; border-left: 4px solid var(--violet); padding: 18px 23px; }
 .reveal .change-candidate > span { display: block; font-size: 17px; letter-spacing: .04em; color: var(--violet); }
-.reveal .change-candidate > strong { display: block; font: 600 43px var(--serif); color: var(--ink); margin: 10px 0; }
+.reveal .change-candidate > strong { display: block; font: 600 34px var(--serif); color: var(--ink); margin: 10px 0; }
 .reveal .change-candidate p { font-size: 23px; margin: 0; }
 .reveal .change-interpretation { padding: 15px 0; }
 .reveal .change-interpretation h3 { font-size: 23px; margin: 0 0 8px; }
