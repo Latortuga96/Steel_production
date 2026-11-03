@@ -51,3 +51,7 @@ Added a short observational motivation beneath the true-colour/SWIR comparison. 
 ## Closing narrative, slides 11–16
 
 Reworded six titles to foreground the tested sensitivity, annual context, observed cadence, validation priorities, second-plant experiment and delivered contributions. The conclusion now leads with the extracted indicator and auditable conditional scenario. Retained the uncertainty qualifications, monthly-ground-truth requirement and event/non-event validation need. Updated speaker transitions and oral rehearsal. Figures, source data, assumptions and calculations are unchanged. Wording avoids claims of quantified predictive uncertainty, proven scaling or validated event detection.
+
+## Full-deck editorial pass
+
+Applied no-ai-slop to the live main deck and appendices, prioritizing titles. Removed rhetorical setups, repeated numbering and abstract wording; shortened selected body copy. Preserved the scientific distinctions, figures, numbers, source references, slide order and user-requested closing quotation. See EDITORIAL_REVIEW.md for every title change and the skill evaluation.

@@ -45,3 +45,54 @@ Writing checks passed: preserved meaning and numbers; no promotional claims, fil
 ## Closing narrative, slides 11–16
 
 Reworded six titles to foreground the tested sensitivity, annual context, observed cadence, validation priorities, second-plant experiment and delivered contributions. The conclusion now leads with the extracted indicator and auditable conditional scenario. Retained the uncertainty qualifications, monthly-ground-truth requirement and event/non-event validation need. Updated speaker transitions and oral rehearsal. Figures, source data, assumptions and calculations are unchanged. Wording avoids claims of quantified predictive uncertainty, proven scaling or validated event detection.
+
+## Full-deck no-ai-slop pass
+
+Reviewed all 57 live slide texts and titles. Made 41 title edits: shortened abstractions, removed rhetorical questions and duplicate appendix numbering, and named the observable or calculation. Left the cover, clear asset labels and concise technical headings intact. Cut repeated main-slide summaries, vague future-work language and rhetorical questions in appendix copy. Kept statistical uncertainty explicit in slide 8 after shortening its title.
+
+| PDF page | Previous title | Edited title |
+|---|---|---|
+| 2 | Can satellites help when monthly production is unavailable? | Estimating steel production without monthly records |
+| 4 | BF1’s hot signal becomes rare after early September | Bright SWIR detections at BF1 become rare after early September |
+| 5 | BF1 declines sharply; BF2 has no equivalent regime change | BF1’s SWIR indicator drops; BF2 remains variable |
+| 6 | From satellite evidence to a production scenario | Combine satellite timing with industrial assumptions |
+| 7 | Measuring SWIR activity around each furnace | Extracting a local SWIR contrast |
+| 8 | 5 September leads the scan; significance is not established | BF1’s candidate change is near 5 September |
+| 9 | Converting assumed furnace loads into steel output | From assumed furnace loads to daily steel output |
+| 10 | The modeled BF1 reduction roughly halves monthly output | The assumed BF1 load reduction roughly halves monthly output |
+| 11 | BF2 load drives the largest tested production sensitivity | BF2 load matters most within the tested ranges |
+| 12 | Annual reporting puts the scenario in context | Annual production and the six-month scenario |
+| 13 | 57 usable observations show the available monitoring cadence | 57 usable dates, with a median gap of three days |
+| 14 | Three priorities for validating production estimates | Testing tonnage, load assumptions and false alarms |
+| 16 | Satellite activity evidence and an auditable production scenario | Satellite activity and a conditional 1.16 Mt steel scenario |
+| 20 | A2 · 73 acquisitions; cloud screening determines usable views | A2 · 73 acquisitions before pixel screening |
+| 21 | A3 · After pixel checks, 57 of 73 dates are usable | A3 · 57 dates pass both furnace QA checks |
+| 22 | A4 · Q2 · Observations every 3 days; weekly review proposed | A4 · Median usable gap: 3 days; weekly review proposed |
+| 24 | B2 · Each furnace has its own zone and background | B2 · Furnace targets and local background rings |
+| 25 | B3 · 1. Measure a SWIR activity indicator | B3 · Extracting the SWIR indicator |
+| 26 | C1 · Full optical diagnostics: activity, controls and HMM | C1 · SWIR indicators, controls and HMM |
+| 27 | C2 · Scene by scene: the largest drop is at BF1 | C2 · BF1 has the largest observed decline |
+| 28 | C3 · BF1 drop fits the idling; significance not established | C3 · BF1 change candidate and statistical support |
+| 29 | C4 · 2. Locate a candidate activity change | C4 · Scanning for one activity change |
+| 30 | C5 · Rank-based split and two-state optical model | C5 · Rank-based change scan and optical-state HMM |
+| 31 | C6 · Retrospective plausibility check (reported results) | C6 · Reported BF2 backtest results |
+| 34 | D2 · 3. Convert assumed load into daily steel | D2 · From assumed load to daily steel output |
+| 35 | D3 · 4. Sum daily scenarios into monthly tonnes | D3 · Daily rates and monthly production scenarios |
+| 36 | D4 · Assumed loads imply lower output after the split | D4 · Production under the assumed BF1 load change |
+| 38 | D6 · Daily site capping preserves the production total | D6 · Apply the site cap before monthly aggregation |
+| 39 | E1 · Scenario ranges do not establish tonnage accuracy | E1 · Production ranges under different assumptions |
+| 40 | E2 · Optical state read as operation: 41 % more | E2 · Mapping optical state to operation raises output by 41% |
+| 42 | E4 · Monthly view: BF1 falls about 2.5- to 5-fold, BF2 does not | E4 · BF1’s monthly median SWIR indicator falls 2.5- to 5-fold |
+| 43 | E5 · One-at-a-time endpoints (1/2) | E5 · Sensitivity to one input at a time (1/2) |
+| 44 | E6 · One-at-a-time endpoints (2/2) | E6 · Sensitivity to one input at a time (2/2) |
+| 45 | F1 · Reprocessing check: same best split with the default mask | F1 · Both runs select 5 September with the default mask |
+| 46 | F2 · Quality assurance: what is checked, and what is not | F2 · Pixel, sensitivity and reproduction checks |
+| 47 | F3 · Q3 · Limitations, ranked, and what would alleviate them | F3 · Limitations and tests to address them |
+| 50 | G1 · Steel output is only reported yearly, and 2023 was weak | G1 · Annual steel output for the Méditerranée reporting unit |
+| 52 | G3 · Annual-report comparison and boundary limits | G3 · Annual output and reporting boundaries |
+| 53 | G4 · Methods tested and options for further work | G4 · Methods tried and proposed follow-up tests |
+| 56 | G7 · Facility and control geometry | G7 · Furnace, plant and control polygons |
+| 57 | G8 · References and dated source records | G8 · References |
+
+
+Skill evaluation: all applicable meaning, voice, clarity, specificity, filler, attribution and formatting checks passed. Scientific negatives remain where they state a material limitation. Technical feature names remain unchanged. The closing quotation is retained under the user's earlier explicit instruction; it is an exception to the skill's preference against aphoristic endings. Source records and bibliography wording retain their attributed context. No model data, calculations or figure files were rewritten. The full edited deliverables are slides.qmd and slides-preview.pdf.

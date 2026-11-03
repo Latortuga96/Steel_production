@@ -39,7 +39,53 @@ def controls_table():
     )
 
 
+TITLE_EDITS = {
+    'Can satellites help when monthly production is unavailable?': 'Estimating steel production without monthly records',
+    'BF1’s hot signal becomes rare after early September': 'Bright SWIR detections at BF1 become rare after early September',
+    'BF1 declines sharply; BF2 has no equivalent regime change': 'BF1’s SWIR indicator drops; BF2 remains variable',
+    'From satellite evidence to a production scenario': 'Combine satellite timing with industrial assumptions',
+    'Measuring SWIR activity around each furnace': 'Extracting a local SWIR contrast',
+    '5 September leads the scan; significance is not established': 'BF1’s candidate change is near 5 September',
+    'Converting assumed furnace loads into steel output': 'From assumed furnace loads to daily steel output',
+    'The modeled BF1 reduction roughly halves monthly output': 'The assumed BF1 load reduction roughly halves monthly output',
+    'BF2 load drives the largest tested production sensitivity': 'BF2 load matters most within the tested ranges',
+    'Annual reporting puts the scenario in context': 'Annual production and the six-month scenario',
+    '57 usable observations show the available monitoring cadence': '57 usable dates, with a median gap of three days',
+    'Three priorities for validating production estimates': 'Testing tonnage, load assumptions and false alarms',
+    'Satellite activity evidence and an auditable production scenario': 'Satellite activity and a conditional 1.16 Mt steel scenario',
+    'A2 · 73 acquisitions; cloud screening determines usable views': 'A2 · 73 acquisitions before pixel screening',
+    'A3 · After pixel checks, 57 of 73 dates are usable': 'A3 · 57 dates pass both furnace QA checks',
+    'A4 · Q2 · Observations every 3 days; weekly review proposed': 'A4 · Median usable gap: 3 days; weekly review proposed',
+    'B2 · Each furnace has its own zone and background': 'B2 · Furnace targets and local background rings',
+    'B3 · 1. Measure a SWIR activity indicator': 'B3 · Extracting the SWIR indicator',
+    'C1 · Full optical diagnostics: activity, controls and HMM': 'C1 · SWIR indicators, controls and HMM',
+    'C2 · Scene by scene: the largest drop is at BF1': 'C2 · BF1 has the largest observed decline',
+    'C3 · BF1 drop fits the idling; significance not established': 'C3 · BF1 change candidate and statistical support',
+    'C4 · 2. Locate a candidate activity change': 'C4 · Scanning for one activity change',
+    'C5 · Rank-based split and two-state optical model': 'C5 · Rank-based change scan and optical-state HMM',
+    'C6 · Retrospective plausibility check (reported results)': 'C6 · Reported BF2 backtest results',
+    'D2 · 3. Convert assumed load into daily steel': 'D2 · From assumed load to daily steel output',
+    'D3 · 4. Sum daily scenarios into monthly tonnes': 'D3 · Daily rates and monthly production scenarios',
+    'D4 · Assumed loads imply lower output after the split': 'D4 · Production under the assumed BF1 load change',
+    'D6 · Daily site capping preserves the production total': 'D6 · Apply the site cap before monthly aggregation',
+    'E1 · Scenario ranges do not establish tonnage accuracy': 'E1 · Production ranges under different assumptions',
+    'E2 · Optical state read as operation: 41 % more': 'E2 · Mapping optical state to operation raises output by 41%',
+    'E4 · Monthly view: BF1 falls about 2.5- to 5-fold, BF2 does not': 'E4 · BF1’s monthly median SWIR indicator falls 2.5- to 5-fold',
+    'E5 · One-at-a-time endpoints (1/2)': 'E5 · Sensitivity to one input at a time (1/2)',
+    'E6 · One-at-a-time endpoints (2/2)': 'E6 · Sensitivity to one input at a time (2/2)',
+    'F1 · Reprocessing check: same best split with the default mask': 'F1 · Both runs select 5 September with the default mask',
+    'F2 · Quality assurance: what is checked, and what is not': 'F2 · Pixel, sensitivity and reproduction checks',
+    'F3 · Q3 · Limitations, ranked, and what would alleviate them': 'F3 · Limitations and tests to address them',
+    'G1 · Steel output is only reported yearly, and 2023 was weak': 'G1 · Annual steel output for the Méditerranée reporting unit',
+    'G3 · Annual-report comparison and boundary limits': 'G3 · Annual output and reporting boundaries',
+    'G4 · Methods tested and options for further work': 'G4 · Methods tried and proposed follow-up tests',
+    'G7 · Facility and control geometry': 'G7 · Furnace, plant and control polygons',
+    'G8 · References and dated source records': 'G8 · References',
+}
+
+
 def add(title, body, notes, attrs=".final-main"):
+    title = TITLE_EDITS.get(title, title)
     pages.append(
         f"## {title} {{{attrs}}}\n\n{body.strip()}\n\n::: {{.notes}}\n{notes.strip()}\n:::\n"
     )
@@ -92,8 +138,8 @@ add(
 <div><strong>April 2023</strong><span>BF2 reportedly restarted</span></div>
 <div><strong>September 2023</strong><span>BF1 reportedly idled; exact day unknown</span></div>
 </div>
-<p class="main-takeaway">No monthly site-level production labels were supplied or found.</p>
-<p>The images let us investigate activity changes. Without production records, the monthly tonnage remains a scenario.</p>
+<p class="main-takeaway">No monthly site production records were supplied or found.</p>
+<p>The images show activity changes; estimating monthly steel output also requires industrial assumptions.</p>
 """
     + caption(
         "We fit the imagery first, then compare the candidate date with reported events [3,4].",
@@ -142,7 +188,7 @@ add(
         "Eight-date BF1/BF2 false-colour sequence: red B12, green B11, blue B8A; fixed display settings",
     )
     + """
-<p class="main-takeaway">BF1 loses its frequent bright signature; BF2 remains intermittently bright.</p>
+<p class="main-takeaway">BF2 remains intermittently bright; BF1 also has an isolated bright event on 14 October.</p>
 """
     + caption(
         "Eight acquisition dates, including BF1’s 14 October event. Public L2A archive · common stretch · 380 m chips. SWIR brightness does not measure throughput.",
@@ -215,7 +261,7 @@ add(
 <h3>Target minus local background</h3>
 <p class="proxy-equation">mean(top 3 B12 − B11 values)<br>− median(ring B12 − B11)</p>
 <p>Cloud / bright-cloud screening;<br><strong>≥80% clear target pixels</strong> required.</p>
-<p>Background excludes buildings and water. Common grid and valid-pixel checks precede extraction.</p>
+<p>Exclude mapped buildings and water from the background. Align grids and check valid pixels before extraction.</p>
 </div></div>
 <p class="main-takeaway">The reflectance proxy has no calibration to temperature, operating state or output.</p>
 """
@@ -249,7 +295,7 @@ add(
 """
     + controls_table()
     + caption(
-        "Public BF1 p = 0.274 with 8-view blocks. Control proxy shifts are <0.010, versus 0.083 at BF1, yet their tests also flag changes. Mask/feature sensitivity and false-alarm calibration remain unresolved.",
+        "Significance is not established. Public BF1 p = 0.274 with 8-view blocks. Control proxy shifts are <0.010, versus 0.083 at BF1, yet their tests also flag changes. Mask/feature sensitivity and false-alarm calibration remain unresolved.",
         "appendix-c",
     ),
     """Evidence strength · 75 seconds. Fit ranks to reduce the influence of extreme values; compare no change with one split through BIC, then test block-permuted sequences while repeating the date scan. A positive BIC gain supports this candidate within that comparison. Primary p-values do not establish formal significance, and trying masks/features creates further selection.
@@ -327,10 +373,10 @@ add(
     + """
 <div class="annual-comparison"><div><strong>2.40 Mt</strong><span>REPORTED · full-year 2023<br>Méditerranée reporting unit [1]</span></div><div><strong>1.16 Mt</strong><span>SCENARIO · July–December<br>Fos-sur-Mer study</span></div><div><strong>1.24 Mt</strong><span>IMPLIED · January–June<br>only if reporting boundaries match</span></div></div>
 <p class="main-takeaway">An annual total cannot validate six monthly estimates.</p>
-<p>The reporting unit is not proven identical to our modeled boundary. The 4.0 Mt/year reference capacity is documented in 2025, not established as an exact 2023 rating [5].</p>
+<p>The reported and modeled site boundaries may differ. The 4.0 Mt/year capacity reference dates from 2025; its exact 2023 value is unverified [5].</p>
 """
     + caption(
-        "No measured monthly site tonnage is available. Annual information is plausibility context; it does not calibrate the primary scenario.",
+        "Monthly site records are unavailable. The annual total provides context and was not used to fit the primary scenario.",
         "appendix-g",
     ),
     """Plausibility · 55 seconds. Identify 2.4 Mt as the published reporting-unit total. It gives no monthly ground truth. Subtraction gives 1.242 Mt for H1 only if boundaries match. The primary model was not scaled to force annual agreement. The conditional annual-fit experiment is a separate exercise with a separate range.
@@ -371,7 +417,7 @@ add(
 </tbody></table>
 <p class="main-takeaway">Clouds, seasonality, 20 m mixing and hot-material handling further limit interpretation.</p>
 """
-    + caption("These steps still need to be tested.", "appendix-f"),
+    + caption("Proposed tests; no validation results are available yet.", "appendix-f"),
     """Validation priorities · 60 seconds. Prioritize missing ground truth, the physical gap between SWIR and tonnage, and uncalibrated detection specificity. Each one needs a different experiment: industrial labels for quantity error, process calibration for observability, and event/non-event tests for detection.
 
 Clouds remove observations, seasonal sun angles change reflected radiance, and 20 m pixels mix assets. Slag or other hot-material handling can also produce a signal without ongoing furnace production. Night-time thermal, higher-resolution imagery, SAR and plume observations each need validation against the process being monitored. Full constraints and prior approaches remain in Appendices F and G. Transition: apply those tests at another BF–BOF plant.""",
@@ -403,8 +449,8 @@ add(
     "Satellite activity evidence and an auditable production scenario",
     """
 <div class="conclusion-lines">
-<p><span class="evidence-label measured">MEASURED</span><strong>Satellite evidence</strong> · A quality-screened SWIR indicator shows BF1’s early-September decline.</p>
-<p><span class="evidence-label assumed">MODELED</span><strong>Production scenario</strong> · An auditable daily calculation gives <strong>≈1.16 Mt</strong>, conditional on industrial inputs; sensitivity tests identify the main drivers.</p>
+<p><span class="evidence-label measured">MEASURED</span><strong>Satellite evidence</strong> · A QA-screened SWIR indicator shows BF1’s early-September decline.</p>
+<p><span class="evidence-label assumed">MODELED</span><strong>Production scenario</strong> · The daily model gives <strong>≈1.16 Mt</strong> under the stated industrial assumptions; the sensitivity analysis identifies which inputs matter most.</p>
 <p><span class="evidence-label inferred">NEXT TEST</span><strong>Validation</strong> · Monthly accuracy needs independent site records; reliable alerts need event and non-event tests.</p>
 </div>
 <blockquote class="final-insight">Heat can roughly date a furnace change. The tonnes came from assumed loads; the imagery only set the date.</blockquote>
@@ -505,6 +551,16 @@ def reuse(index, prefix, anchor, notes, extra=""):
         "The satellite-driven part: adjusted feature",
         "Changing the candidate date: adjusted feature",
     )
+    inherited_edits = {
+        '[Promising, not yet explored]{.h3}': '[Proposed tests]{.h3}',
+        'When during the year did it fall, and by how much each month? The reports do not say.': 'Monthly changes are not reported.',
+        'Controls have no hot pixels, **but the change test flags them too**.': 'The change test also flags controls with no hot pixels.',
+        'With 50–58 usable views per furnace, we use fixed models. The optical state model has no calibration for an idle industrial site (see results).': 'The fixed models use 50–58 usable views per furnace. The optical-state probabilities have not been calibrated against idle-site labels.',
+        '[Is there one change in activity?]{.h3}': '[Single-change scan]{.h3}',
+        '[How likely is a hot state each day?]{.h3}': '[Retrospective optical-state probabilities]{.h3}',
+    }
+    for old_text, new_text in inherited_edits.items():
+        body = body.replace(old_text, new_text)
     appendix(f"{prefix} · {heading}", body + extra, notes, anchor)
 
 

@@ -75,3 +75,7 @@ Verified make_maps.py / chips(): RGB maps to B12, B11, B8A on the 20 m B12 grid,
 ## Closing narrative, slides 11–16
 
 Reworded six titles to foreground the tested sensitivity, annual context, observed cadence, validation priorities, second-plant experiment and delivered contributions. The conclusion now leads with the extracted indicator and auditable conditional scenario. Retained the uncertainty qualifications, monthly-ground-truth requirement and event/non-event validation need. Updated speaker transitions and oral rehearsal. Figures, source data, assumptions and calculations are unchanged. Wording avoids claims of quantified predictive uncertainty, proven scaling or validated event detection.
+
+## Full-deck no-ai-slop verification
+
+Reviewed the live text and all 57 rendered pages after editing 41 titles and selected body copy. Figure references and explicit appendix anchors match the previous source; original figure hashes, daily accounting and sensitivity audits pass. Statistical significance remains explicitly unestablished on slide 8, and the conditional production and missing-ground-truth qualifications remain visible. No model inputs, data files or figure generators changed. Layout checks report 57 pages, 17 main slides, no overflow or broken links. EDITORIAL_REVIEW.md lists all title edits and the user-directed exception for the closing quotation.
