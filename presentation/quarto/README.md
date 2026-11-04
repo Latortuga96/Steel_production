@@ -17,6 +17,7 @@ English scientific presentation: **17 main slides and 41 technical appendix slid
 | `speaker_notes.json` | Single source for integrated notes, both Markdown note files and the rehearsal script |
 | `SPEAKER_NOTES_REVIEW.md` | Scope, corrections and checks from the complete speaker-note review |
 | `FINAL_PROOFREAD.md` | Final 58-page visual and text checklist, corrections and verification scope |
+| `AUDIT_V9_CORRECTIONS.md` | Provenance, appendix and PDF-link corrections following the V9 review |
 | `ANNUAL_COMPARISON.md` | Annual reporting context, missing independent H1 estimate and H2 validation limits |
 | `review/color_rendering_qa.json` | Chromium HTML palette/contrast checks with light and dark system preferences; Firefox is not claimed as tested |
 | `EDITORIAL_REVIEW.md` | No-ai-slop copy edits and the five targeted feedback corrections |

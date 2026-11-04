@@ -1,5 +1,9 @@
 # Speaker-note review — 4 November 2026
 
+## V9 audit follow-up — 4 November 2026
+
+Corrected dataset provenance, retained/rerun status, three PDF destinations, H1 subtraction wording, capacity-assumption context, control specificity limits and direct source links. Harmonized D1 with the two-input mass balance; flagged the unverified 2021 value and clarified scenario segments and proposed thermal-sensor resolution. Notes and generated deliverables updated. Scope, page-by-page changes and verification limits: `AUDIT_V9_CORRECTIONS.md`. Earlier entries below describe preceding revisions.
+
 Current scope correction — 4 November 2026: Slide 12 now separates the reported 2023 annual total (2.40 Mt), H1 not independently estimated, and the unchanged H2 conditional scenario (1.16 Mt). The assumed 2.394 Mt annual extension has been withdrawn from the main presentation and active build. Annual reporting cannot validate H2 without independent H1 information and matching industrial boundaries. Notes and audits follow this scope. See `ANNUAL_COMPARISON.md`.
 
 Subsequent slide 12 revision: the annual comparison now shows reported 2022–2024 bars and a separately labeled conditional 2023 split. Its speech, pointing cue, technical backup and appendix G3 answer were updated through the same JSON source. The 18:55 suggested allocation is unchanged. The visible-body comparison described below refers to the preceding complete review; this subsequent revision changes slide 12 only.

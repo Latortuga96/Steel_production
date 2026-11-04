@@ -44,6 +44,15 @@ assert "Not independently estimated" in annual_slide and "<strong>?</strong>" in
 assert "JAN–JUN 2023" in annual_slide and "JUL–DEC 2023" in annual_slide
 for withdrawn in ["2.39", "2.394", "1.236", "1.24", "annual_extension", "annual-compare-track"]:
     assert withdrawn not in annual_slide, withdrawn
+visible = [slide.split("::: {.notes}", 1)[0] for slide in slides]
+for page, anchor in [(10, "appendix-d-monthly"), (14, "appendix-f-limitations"), (15, "appendix-f-limitations")]:
+    assert f'href="#{anchor}"' in visible[page - 1], (page, anchor)
+assert "PUBLIC ARCHIVE RERUN · RETAINED OBSERVATIONS" in visible[4]
+assert "Supplied dataset · 57 BF1 dates" in visible[7]
+assert "Public pixel processing was not rerun here" in visible[46]
+assert "partly consistent" not in visible[52]
+assert "no satellite H1 estimate" in visible[52]
+assert "2021 · GEM-only value · UNVERIFIED" in visible[50]
 baseline = json.loads((HERE / "archive/figure_hashes.json").read_text())
 inventory = []
 maps = {
@@ -217,6 +226,9 @@ with fitz.open(HERE / "slides-preview.pdf") as pdf:
     # Chrome emits named internal destinations, not necessarily LINK_GOTO.
     links = pdf[16].get_links()
     assert {x.get("page") for x in links} >= {17, 49, 57}
+    for page, destination in [(10, 35), (14, 48), (15, 48)]:
+        assert destination - 1 in {x.get("page") for x in pdf[page - 1].get_links()}, (page, destination)
+    assert len({x.get("uri") for x in pdf[57].get_links() if x.get("uri", "").startswith("https://")}) >= 11
 
 assert sum(".final-main" in p.split("\n")[0] for p in slides) == 17
 assert all('visibility="uncounted"' in p.split("\n")[0] for p in slides[17:])

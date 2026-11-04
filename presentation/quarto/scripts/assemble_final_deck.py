@@ -207,13 +207,14 @@ add(
 add(
     "BF1 declines sharply; BF2 has no equivalent regime change",
     labels("MEASURED", "INFERRED")
+    + '<p class="run-provenance public-run">PUBLIC ARCHIVE RERUN · RETAINED OBSERVATIONS</p>'
     + image(
         "final/activity_timeseries.svg",
-        550,
+        510,
         "Aligned BF1 and BF2 public-rerun scatter observations with shared axes, medians, selected split and externally reported September month",
     )
     + caption(
-        "Public rerun: BF1 51 usable views, BF2 50; 50 joint dates. Hollow markers: no hot pixel detected. Gaps mark unsampled or rejected dates. Project-run medians differ (0.055 → 0.013).",
+        "Public archive: BF1 51 views, BF2 50; 50 joint dates. Pixel processing not rerun here. Hollow markers: no hot pixel detected. Slide 8 uses the supplied dataset, not this series.",
         "appendix-f",
     ),
     "",
@@ -267,7 +268,7 @@ add(
     "Detecting changes in satellite-derived activity",
     """
 <div class="change-readable-layout"><div class="change-method">
-<h3>How the scan works</h3><p class="change-source">Input: one SWIR contrast per usable date, from slide 7.</p>
+<h3>How the scan works</h3><p class="change-source">Supplied dataset · 57 BF1 dates.</p>
 <ol><li><strong>Rank observations</strong><span>Rank SWIR values to limit the influence of extremes.</span></li><li><strong>Scan possible splits</strong><span>One change vs no change; ≥8 views per side.</span></li><li><strong>Assess support</strong><span>BIC + block permutations; vary masks and features.</span></li></ol>
 </div><div>"""
     + image("final/bf1_change_scan.svg", 450,
@@ -314,7 +315,7 @@ add(
 """
     + caption(
         "Monthly output sums capped daily production. September mixes 4 days before and 26 after the candidate switch. Coloured components allocate steel equivalents by hot-metal source; they are not measured furnace-specific steel output.",
-        "appendix-d",
+        "appendix-d-monthly",
     ),
     "",
 )
@@ -359,7 +360,7 @@ add(
 </tbody></table>
 <p class="validation-bottom"><strong>Without monthly site records, the error on the 1.16 Mt scenario remains unknown.</strong></p>
 """
-    + caption("Proposed checks. Calibrate on separate data, then evaluate on a reserved plant (next slide). Technical metrics and controls: speaker notes and Appendix F.", "appendix-f"),
+    + caption("Proposed checks. Calibrate on separate data, then evaluate on a reserved plant (next slide). Technical metrics and controls: speaker notes and Appendix F3.", "appendix-f-limitations"),
     "",
 )
 
@@ -379,7 +380,7 @@ add(
 """
     + caption(
         "Monthly site production records are required and are not available here. Without them, test documented events and labeled non-event periods; monthly tonnage error remains unknown.",
-        "appendix-g",
+        "appendix-f-limitations",
     ),
     "",
 )
@@ -529,6 +530,22 @@ def reuse(index, prefix, anchor, notes, extra=""):
     for old_text, new_text in final_edits.get(anchor, {}).items():
         assert old_text in body, (anchor, old_text)
         body = body.replace(old_text, new_text)
+    if anchor == "appendix-d":
+        body = """<div class="appendix-method-inputs"><div><span class="evidence-label inferred">SATELLITE INFERENCE</span><h3>Candidate change timing</h3><p>SWIR observations → rank scan<br>Candidate date, not load magnitude.</p></div><div><span class="evidence-label assumed">INDUSTRIAL ASSUMPTIONS</span><h3>Capacity and operating loads</h3><p>Furnace capacities · loads · scrap<br>Metallic yield · daily site ceiling.</p></div></div><div class="appendix-method-calculation"><h3>Daily industrial mass balance</h3><p>Candidate timing selects BF1’s assumed load regime.<br>Convert both hot-metal streams to steel; apply the daily site cap.</p></div><p class="appendix-method-output"><strong>1.16 Mt</strong> · Sum daily output over July–December 2023</p><p class="method-caption">Timing and industrial assumptions jointly determine tonnes. No monthly production labels calibrate this scenario.</p>"""
+    if anchor == "appendix-f-qa":
+        body = body.replace("Same code on the public Sentinel-2 archive (same site): same best split with the default mask.", "Retained public-archive observations: same default-mask candidate. Public pixel processing was not rerun here; supplied-data processing was rerun.")
+    if anchor == "appendix-f-limitations":
+        body = body.replace("Two or three BF–BOF sites with published output", "Separate training/test plants with monthly or finer site production; dated events and non-event labels")
+    if anchor == "appendix-f-claims":
+        body = body.replace("- That optical heat equals operation or throughput (M1 did not work here)", "- Industrial specificity: vegetated controls also show changes\n- That optical heat equals operation or throughput (M1 did not work here)")
+    if anchor == "appendix-b-masks":
+        body = body.replace("hot material is near, not on, the mapped building.", "hot material is near, not on, the mapped building. The emitting process is not identified; this is a furnace-neighbourhood indicator.")
+    if anchor == "appendix-g-plausibility":
+        body = re.sub(r"Same central loads, BF1 alone Jan–Mar, both Apr–Jun:.*?cannot validate the H2 scenario\.", "Annual minus modeled H2 gives a residual, not an independent H1 estimate. Any H2 can reconcile by changing that residual. Earlier H1 load/restart extrapolations were assumption-only, with no satellite H1 estimate. As on slide 12, this cannot validate H2.", body, flags=re.S)
+    if anchor == "appendix-g":
+        body = body.replace('<img src="figures/fig_annual.svg"', '<p class="source-status-warning">2021 · GEM-only value · UNVERIFIED</p>\n<img src="figures/fig_annual.svg"').replace("max-height:470px", "max-height:410px")
+    if anchor == "appendix-g-alternatives":
+        body = body.replace("VIIRS Nightfire and ECOSTRESS for night-time heat", "VIIRS Nightfire / ECOSTRESS: night-time heat; separate-furnace resolution not established")
     appendix(f"{prefix} · {heading}", body + extra, notes, anchor)
 
 
@@ -625,7 +642,7 @@ appendix(
 | Public adjusted proxy, 20 / 40 / 60 m buffers | 16 Aug / 5 Sep / 13 Aug | Retained prior presentation comparison |
 | Project rank-split profile | 12 Aug–14 Sep | Exploratory support, not a confidence interval |
 
-Vegetated public-rerun controls also change: ΔBIC 20.8 / 28.3; four-view p = 0.002 / 0.012. Small amplitude does not establish a calibrated false-alarm rate.
+Vegetated public-rerun controls also change: ΔBIC 20.8 / 28.3; four-view p = 0.002 / 0.012. These tests detect temporal shifts, not their industrial cause. Smaller control amplitudes do not establish specificity or a calibrated false-alarm rate.
 """
     + '<div class="change-secondary"><div>'
     + image("final/hot_pixel_contrast.svg", 270, "Retained public-rerun before/after hot-pixel frequencies for BF1 and BF2")
@@ -673,7 +690,8 @@ appendix(
 | A06 | Metallic yield | 90% | 94% | 97% |
 | A07 | Scrap / total metallic charge | 10% | 15% | 25% |
 
-Exact 2023 BF1 rating is unverified. BF2’s reported capacity has an ambiguous hot-metal versus steel-equivalent basis. Scrap, yield and load are analyst scenario inputs.
+<div class="assumption-provenance"><p><strong>A01–A02 · Capacities:</strong> BF1 2.0 Mt/year is an analyst approximation. S&amp;P [4] reports a 2 Mt/year BF; treating this as BF2 hot metal is conditional. EUROMETAL [9] gives aggregate context, not equal furnace ratings.</p><p><strong>A03–A07 · Loads, scrap and yield:</strong> analyst scenarios; no plant measurements or SWIR calibration. The scrap factsheet [10] gives route context, not Fos-specific percentages.</p></div>
+Exact 2023 unit ratings remain unverified. Assumption IDs and bounds: `metadata/assumptions.yaml`.
 """,
     "",
     "appendix-d-assumptions",
@@ -713,7 +731,7 @@ appendix(
     "E3 · Production totals by model",
     image("fig_models.svg", 480, "Original M0, M1 and M1_split H2 model-total comparison")
     + caption(
-        "The models use different activity-to-production mappings. Their spread does not measure prediction error."
+        "Dots: central scenarios. Horizontal segments: modeled low–high scenario totals, not confidence intervals. Model differences do not measure prediction error."
     ),
     "",
     "appendix-e-original-totals",
@@ -875,14 +893,16 @@ appendix(
 )
 
 refs = """
-1. ArcelorMittal, *2023 Annual Report*, pp. 97 and 99 — reporting-unit crude steel.
-2. OpenStreetMap contributors, ODbL — dated industrial building geometries and names.
-3. SteelOrbis, 13 October 2023 — reported furnace-event context.
-4. S&P Global, 13 March 2023 — reported BF2 restart context.
-5. Company industrial dossier (2025), pp. 6 and 14 — later site-capacity context.
-6. Global Energy Monitor, Fos-sur-Mer plant registry — contextual asset listing.
-7. TransitionZero, *The Spotlight Effect* (2021) — prior satellite industrial-monitoring work.
-8. Copernicus Sentinel-2 L2A data (ESA); Natural Earth — imagery and locator context.
+1. [ArcelorMittal, 2023 Annual Report](https://www.sec.gov/Archives/edgar/data/1243429/000124342924000005/mt-20231231.htm) — annual table p. 95; site scope pp. 97–98 (printed pagination).
+2. [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL — dated geometry and names.
+3. [SteelOrbis, 13 October 2023](https://www.steelorbis.com/steel-news/latest-news/arcelormittal-mediterranees-bf-no-1-to-remain-shut-due-to-lower-demand-1310201.htm) — reported BF1 event context.
+4. [S&P Global, 13 March 2023](https://www.spglobal.com/energy/en/news-research/blog/metals/031323-back-in-action-european-mills-restart-idled-blast-furnaces-on-higher-flat-steel-prices) — BF2 restart/capacity context; capacity unit basis unclear.
+5. [Company industrial dossier, 2025](https://france.arcelormittal.com/IMG/pdf/debatfbp-arcelormittal-dmo.pdf), pp. 6, 14 — later site-capacity reference.
+6. [Global Energy Monitor, Fos plant registry](https://www.gem.wiki/ArcelorMittal_M%C3%A9diterran%C3%A9e_-_Fos_sur_Mer_steel_plant) — contextual inventory; 2021 output unverified.
+7. [TransitionZero, The Spotlight Effect, 2021](https://blog.transitionzero.org/hubfs/Analysis/The%2BSpotlight%2BEffect.pdf) — prior monitoring work.
+8. [Copernicus Sentinel-2 products](https://sentiwiki.copernicus.eu/web/s2-products); [Natural Earth](https://www.naturalearthdata.com/) — sensor and locator context.
+9. [EUROMETAL, February 2023](https://eurometal.net/steelmaker-arcelormittal-france-plans-to-restart-fos-sur-mer-blast-furnace-in-april/) — aggregate BF capacity context.
+10. [World Steel Association, scrap factsheet, 2021](https://worldsteel.org/wp-content/uploads/Fact-sheet-on-scrap_2021.pdf) — route context, not measured Fos inputs.
 """
 appendix(
     "G8 · References and dated source records",

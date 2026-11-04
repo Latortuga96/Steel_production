@@ -1,5 +1,9 @@
 # Copy edit and targeted feedback
 
+## V9 audit follow-up — 4 November 2026
+
+Corrected dataset provenance, retained/rerun status, three PDF destinations, H1 subtraction wording, capacity-assumption context, control specificity limits and direct source links. Harmonized D1 with the two-input mass balance; flagged the unverified 2021 value and clarified scenario segments and proposed thermal-sensor resolution. Notes and generated deliverables updated. Scope, page-by-page changes and verification limits: `AUDIT_V9_CORRECTIONS.md`. Earlier entries below describe preceding revisions.
+
 ## Slide 12 calendar redesign — 4 November 2026
 
 Replaced the full-width navy banner and pale cards with an editorial two-column composition. The reported annual total sits separately at left; equal-width calendar halves at right show missing H1 in neutral grey and conditional H2 in deep petrol blue. A terracotta conclusion identifies the missing independent H1 information. Calendar widths encode time, not tonnes. Shortened visible text and updated pointing cues; scientific quantities and scope are unchanged. PDF/HTML regenerated, slide visually inspected, notes and scientific audits passed, and contrast checked under both system colour preferences in Chromium. No new slide-12 overlap or overflow was detected.

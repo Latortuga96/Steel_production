@@ -44,7 +44,7 @@ The next chart includes all usable observations from that public rerun.
 
 ## 5. BF1’s SWIR indicator drops; BF2 remains variable
 
-*3:20–4:30 (70 s). Visual cue: Read the shared scale, marker key and October BF1 point before discussing the medians.*
+*3:20–4:30 (70 s). Visual cue: Read the shared scale, marker key and October BF1 point before discussing the medians. Start with the public-archive provenance heading. This retained series is not the supplied rank series used on slide 8.*
 
 Both furnace panels use the same scale. Each point is a usable view from the public rerun. Filled points contain at least one threshold-defined hot pixel; hollow points do not. The dashed line is the selected candidate date, while the shaded September month comes from the reported event history.
 
@@ -78,7 +78,7 @@ Repeating this extraction produces the series used by the change scan.
 
 ## 8. Detecting changes in satellite-derived activity
 
-*6:35–8:20 (105 s). Visual cue: Follow steps 1–3; identify the dots, fitted mean-rank lines and candidate annotation. Then read the smaller case-study and interpretation panels.*
+*6:35–8:20 (105 s). Visual cue: Follow steps 1–3; identify the dots, fitted mean-rank lines and candidate annotation. Then read the smaller case-study and interpretation panels. Identify the supplied dataset and 57 BF1 dates before explaining the scan.*
 
 This slide explains the change-detection method; the BF1 date is its case-study output. First, rank the SWIR values to reduce the influence of extreme magnitudes. The chart shows the 57 supplied-run ranks divided by 57, not the original SWIR amplitude. The earlier raw-value plot used the separate public rerun.
 
